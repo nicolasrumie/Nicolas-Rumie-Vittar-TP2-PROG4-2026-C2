@@ -1,80 +1,111 @@
-<div class="page-container animate-fade-in">
+<div class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
   <ng-container *ngIf="authService.currentUser$ | async as user; else notLogged">
-    <div class="card profile-card">
-      <div class="profile-banner"></div>
+    <div class="card-tastor overflow-hidden relative">
+      <!-- Banner decorativo superior -->
+      <div class="h-32 sm:h-40 bg-gradient-to-r from-amber-500/20 via-yellow-400/10 to-[#14171E] border-b border-tastor-dark-border relative">
+        <div class="absolute inset-0 bg-[radial-gradient(#FBBF24_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+      </div>
 
-      <div class="profile-content">
-        <div class="profile-avatar-wrapper">
-          <img
-            *ngIf="user.fotoUrl; else defaultAvatar"
-            [src]="uploadsUrl + user.fotoUrl"
-            alt="Foto de perfil"
-            class="profile-avatar-img"
-          />
-          <ng-template #defaultAvatar>
-            <div class="profile-avatar-placeholder">
-              {{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}
-            </div>
-          </ng-template>
-        </div>
+      <div class="px-6 pb-8 sm:px-8 relative">
+        <!-- Avatar y Acciones principales -->
+        <div class="flex flex-col sm:flex-row items-center sm:items-end justify-between -mt-16 sm:-mt-20 gap-4 mb-6">
+          <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-tastor-dark-card shadow-[0_0_25px_rgba(251,191,36,0.35)] bg-tastor-dark-canvas flex-shrink-0">
+            <img
+              *ngIf="user.fotoUrl; else defaultAvatar"
+              [src]="uploadsUrl + user.fotoUrl"
+              alt="Foto de perfil"
+              class="w-full h-full object-cover"
+            />
+            <ng-template #defaultAvatar>
+              <div class="w-full h-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 font-extrabold text-2xl flex items-center justify-center uppercase">
+                {{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}
+              </div>
+            </ng-template>
+          </div>
 
-        <div class="profile-identity">
-          <div class="name-badge-row">
-            <h2>{{ user.nombre }} {{ user.apellido }}</h2>
-            <span class="badge" [ngClass]="user.rol === 'administrador' ? 'badge-admin' : 'badge-user'">
-              {{ user.rol }}
+          <div class="flex items-center gap-2">
+            <span
+              class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"
+              [ngClass]="user.rol === 'administrador' ? 'bg-amber-400/15 text-amber-400 border border-amber-400/30 shadow-[0_0_12px_rgba(251,191,36,0.25)]' : 'bg-slate-800 text-slate-300 border border-slate-700'"
+            >
+              {{ user.rol === 'administrador' ? '👑 Administrador' : '👤 Usuario' }}
+            </span>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              ● {{ user.activo ? 'Cuenta Activa' : 'Inactiva' }}
             </span>
           </div>
-          <p class="profile-username">&#64;{{ user.nombreUsuario }}</p>
         </div>
 
-        <p class="profile-bio" *ngIf="user.descripcion">
-          {{ user.descripcion }}
-        </p>
+        <!-- Identidad -->
+        <div class="text-center sm:text-left space-y-1 mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+            {{ user.nombre }} {{ user.apellido }}
+          </h2>
+          <p class="text-amber-400 font-semibold text-sm">
+            &#64;{{ user.nombreUsuario }}
+          </p>
+        </div>
 
-        <div class="profile-meta-grid">
-          <div class="meta-item">
-            <span class="meta-label">Correo Electrónico</span>
-            <span class="meta-value">{{ user.correo }}</span>
+        <!-- Biografía -->
+        <div *ngIf="user.descripcion" class="p-4 bg-tastor-dark-input/60 rounded-2xl border border-tastor-dark-border mb-6">
+          <p class="text-xs font-semibold text-tastor-text-muted uppercase tracking-wider mb-1">Biografía</p>
+          <p class="text-sm text-slate-200 leading-relaxed italic">
+            "{{ user.descripcion }}"
+          </p>
+        </div>
+
+        <!-- Grilla de Información de la Cuenta -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <div class="p-3.5 bg-tastor-dark-input/80 rounded-xl border border-tastor-dark-border">
+            <span class="block text-[11px] font-semibold text-tastor-text-muted uppercase tracking-wider">Correo Electrónico</span>
+            <span class="text-sm font-medium text-slate-100 truncate block mt-0.5">{{ user.correo }}</span>
           </div>
 
-          <div class="meta-item">
-            <span class="meta-label">Fecha de Nacimiento</span>
-            <span class="meta-value">{{ user.fechaNacimiento | date:'dd/MM/yyyy' }}</span>
+          <div class="p-3.5 bg-tastor-dark-input/80 rounded-xl border border-tastor-dark-border">
+            <span class="block text-[11px] font-semibold text-tastor-text-muted uppercase tracking-wider">Fecha de Nacimiento</span>
+            <span class="text-sm font-medium text-slate-100 block mt-0.5">{{ user.fechaNacimiento | date:'dd/MM/yyyy' }}</span>
           </div>
 
-          <div class="meta-item">
-            <span class="meta-label">Estado de la Cuenta</span>
-            <span class="meta-value text-success">
-              {{ user.activo ? 'Activa' : 'Deshabilitada' }}
-            </span>
+          <div class="p-3.5 bg-tastor-dark-input/80 rounded-xl border border-tastor-dark-border">
+            <span class="block text-[11px] font-semibold text-tastor-text-muted uppercase tracking-wider">Rol en la Plataforma</span>
+            <span class="text-sm font-medium text-amber-400 block mt-0.5 capitalize">{{ user.rol }}</span>
           </div>
 
-          <div class="meta-item">
-            <span class="meta-label">Miembro desde</span>
-            <span class="meta-value">{{ (user.createdAt || '2026-11-10') | date:'MMMM yyyy' }}</span>
+          <div class="p-3.5 bg-tastor-dark-input/80 rounded-xl border border-tastor-dark-border">
+            <span class="block text-[11px] font-semibold text-tastor-text-muted uppercase tracking-wider">Miembro desde</span>
+            <span class="text-sm font-medium text-slate-100 block mt-0.5">{{ (user.createdAt || '2026-11-10') | date:'MMMM yyyy' }}</span>
           </div>
         </div>
 
-        <div class="sprint-notice">
-          <p>
-            📌 <em>En el <strong>Sprint #2</strong> este perfil mostrará tus últimas 3 publicaciones activas y sus comentarios asociados.</em>
+        <!-- Nota Sprint 2 -->
+        <div class="p-4 bg-amber-400/10 border border-amber-400/20 rounded-2xl text-xs text-amber-300 flex items-start gap-3">
+          <span class="text-lg">📌</span>
+          <p class="leading-relaxed">
+            <strong>Próximamente en Sprint #2:</strong> En este perfil vas a poder ver el historial de tus publicaciones creadas, tus fotos compartidas y las reacciones recibidas de otros usuarios.
           </p>
         </div>
       </div>
     </div>
   </ng-container>
 
+  <!-- Si no ha iniciado sesión -->
   <ng-template #notLogged>
-    <div class="card empty-profile-card">
-      <div class="empty-icon">🔒</div>
-      <h2>Acceso a Mi Perfil</h2>
-      <p class="subtitle">Debes iniciar sesión para visualizar los datos de tu perfil.</p>
-      <div class="actions">
-        <a routerLink="/login" class="btn btn-primary">Iniciar Sesión</a>
-        <a routerLink="/register" class="btn btn-secondary">Crear Cuenta</a>
+    <div class="card-tastor p-8 sm:p-12 text-center max-w-md mx-auto space-y-4">
+      <div class="w-16 h-16 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-400 text-3xl flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(251,191,36,0.2)]">
+        🔒
+      </div>
+      <h2 class="text-2xl font-bold title-tastor-gradient">Acceso a Mi Perfil</h2>
+      <p class="text-sm text-tastor-text-muted">
+        Debes iniciar sesión con tu cuenta de Tastor para visualizar y gestionar tus datos de perfil.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <a routerLink="/login" class="btn-primary-tastor w-full sm:w-auto">
+          Iniciar Sesión
+        </a>
+        <a routerLink="/register" class="btn-secondary-tastor w-full sm:w-auto">
+          Crear Cuenta
+        </a>
       </div>
     </div>
   </ng-template>
 </div>
-

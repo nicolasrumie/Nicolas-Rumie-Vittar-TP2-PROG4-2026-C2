@@ -1,66 +1,89 @@
-<div class="page-container animate-fade-in">
-  <div class="card login-card">
-    <div class="login-header">
-      <div class="logo-badge">
-        <svg viewBox="0 0 64 64" class="logo-svg">
-          <rect width="64" height="64" rx="16" fill="url(#login-grad)" />
-          <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<div class="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 sm:p-6">
+  <div class="card-tastor w-full max-w-md p-6 sm:p-8 relative overflow-hidden">
+    <!-- Glow decorativo superior -->
+    <div class="absolute -top-20 -right-20 w-44 h-44 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Header del Login -->
+    <div class="text-center mb-8">
+      <div class="inline-flex w-14 h-14 rounded-2xl p-0.5 mb-4 shadow-[0_0_20px_rgba(251,191,36,0.35)]">
+        <svg viewBox="0 0 64 64" class="w-full h-full rounded-2xl">
           <defs>
-            <linearGradient id="login-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#6366f1" />
-              <stop offset="100%" stop-color="#ec4899" />
+            <linearGradient id="login-yellow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047" />
+              <stop offset="100%" stop-color="#F59E0B" />
             </linearGradient>
           </defs>
+          <rect width="64" height="64" rx="16" fill="url(#login-yellow-grad)" />
+          <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#090A0F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
         </svg>
       </div>
-      <h2 class="title-gradient">Iniciar Sesión</h2>
-      <p class="subtitle">Ingresá a tu cuenta de Tastor</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold title-tastor-gradient">
+        Iniciar Sesión
+      </h2>
+      <p class="text-sm text-tastor-text-muted mt-1.5">
+        Ingresá a tu cuenta para conectar con la comunidad
+      </p>
     </div>
 
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
-      <div class="form-group">
-        <label class="form-label" for="usuario">Usuario o Correo Electrónico *</label>
+    <!-- Formulario -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="usuario">
+          Usuario o Correo Electrónico *
+        </label>
         <input
           id="usuario"
           type="text"
           formControlName="usuario"
           placeholder="ejemplo@correo.com o mi_usuario"
-          class="form-control"
-          [class.is-invalid]="isFieldInvalid('usuario')"
+          class="input-tastor"
+          [class.!border-rose-500]="isFieldInvalid('usuario')"
         />
-        <div *ngIf="isFieldInvalid('usuario')" class="invalid-feedback">
-          Ingresá tu correo electrónico o tu nombre de usuario.
-        </div>
+        <p *ngIf="isFieldInvalid('usuario')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
+          <span>⚠️</span> Ingresá tu correo electrónico o tu nombre de usuario.
+        </p>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="password">Contraseña *</label>
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider" for="password">
+            Contraseña *
+          </label>
+        </div>
         <input
           id="password"
           type="password"
           formControlName="password"
           placeholder="Tu contraseña secreta"
-          class="form-control"
-          [class.is-invalid]="isFieldInvalid('password')"
+          class="input-tastor"
+          [class.!border-rose-500]="isFieldInvalid('password')"
         />
-        <div *ngIf="isFieldInvalid('password')" class="invalid-feedback">
-          La contraseña debe tener mínimo 8 caracteres, al menos 1 mayúscula y 1 número.
-        </div>
+        <p *ngIf="isFieldInvalid('password')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
+          <span>⚠️</span> Mínimo 8 caracteres, al menos 1 mayúscula y 1 número.
+        </p>
       </div>
 
       <button
         type="submit"
-        class="btn btn-primary btn-block"
+        class="btn-primary-tastor w-full !py-3 !text-base"
         [disabled]="isLoading"
       >
-        <span *ngIf="isLoading">Verificando credenciales...</span>
+        <span *ngIf="isLoading" class="flex items-center gap-2">
+          <svg class="animate-spin h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          Verificando credenciales...
+        </span>
         <span *ngIf="!isLoading">Ingresar a Tastor</span>
       </button>
 
-      <div class="login-footer">
-        <p>¿Todavía no tenés cuenta? <a routerLink="/register" class="link-highlight">Registrate gratis</a></p>
+      <div class="pt-2 text-center text-sm text-tastor-text-muted">
+        ¿Todavía no tenés cuenta?
+        <a routerLink="/register" class="text-amber-400 hover:text-amber-300 font-semibold ml-1 underline decoration-amber-400/40 hover:decoration-amber-300 transition">
+          Registrate gratis
+        </a>
       </div>
     </form>
   </div>
 </div>
-

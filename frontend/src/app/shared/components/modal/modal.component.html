@@ -1,31 +1,46 @@
 <div
   *ngIf="(modalService.modalState$ | async)?.isOpen as isOpen"
-  class="modal-backdrop"
+  class="fixed inset-0 z-[9999] bg-[#090A0F]/80 backdrop-blur-md flex items-center justify-center p-4 transition-all"
   (click)="modalService.close()"
 >
   <div
-    class="modal-card animate-fade-in"
+    class="bg-[#14171E] border border-tastor-dark-border rounded-2xl p-6 w-full max-w-md shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_1px_1px_rgba(255,255,255,0.05)] relative overflow-hidden space-y-4"
     (click)="$event.stopPropagation()"
   >
-    <div class="modal-header">
-      <div class="modal-icon" [ngClass]="(modalService.modalState$ | async)?.options?.type">
+    <!-- Glow sutil de fondo -->
+    <div class="absolute -top-16 -right-16 w-36 h-36 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
+
+    <div class="flex items-center gap-3">
+      <!-- Icono contextual -->
+      <div
+        class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0"
+        [ngClass]="{
+          'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.3)]': (modalService.modalState$ | async)?.options?.type === 'success',
+          'bg-rose-500/15 text-rose-400 border border-rose-500/30 shadow-[0_0_15px_rgba(244,63,94,0.3)]': (modalService.modalState$ | async)?.options?.type === 'error',
+          'bg-amber-400/15 text-amber-400 border border-amber-400/30 shadow-[0_0_15px_rgba(251,191,36,0.3)]': (modalService.modalState$ | async)?.options?.type === 'warning',
+          'bg-amber-400/10 text-amber-300 border border-amber-400/25': (modalService.modalState$ | async)?.options?.type === 'info'
+        }"
+      >
         <span *ngIf="(modalService.modalState$ | async)?.options?.type === 'success'">✓</span>
         <span *ngIf="(modalService.modalState$ | async)?.options?.type === 'error'">✕</span>
         <span *ngIf="(modalService.modalState$ | async)?.options?.type === 'warning'">!</span>
         <span *ngIf="(modalService.modalState$ | async)?.options?.type === 'info'">i</span>
       </div>
-      <h3 class="modal-title">{{ (modalService.modalState$ | async)?.options?.title }}</h3>
+
+      <h3 class="text-lg font-bold text-white">
+        {{ (modalService.modalState$ | async)?.options?.title }}
+      </h3>
     </div>
 
-    <div class="modal-body">
+    <div class="text-sm text-slate-300 leading-relaxed">
       <p>{{ (modalService.modalState$ | async)?.options?.message }}</p>
     </div>
 
-    <div class="modal-footer">
+    <div class="flex items-center justify-end gap-2 pt-2 border-t border-tastor-dark-border">
       <button
         *ngIf="(modalService.modalState$ | async)?.options?.isConfirm"
         type="button"
-        class="btn btn-secondary btn-sm"
+        class="btn-secondary-tastor !py-1.5 !px-4 !text-xs"
         (click)="modalService.handleCancel()"
       >
         {{ (modalService.modalState$ | async)?.options?.cancelText || 'Cancelar' }}
@@ -33,7 +48,7 @@
 
       <button
         type="button"
-        class="btn btn-primary btn-sm"
+        class="btn-primary-tastor !py-1.5 !px-4 !text-xs"
         (click)="modalService.handleConfirm()"
       >
         {{ (modalService.modalState$ | async)?.options?.confirmText || 'Aceptar' }}
@@ -41,4 +56,3 @@
     </div>
   </div>
 </div>
-

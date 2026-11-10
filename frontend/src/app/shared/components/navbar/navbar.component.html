@@ -1,61 +1,86 @@
-<nav class="navbar">
-  <div class="container nav-content">
-    <a routerLink="/publicaciones" class="brand">
-      <div class="brand-logo">
-        <svg viewBox="0 0 64 64" class="logo-icon">
-          <rect width="64" height="64" rx="16" fill="url(#nav-grad)" />
-          <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+<nav class="sticky top-0 z-50 bg-[#090A0F]/85 backdrop-blur-md border-b border-tastor-dark-border">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- Brand -->
+    <a routerLink="/publicaciones" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 rounded-xl shadow-[0_0_15px_rgba(251,191,36,0.35)] group-hover:shadow-[0_0_22px_rgba(251,191,36,0.55)] transition-all transform group-hover:scale-105">
+        <svg viewBox="0 0 64 64" class="w-full h-full rounded-xl">
           <defs>
-            <linearGradient id="nav-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#6366f1" />
-              <stop offset="100%" stop-color="#ec4899" />
+            <linearGradient id="nav-yellow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047" />
+              <stop offset="100%" stop-color="#F59E0B" />
             </linearGradient>
           </defs>
+          <rect width="64" height="64" rx="16" fill="url(#nav-yellow-grad)" />
+          <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#090A0F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
         </svg>
       </div>
-      <span class="brand-name">Tastor</span>
+      <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent">
+        Tastor
+      </span>
     </a>
 
-    <div class="nav-links">
-      <a routerLink="/publicaciones" routerLinkActive="active" class="nav-item">
+    <!-- Nav Items -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a
+        routerLink="/publicaciones"
+        routerLinkActive="!text-amber-400 !bg-amber-400/10 !border-amber-400/25"
+        class="text-sm font-semibold text-slate-300 hover:text-white px-3.5 py-1.5 rounded-full border border-transparent hover:border-tastor-dark-border transition"
+      >
         Publicaciones
       </a>
 
       <!-- Si está autenticado -->
       <ng-container *ngIf="authService.currentUser$ | async as user; else guestNav">
-        <a routerLink="/perfil" routerLinkActive="active" class="nav-item user-pill">
+        <a
+          routerLink="/perfil"
+          routerLinkActive="!border-amber-400 !shadow-[0_0_15px_rgba(251,191,36,0.2)]"
+          class="flex items-center gap-2.5 bg-tastor-dark-card hover:bg-tastor-dark-hover border border-tastor-dark-border rounded-full py-1 px-3 transition shadow-sm"
+        >
           <img
             *ngIf="user.fotoUrl; else defaultAvatar"
             [src]="uploadsUrl + user.fotoUrl"
             alt="Avatar"
-            class="nav-avatar"
+            class="w-7 h-7 rounded-full object-cover ring-2 ring-amber-400/50"
           />
           <ng-template #defaultAvatar>
-            <div class="nav-avatar avatar-placeholder">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 font-bold text-xs flex items-center justify-center ring-2 ring-amber-400/50 uppercase">
               {{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}
             </div>
           </ng-template>
-          <span>{{ user.nombreUsuario }}</span>
-          <span class="badge" [ngClass]="user.rol === 'administrador' ? 'badge-admin' : 'badge-user'">
+          <span class="text-sm font-semibold text-slate-200 hidden sm:inline">{{ user.nombreUsuario }}</span>
+          <span
+            class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
+            [ngClass]="user.rol === 'administrador' ? 'bg-amber-400/15 text-amber-400 border border-amber-400/30' : 'bg-slate-800 text-slate-400 border border-slate-700'"
+          >
             {{ user.rol }}
           </span>
         </a>
 
-        <button type="button" class="btn btn-secondary btn-sm" (click)="onLogout()">
-          Cerrar Sesión
+        <button
+          type="button"
+          (click)="onLogout()"
+          class="text-xs font-semibold text-slate-400 hover:text-white bg-tastor-dark-card hover:bg-tastor-dark-hover border border-tastor-dark-border px-3.5 py-1.5 rounded-full transition"
+        >
+          Salir
         </button>
       </ng-container>
 
       <!-- Si es invitado -->
       <ng-template #guestNav>
-        <a routerLink="/login" routerLinkActive="active" class="nav-item">
+        <a
+          routerLink="/login"
+          routerLinkActive="!text-amber-400"
+          class="text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-full transition"
+        >
           Iniciar Sesión
         </a>
-        <a routerLink="/register" class="btn btn-primary btn-sm">
+        <a
+          routerLink="/register"
+          class="btn-primary-tastor !py-1.5 !px-4 !text-sm"
+        >
           Registrarse
         </a>
       </ng-template>
     </div>
   </div>
 </nav>
-

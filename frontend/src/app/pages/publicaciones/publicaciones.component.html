@@ -1,36 +1,103 @@
-<div class="page-container animate-fade-in">
-  <!-- Banner principal -->
-  <div class="hero-card card">
-    <div class="hero-badge">
-      <span>Sprint #1 — Autenticación y Navegación</span>
-    </div>
-    <h1 class="title-gradient">Bienvenido al Feed de Tastor</h1>
-    <p class="subtitle">
-      Conectate, compartí ideas y reaccioná a las publicaciones de la comunidad.
-    </p>
+<div class="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-8">
+  <!-- Hero Banner -->
+  <div class="card-tastor p-6 sm:p-10 relative overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-48 h-48 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="hero-actions" *ngIf="!(authService.currentUser$ | async)">
-      <a routerLink="/register" class="btn btn-primary">Registrate para publicar</a>
-      <a routerLink="/login" class="btn btn-secondary">Iniciar Sesión</a>
-    </div>
+    <div class="flex flex-col items-start gap-4">
+      <span class="badge-gold">
+        ✨ Sprint #1 — Autenticación y Navegación
+      </span>
 
-    <div class="user-greeting" *ngIf="authService.currentUser$ | async as user">
-      <p>Estás conectado como <strong>{{ user.nombre }} {{ user.apellido }}</strong> (&#64;{{ user.nombreUsuario }})</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+        Bienvenido a la comunidad de <span class="title-tastor-gradient">Tastor</span>
+      </h1>
+
+      <p class="text-slate-300 max-w-2xl text-base sm:text-lg">
+        Conectate, compartí tus publicaciones, interactuá con amigos y explorá el contenido de la red social.
+      </p>
+
+      <!-- Botones de Invitado -->
+      <div class="flex flex-wrap items-center gap-3 pt-2" *ngIf="!(authService.currentUser$ | async)">
+        <a routerLink="/register" class="btn-primary-tastor">
+          Registrate para publicar
+        </a>
+        <a routerLink="/login" class="btn-secondary-tastor">
+          Iniciar Sesión
+        </a>
+      </div>
+
+      <!-- Saludo si está conectado -->
+      <div
+        class="flex items-center gap-3 p-3.5 bg-amber-400/10 border border-amber-400/25 rounded-2xl w-full"
+        *ngIf="authService.currentUser$ | async as user"
+      >
+        <span class="text-xl">👋</span>
+        <p class="text-sm text-slate-200">
+          Hola <strong>{{ user.nombre }} {{ user.apellido }}</strong> (<span class="text-amber-400 font-semibold">&#64;{{ user.nombreUsuario }}</span>). Tu sesión está activa y protegida con JWT.
+        </p>
+      </div>
     </div>
   </div>
 
-  <!-- Estado del Feed -->
-  <div class="feed-section">
-    <div class="card empty-feed-card">
-      <div class="empty-icon">📰</div>
-      <h3>El muro de publicaciones está listo</h3>
-      <p>
-        El módulo de publicaciones está preparado para el <strong>Sprint #2</strong>, donde habilitaremos la creación de posts con imagen, paginación por fecha/likes y reacciones.
+  <!-- Vista previa del Muro de Publicaciones -->
+  <div class="space-y-6">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-bold text-white flex items-center gap-2">
+        <span>📰</span> Muro de Publicaciones
+      </h2>
+      <span class="badge-dark">
+        Próximamente: Sprint #2
+      </span>
+    </div>
+
+    <!-- Feed Card Mockup -->
+    <div class="card-tastor p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 text-slate-950 font-extrabold text-sm flex items-center justify-center ring-2 ring-amber-400/50">
+            NR
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-white">Nicolás Rumie Vittar</span>
+              <span class="badge-gold !text-[9px] !py-0.5 !px-1.5">Admin</span>
+            </div>
+            <p class="text-xs text-tastor-text-muted">&#64;nicolas · Hace unos momentos</p>
+          </div>
+        </div>
+        <span class="text-slate-500 text-sm">•••</span>
+      </div>
+
+      <p class="text-slate-200 text-sm leading-relaxed">
+        ¡Bienvenidos a <strong>Tastor</strong>! 🚀 La arquitectura base de NestJS, MongoDB Atlas y Angular 22 ya se encuentra 100% operativa y desplegada en la nube con el nuevo diseño <strong>Soft Dark & Velvet Gold</strong>.
       </p>
-      <div class="sprint-status">
-        <span class="badge badge-user">✓ Sprint 1: Auth & Perfil Activo</span>
+
+      <div class="flex items-center gap-6 pt-3 border-t border-tastor-dark-border text-xs text-tastor-text-muted">
+        <button class="flex items-center gap-1.5 hover:text-amber-400 transition">
+          <span>❤️</span> 12 Me gusta
+        </button>
+        <button class="flex items-center gap-1.5 hover:text-amber-400 transition">
+          <span>💬</span> 4 Comentarios
+        </button>
+        <button class="flex items-center gap-1.5 hover:text-amber-400 transition">
+          <span>🔗</span> Compartir
+        </button>
+      </div>
+    </div>
+
+    <!-- Estado del Sprint 1 y Próximos Pasos -->
+    <div class="card-tastor p-6 text-center space-y-3 bg-[#11141B] border-dashed border-tastor-dark-border">
+      <div class="text-3xl">🚀</div>
+      <h3 class="text-lg font-bold text-white">Módulo de Publicaciones preparado para el Sprint #2</h3>
+      <p class="text-sm text-tastor-text-muted max-w-lg mx-auto">
+        En el siguiente sprint habilitaremos el formulario de publicación con imágenes, selector de categoría, likes/reacciones en tiempo real y paginación cronológica.
+      </p>
+      <div class="flex flex-wrap justify-center gap-2 pt-2">
+        <span class="badge-dark text-emerald-400 !border-emerald-500/30 bg-emerald-500/10">✓ Registro con Avatar</span>
+        <span class="badge-dark text-emerald-400 !border-emerald-500/30 bg-emerald-500/10">✓ Login JWT Seguro</span>
+        <span class="badge-dark text-emerald-400 !border-emerald-500/30 bg-emerald-500/10">✓ Perfil de Usuario</span>
+        <span class="badge-gold">⚡ Tailwind & Soft Gold Design</span>
       </div>
     </div>
   </div>
 </div>
-
