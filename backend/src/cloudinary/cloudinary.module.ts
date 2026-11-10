@@ -7,3 +7,4 @@ import { CloudinaryService } from './cloudinary.service';
   exports: [CloudinaryProvider, CloudinaryService],
 })
 export class CloudinaryModule {}
+
