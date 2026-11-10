@@ -1,260 +1,346 @@
-<div class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
-  <div class="card-tastor p-6 sm:p-10 relative overflow-hidden">
-    <!-- Glow decorativo superior -->
-    <div class="absolute -top-24 -left-24 w-56 h-56 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-
-    <!-- Header -->
-    <div class="text-center mb-8">
-      <span class="badge-gold mb-3">Registro de Usuario</span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold title-tastor-gradient">
-        Creá tu cuenta en Tastor
-      </h2>
-      <p class="text-sm text-tastor-text-muted mt-2">
-        Unite a la comunidad, compartí tus publicaciones y descubrí contenido exclusivo
-      </p>
-    </div>
-
-    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-6">
-      <!-- Sección Foto de Perfil Upload y Preview -->
-      <div class="flex flex-col sm:flex-row items-center gap-6 p-4 bg-tastor-dark-input/60 rounded-2xl border border-tastor-dark-border">
-        <div class="relative w-24 h-24 rounded-full overflow-hidden flex-shrink-0 border-2 border-amber-400/40 shadow-[0_0_20px_rgba(251,191,36,0.2)] bg-[#14171E] flex items-center justify-center">
-          <img
-            *ngIf="imagePreview; else placeholder"
-            [src]="imagePreview"
-            alt="Vista previa"
-            class="w-full h-full object-cover"
-          />
-          <ng-template #placeholder>
-            <div class="text-center p-2">
-              <span class="text-2xl">📷</span>
-              <p class="text-[10px] text-tastor-text-muted font-medium mt-1">Sin avatar</p>
-            </div>
-          </ng-template>
-        </div>
-
-        <div class="flex-1 text-center sm:text-left space-y-2">
-          <p class="text-sm font-semibold text-slate-200">Foto de Perfil</p>
-          <p class="text-xs text-tastor-text-muted">Formatos admitidos: PNG, JPG o WEBP (máx. 5 MB)</p>
-          
-          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
-            <label
-              for="fotoInput"
-              class="btn-secondary-tastor !py-1.5 !px-4 !text-xs cursor-pointer hover:border-amber-400/50"
-            >
-              {{ imagePreview ? 'Cambiar imagen' : 'Seleccionar imagen' }}
-            </label>
-            <input
-              id="fotoInput"
-              type="file"
-              accept="image/png, image/jpeg, image/webp"
-              (change)="onFileSelected($event)"
-              class="hidden"
-            />
-            <button
-              *ngIf="imagePreview"
-              type="button"
-              (click)="removeImage()"
-              class="text-xs text-rose-400 hover:text-rose-300 px-3 py-1.5 rounded-full hover:bg-rose-500/10 transition"
-            >
-              Quitar
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Fila 1: Nombre y Apellido -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="nombre">
-            Nombre *
-          </label>
-          <input
-            id="nombre"
-            type="text"
-            formControlName="nombre"
-            placeholder="Ej: Nicolás"
-            class="input-tastor"
-            [class.!border-rose-500]="isFieldInvalid('nombre')"
-          />
-          <p *ngIf="isFieldInvalid('nombre')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <span>⚠️</span> Nombre obligatorio (mínimo 2 letras).
-          </p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="apellido">
-            Apellido *
-          </label>
-          <input
-            id="apellido"
-            type="text"
-            formControlName="apellido"
-            placeholder="Ej: Rumie"
-            class="input-tastor"
-            [class.!border-rose-500]="isFieldInvalid('apellido')"
-          />
-          <p *ngIf="isFieldInvalid('apellido')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <span>⚠️</span> Apellido obligatorio (mínimo 2 letras).
-          </p>
-        </div>
-      </div>
-
-      <!-- Fila 2: Correo y Nombre de Usuario -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="correo">
-            Correo Electrónico *
-          </label>
-          <input
-            id="correo"
-            type="email"
-            formControlName="correo"
-            placeholder="correo@ejemplo.com"
-            class="input-tastor"
-            [class.!border-rose-500]="isFieldInvalid('correo')"
-          />
-          <p *ngIf="isFieldInvalid('correo')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <span>⚠️</span> Ingresá un correo electrónico válido.
-          </p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="nombreUsuario">
-            Nombre de Usuario *
-          </label>
-          <input
-            id="nombreUsuario"
-            type="text"
-            formControlName="nombreUsuario"
-            placeholder="Ej: nico_rumie"
-            class="input-tastor"
-            [class.!border-rose-500]="isFieldInvalid('nombreUsuario')"
-          />
-          <p *ngIf="isFieldInvalid('nombreUsuario')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <span>⚠️</span> Solo letras, números y guión bajo (mín. 3).
-          </p>
-        </div>
-      </div>
-
-      <!-- Fila 3: Contraseña y Repetir Contraseña -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="password">
-            Contraseña *
-          </label>
-          <input
-            id="password"
-            type="password"
-            formControlName="password"
-            placeholder="Mínimo 8 caract., 1 mayús. y 1 núm."
-            class="input-tastor"
-            [class.!border-rose-500]="isFieldInvalid('password')"
-          />
-          <p *ngIf="isFieldInvalid('password')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <span>⚠️</span> Mínimo 8 car., 1 mayúscula y 1 número.
-          </p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="repetirPassword">
-            Repetir Contraseña *
-          </label>
-          <input
-            id="repetirPassword"
-            type="password"
-            formControlName="repetirPassword"
-            placeholder="Repetí tu contraseña"
-            class="input-tastor"
-            [class.!border-rose-500]="isFieldInvalid('repetirPassword')"
-          />
-          <p *ngIf="isFieldInvalid('repetirPassword')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <span>⚠️</span> Las contraseñas no coinciden.
-          </p>
-        </div>
-      </div>
-
-      <!-- Fila 4: Fecha de Nacimiento y Rol -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="fechaNacimiento">
-            Fecha de Nacimiento *
-          </label>
-          <input
-            id="fechaNacimiento"
-            type="date"
-            formControlName="fechaNacimiento"
-            class="input-tastor text-slate-200"
-            [class.!border-rose-500]="isFieldInvalid('fechaNacimiento')"
-          />
-          <p *ngIf="isFieldInvalid('fechaNacimiento')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-            <span>⚠️</span> La fecha de nacimiento es obligatoria.
-          </p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-            Perfil / Rol *
-          </label>
-          <div class="grid grid-cols-2 gap-2">
-            <label
-              class="flex items-center justify-center gap-2 p-3 rounded-xl border cursor-pointer transition text-sm font-semibold select-none"
-              [ngClass]="registerForm.get('rol')?.value === 'usuario'
-                ? 'bg-amber-400/10 border-amber-400 text-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.2)]'
-                : 'bg-tastor-dark-input border-tastor-dark-border text-slate-400 hover:border-slate-600'"
-            >
-              <input type="radio" formControlName="rol" value="usuario" class="hidden" />
-              <span>👤 Usuario</span>
-            </label>
-
-            <label
-              class="flex items-center justify-center gap-2 p-3 rounded-xl border cursor-pointer transition text-sm font-semibold select-none"
-              [ngClass]="registerForm.get('rol')?.value === 'administrador'
-                ? 'bg-amber-400/10 border-amber-400 text-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.2)]'
-                : 'bg-tastor-dark-input border-tastor-dark-border text-slate-400 hover:border-slate-600'"
-            >
-              <input type="radio" formControlName="rol" value="administrador" class="hidden" />
-              <span>👑 Administrador</span>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <!-- Descripción Breve (Bio) -->
-      <div>
-        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="descripcion">
-          Descripción Breve (Bio)
-        </label>
-        <textarea
-          id="descripcion"
-          formControlName="descripcion"
-          rows="3"
-          placeholder="Contanos algo sobre vos, tus intereses o tu experiencia..."
-          class="input-tastor resize-none"
-        ></textarea>
-      </div>
-
-      <!-- Botón de Envío -->
-      <button
-        type="submit"
-        class="btn-primary-tastor w-full !py-3.5 !text-base"
-        [disabled]="isLoading"
-      >
-        <span *ngIf="isLoading" class="flex items-center gap-2">
-          <svg class="animate-spin h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-          </svg>
-          Creando tu cuenta en Tastor...
-        </span>
-        <span *ngIf="!isLoading">Registrarme en Tastor</span>
-      </button>
-
-      <div class="text-center text-sm text-tastor-text-muted pt-2">
-        ¿Ya tenés una cuenta?
-        <a routerLink="/login" class="text-amber-400 hover:text-amber-300 font-semibold ml-1 underline decoration-amber-400/40 hover:decoration-amber-300 transition">
-          Iniciá sesión aquí
-        </a>
-      </div>
-    </form>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <!-- Cabecera de la Página -->
+  <div class="text-center mb-8 sm:mb-10">
+    <span class="badge-gold mb-3">Registro en 3 Pasos</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold title-tastor-gradient">
+      Creá tu cuenta en Tastor
+    </h1>
+    <p class="text-sm sm:text-base text-tastor-text-muted mt-2 max-w-xl mx-auto">
+      Configurá tu perfil, completá tus credenciales y unite a la comunidad de Tastor.
+    </p>
   </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <!-- Grilla de 3 Columnas / Tarjetas según wireframe -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- ==========================================
+           COLUMNA 1: FOTO DE PERFIL (lg:col-span-3)
+           ========================================== -->
+      <div class="lg:col-span-3 flex flex-col">
+        <div class="card-tastor p-6 flex flex-col justify-between h-full space-y-6">
+          <div>
+            <!-- Header Tarjeta 1 -->
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-amber-400 font-extrabold text-base">01.</span>
+              <h3 class="text-base font-bold text-white">Foto de Perfil</h3>
+            </div>
+            <p class="text-xs text-tastor-text-muted mb-5">
+              Subí la foto que te identificará en el muro y comentarios.
+            </p>
+
+            <!-- Recuadro Grande de Foto / Preview -->
+            <div class="relative w-40 h-40 sm:w-44 sm:h-44 mx-auto rounded-3xl overflow-hidden border-2 border-dashed border-amber-400/40 bg-[#0A0D13] flex flex-col items-center justify-center shadow-[inset_0_2px_8px_rgba(0,0,0,0.8),0_0_25px_rgba(251,191,36,0.15)] group transition-all">
+              <img
+                *ngIf="imagePreview; else placeholderBox"
+                [src]="imagePreview"
+                alt="Vista previa del avatar"
+                class="w-full h-full object-cover"
+              />
+              <ng-template #placeholderBox>
+                <div class="text-center p-3 flex flex-col items-center gap-2">
+                  <div class="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-2xl text-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.15)]">
+                    📷
+                  </div>
+                  <span class="text-xs font-semibold text-slate-300">Sin foto elegida</span>
+                  <span class="text-[10px] text-tastor-text-muted">Hacé clic abajo para cargar</span>
+                </div>
+              </ng-template>
+
+              <!-- Overlay si hay imagen -->
+              <div *ngIf="imagePreview" class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <span class="text-xs font-bold text-amber-300 bg-slate-900/80 px-2.5 py-1 rounded-full">Cambiar</span>
+              </div>
+            </div>
+
+            <!-- Controles de la Foto -->
+            <div class="mt-5 space-y-2">
+              <label
+                for="fotoInput"
+                class="btn-secondary-tastor w-full !py-2.5 !text-xs cursor-pointer hover:border-amber-400/50 flex items-center justify-center gap-2"
+              >
+                <span>📁</span>
+                {{ imagePreview ? 'Cambiar imagen' : 'Seleccionar imagen' }}
+              </label>
+              <input
+                id="fotoInput"
+                type="file"
+                accept="image/png, image/jpeg, image/webp"
+                (change)="onFileSelected($event)"
+                class="hidden"
+              />
+
+              <button
+                *ngIf="imagePreview"
+                type="button"
+                (click)="removeImage()"
+                class="w-full text-xs text-rose-400 hover:text-rose-300 py-1.5 rounded-full hover:bg-rose-500/10 transition"
+              >
+                ✕ Quitar imagen
+              </button>
+            </div>
+          </div>
+
+          <!-- Micro-tarjeta de ayuda -->
+          <div class="p-3 bg-[#0A0D13]/70 rounded-2xl border border-tastor-dark-border space-y-1.5 text-[11px] text-tastor-text-muted">
+            <div class="flex items-center gap-1.5 text-amber-400 font-semibold">
+              <span>💡</span> Formatos válidos
+            </div>
+            <p>JPG, PNG o WEBP con un tamaño máximo de 5 megabytes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           COLUMNA 2: DATOS PERSONALES (lg:col-span-5)
+           ========================================== -->
+      <div class="lg:col-span-5 flex flex-col">
+        <div class="card-tastor p-6 flex flex-col justify-between h-full space-y-4">
+          <div>
+            <!-- Header Tarjeta 2 -->
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-amber-400 font-extrabold text-base">02.</span>
+              <h3 class="text-base font-bold text-white">Datos Personales & Acceso</h3>
+            </div>
+            <p class="text-xs text-tastor-text-muted mb-4">
+              Información requerida para autenticarte y verificar tu identidad.
+            </p>
+
+            <div class="space-y-3.5">
+              <!-- Fila 1: Nombre y Apellido -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1" for="nombre">
+                    Nombre *
+                  </label>
+                  <input
+                    id="nombre"
+                    type="text"
+                    formControlName="nombre"
+                    placeholder="Ej: Nicolás"
+                    class="input-tastor !py-2 !text-sm"
+                    [class.!border-rose-500]="isFieldInvalid('nombre')"
+                  />
+                  <p *ngIf="isFieldInvalid('nombre')" class="text-[10px] text-rose-400 mt-1">
+                    ⚠️ Mínimo 2 letras.
+                  </p>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1" for="apellido">
+                    Apellido *
+                  </label>
+                  <input
+                    id="apellido"
+                    type="text"
+                    formControlName="apellido"
+                    placeholder="Ej: Rumie"
+                    class="input-tastor !py-2 !text-sm"
+                    [class.!border-rose-500]="isFieldInvalid('apellido')"
+                  />
+                  <p *ngIf="isFieldInvalid('apellido')" class="text-[10px] text-rose-400 mt-1">
+                    ⚠️ Mínimo 2 letras.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Fila 2: Correo Electrónico -->
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1" for="correo">
+                  Correo Electrónico *
+                </label>
+                <input
+                  id="correo"
+                  type="email"
+                  formControlName="correo"
+                  placeholder="ejemplo@correo.com"
+                  class="input-tastor !py-2 !text-sm"
+                  [class.!border-rose-500]="isFieldInvalid('correo')"
+                />
+                <p *ngIf="isFieldInvalid('correo')" class="text-[10px] text-rose-400 mt-1">
+                  ⚠️ Ingresá un correo electrónico válido.
+                </p>
+              </div>
+
+              <!-- Fila 3: Nombre de Usuario -->
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1" for="nombreUsuario">
+                  Nombre de Usuario *
+                </label>
+                <input
+                  id="nombreUsuario"
+                  type="text"
+                  formControlName="nombreUsuario"
+                  placeholder="Ej: nico_rumie"
+                  class="input-tastor !py-2 !text-sm"
+                  [class.!border-rose-500]="isFieldInvalid('nombreUsuario')"
+                />
+                <p *ngIf="isFieldInvalid('nombreUsuario')" class="text-[10px] text-rose-400 mt-1">
+                  ⚠️ Solo letras, números y _ (mín. 3).
+                </p>
+              </div>
+
+              <!-- Fila 4: Contraseñas -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1" for="password">
+                    Contraseña *
+                  </label>
+                  <input
+                    id="password"
+                    type="password"
+                    formControlName="password"
+                    placeholder="Mín. 8 car, 1 may, 1 núm"
+                    class="input-tastor !py-2 !text-sm"
+                    [class.!border-rose-500]="isFieldInvalid('password')"
+                  />
+                  <p *ngIf="isFieldInvalid('password')" class="text-[10px] text-rose-400 mt-1">
+                    ⚠️ Mín. 8 car, 1 mayús y 1 núm.
+                  </p>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1" for="repetirPassword">
+                    Repetir Contraseña *
+                  </label>
+                  <input
+                    id="repetirPassword"
+                    type="password"
+                    formControlName="repetirPassword"
+                    placeholder="Repetí la clave"
+                    class="input-tastor !py-2 !text-sm"
+                    [class.!border-rose-500]="isFieldInvalid('repetirPassword')"
+                  />
+                  <p *ngIf="isFieldInvalid('repetirPassword')" class="text-[10px] text-rose-400 mt-1">
+                    ⚠️ Las claves no coinciden.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Fila 5: Fecha de Nacimiento -->
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1" for="fechaNacimiento">
+                  Fecha de Nacimiento *
+                </label>
+                <input
+                  id="fechaNacimiento"
+                  type="date"
+                  formControlName="fechaNacimiento"
+                  class="input-tastor !py-2 !text-sm text-slate-200"
+                  [class.!border-rose-500]="isFieldInvalid('fechaNacimiento')"
+                />
+                <p *ngIf="isFieldInvalid('fechaNacimiento')" class="text-[10px] text-rose-400 mt-1">
+                  ⚠️ Fecha obligatoria.
+                </p>
+              </div>
+
+              <!-- Fila 6: Rol / Perfil -->
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
+                  Rol de la Cuenta *
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label
+                    class="flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer transition text-xs font-semibold select-none shadow-sm"
+                    [ngClass]="registerForm.get('rol')?.value === 'usuario'
+                      ? 'bg-amber-400/15 border-amber-400 text-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.2)]'
+                      : 'bg-[#0A0D13] border-tastor-dark-border text-slate-400 hover:border-slate-600'"
+                  >
+                    <input type="radio" formControlName="rol" value="usuario" class="hidden" />
+                    <span>👤 Usuario</span>
+                  </label>
+
+                  <label
+                    class="flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer transition text-xs font-semibold select-none shadow-sm"
+                    [ngClass]="registerForm.get('rol')?.value === 'administrador'
+                      ? 'bg-amber-400/15 border-amber-400 text-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.2)]'
+                      : 'bg-[#0A0D13] border-tastor-dark-border text-slate-400 hover:border-slate-600'"
+                  >
+                    <input type="radio" formControlName="rol" value="administrador" class="hidden" />
+                    <span>👑 Administrador</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           COLUMNA 3: DESCRIPCIÓN & BOTÓN (lg:col-span-4)
+           ========================================== -->
+      <div class="lg:col-span-4 flex flex-col">
+        <div class="card-tastor p-6 flex flex-col justify-between h-full space-y-6">
+          <div class="space-y-4">
+            <!-- Header Tarjeta 3 -->
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-amber-400 font-extrabold text-base">03.</span>
+              <h3 class="text-base font-bold text-white">Biografía & Confirmación</h3>
+            </div>
+            <p class="text-xs text-tastor-text-muted">
+              Contale a la comunidad tus gustos o de qué tratarán tus publicaciones.
+            </p>
+
+            <!-- Textarea de Descripción -->
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1" for="descripcion">
+                Descripción Breve (Bio)
+              </label>
+              <textarea
+                id="descripcion"
+                formControlName="descripcion"
+                rows="6"
+                placeholder="Contanos algo sobre vos, tu experiencia, hobbies o proyectos..."
+                class="input-tastor resize-none !text-sm"
+              ></textarea>
+            </div>
+
+            <!-- Garantías de Seguridad / Requisitos de la cátedra -->
+            <div class="p-3.5 bg-[#0A0D13]/80 rounded-2xl border border-tastor-dark-border space-y-2">
+              <p class="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                🛡️ Seguridad y Buenas Prácticas
+              </p>
+              <ul class="text-[11px] text-tastor-text-muted space-y-1.5">
+                <li class="flex items-center gap-1.5 text-emerald-400">
+                  <span>✓</span> Contraseña encriptada con bcryptjs (Salt 10)
+                </li>
+                <li class="flex items-center gap-1.5 text-emerald-400">
+                  <span>✓</span> Sesión con JWT firmado por 15 minutos
+                </li>
+                <li class="flex items-center gap-1.5 text-emerald-400">
+                  <span>✓</span> Sin alertas invasivas (Modal UI interactivo)
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Botón de Envío y Footer -->
+          <div class="space-y-3 pt-2">
+            <button
+              type="submit"
+              class="btn-primary-tastor w-full !py-3.5 !text-base font-bold shadow-[0_0_25px_rgba(251,191,36,0.35)] hover:shadow-[0_0_35px_rgba(251,191,36,0.6)]"
+              [disabled]="isLoading"
+            >
+              <span *ngIf="isLoading" class="flex items-center gap-2">
+                <svg class="animate-spin h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                </svg>
+                Creando cuenta...
+              </span>
+              <span *ngIf="!isLoading">Registrarme en Tastor 🚀</span>
+            </button>
+
+            <div class="text-center text-xs text-tastor-text-muted">
+              ¿Ya tenés una cuenta?
+              <a routerLink="/login" class="text-amber-400 hover:text-amber-300 font-semibold ml-1 underline decoration-amber-400/40 hover:decoration-amber-300 transition">
+                Iniciá sesión aquí
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
 </div>

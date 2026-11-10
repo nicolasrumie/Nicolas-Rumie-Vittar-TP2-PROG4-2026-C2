@@ -56,11 +56,20 @@
 
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--tastor-bg-canvas);
+  background-color: #08090D;
   color: var(--tastor-text-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   padding-bottom: 4rem;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 10% -5%, rgba(251, 191, 36, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 900px 600px at 90% 105%, rgba(245, 158, 11, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 700px 400px at 50% 50%, rgba(251, 191, 36, 0.02) 0%, transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px, 20px 20px;
+  background-attachment: fixed;
 }
 
 .container {

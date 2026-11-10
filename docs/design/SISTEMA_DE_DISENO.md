@@ -99,13 +99,19 @@ flowchart LR
   - Fondo: Transparente con borde `#FBBF24` y texto `#FBBF24`.
   - Hover: Fondo amarillo sutil al 10%.
 
-#### 4.3. Tarjetas (`.card`) y Formularios
-- **Bordes:** `border-radius: 20px`.
-- **Borde exterior:** `1px solid #232733`.
-- **Inputs (`.form-control`):**
-  - Fondo: `#0D0F14` (más oscuro que la tarjeta para generar profundidad cóncava).
-  - Borde al hacer foco: Se ilumina en amarillo `#FBBF24` con sombra suave.
-  - Esquinas: `12px` de radio.
+#### 4.3. Tarjetas (`.card`) y Formularios en Relieve Táctil
+- **Bordes:** `border-radius: 24px` (`1.5rem`).
+- **Relieve Táctil (Bisel Superior):** `border: 1px solid rgba(255, 255, 255, 0.07)` y `border-top: 1px solid rgba(251, 191, 36, 0.28)` que emula una superficie iluminada en 3D.
+- **Inputs (`.form-control` / `.input-tastor`):**
+  - Fondo: Gradiente cóncavo de `#090B0F` a `#0D1017` con sombra interior `inset 0 2px 4px 0 rgba(0, 0, 0, 0.6)`.
+  - Borde al hacer foco: Iluminación en amarillo `#FBBF24` con halo suave `0 0 16px rgba(251, 191, 36, 0.18)`.
+  - Esquinas: `14px` de radio.
+
+#### 4.4. Estructura de Registro en 3 Columnas (Tri-Grid)
+El formulario de registro se distribuye en 3 tarjetas independientes y armónicas:
+1. **Columna 1 — Foto de Perfil:** Contenedor táctil con preview en gran tamaño, soporte para selección y remoción de avatar, más especificaciones de formato (PNG, JPG, WEBP).
+2. **Columna 2 — Datos Personales & Acceso:** Campos ordenados en sub-grillas para Nombre, Apellido, Correo, Usuario, Contraseñas con requisitos visuales, Fecha de Nacimiento y selector interactivo de Perfil (Usuario / Administrador).
+3. **Columna 3 — Biografía & Finalizar:** Área espaciosa para la descripción breve (Bio), checklist de seguridad académica (bcryptjs, JWT 15m, UI sin alerts) y botón de confirmación de acción con resplandor dorado.
 
 #### 4.4. Sistema de Modales (`<app-modal>`)
 - **Backdrop:** Fondo negro translúcido al 75% con desenfoque de 8px.
