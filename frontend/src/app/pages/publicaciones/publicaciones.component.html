@@ -1,0 +1,35 @@
+<div class="page-container animate-fade-in">
+  <!-- Banner principal -->
+  <div class="hero-card card">
+    <div class="hero-badge">
+      <span>Sprint #1 — Autenticación y Navegación</span>
+    </div>
+    <h1 class="title-gradient">Bienvenido al Feed de Tastor</h1>
+    <p class="subtitle">
+      Conectate, compartí ideas y reaccioná a las publicaciones de la comunidad.
+    </p>
+
+    <div class="hero-actions" *ngIf="!(authService.currentUser$ | async)">
+      <a routerLink="/register" class="btn btn-primary">Registrate para publicar</a>
+      <a routerLink="/login" class="btn btn-secondary">Iniciar Sesión</a>
+    </div>
+
+    <div class="user-greeting" *ngIf="authService.currentUser$ | async as user">
+      <p>Estás conectado como <strong>{{ user.nombre }} {{ user.apellido }}</strong> (&#64;{{ user.nombreUsuario }})</p>
+    </div>
+  </div>
+
+  <!-- Estado del Feed -->
+  <div class="feed-section">
+    <div class="card empty-feed-card">
+      <div class="empty-icon">📰</div>
+      <h3>El muro de publicaciones está listo</h3>
+      <p>
+        El módulo de publicaciones está preparado para el <strong>Sprint #2</strong>, donde habilitaremos la creación de posts con imagen, paginación por fecha/likes y reacciones.
+      </p>
+      <div class="sprint-status">
+        <span class="badge badge-user">✓ Sprint 1: Auth & Perfil Activo</span>
+      </div>
+    </div>
+  </div>
+</div>

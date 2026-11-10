@@ -1,0 +1,79 @@
+<div class="page-container animate-fade-in">
+  <ng-container *ngIf="authService.currentUser$ | async as user; else notLogged">
+    <div class="card profile-card">
+      <div class="profile-banner"></div>
+
+      <div class="profile-content">
+        <div class="profile-avatar-wrapper">
+          <img
+            *ngIf="user.fotoUrl; else defaultAvatar"
+            [src]="uploadsUrl + user.fotoUrl"
+            alt="Foto de perfil"
+            class="profile-avatar-img"
+          />
+          <ng-template #defaultAvatar>
+            <div class="profile-avatar-placeholder">
+              {{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="profile-identity">
+          <div class="name-badge-row">
+            <h2>{{ user.nombre }} {{ user.apellido }}</h2>
+            <span class="badge" [ngClass]="user.rol === 'administrador' ? 'badge-admin' : 'badge-user'">
+              {{ user.rol }}
+            </span>
+          </div>
+          <p class="profile-username">&#64;{{ user.nombreUsuario }}</p>
+        </div>
+
+        <p class="profile-bio" *ngIf="user.descripcion">
+          {{ user.descripcion }}
+        </p>
+
+        <div class="profile-meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Correo Electrónico</span>
+            <span class="meta-value">{{ user.correo }}</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-label">Fecha de Nacimiento</span>
+            <span class="meta-value">{{ user.fechaNacimiento | date:'dd/MM/yyyy' }}</span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-label">Estado de la Cuenta</span>
+            <span class="meta-value text-success">
+              {{ user.activo ? 'Activa' : 'Deshabilitada' }}
+            </span>
+          </div>
+
+          <div class="meta-item">
+            <span class="meta-label">Miembro desde</span>
+            <span class="meta-value">{{ (user.createdAt || '2026-11-10') | date:'MMMM yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="sprint-notice">
+          <p>
+            📌 <em>En el <strong>Sprint #2</strong> este perfil mostrará tus últimas 3 publicaciones activas y sus comentarios asociados.</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #notLogged>
+    <div class="card empty-profile-card">
+      <div class="empty-icon">🔒</div>
+      <h2>Acceso a Mi Perfil</h2>
+      <p class="subtitle">Debes iniciar sesión para visualizar los datos de tu perfil.</p>
+      <div class="actions">
+        <a routerLink="/login" class="btn btn-primary">Iniciar Sesión</a>
+        <a routerLink="/register" class="btn btn-secondary">Crear Cuenta</a>
+      </div>
+    </div>
+  </ng-template>
+</div>
