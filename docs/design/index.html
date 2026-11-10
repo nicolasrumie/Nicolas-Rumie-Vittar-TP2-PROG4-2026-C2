@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tastor — Showroom de Diseño & Tokens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="showroom-header">
+    <div class="container header-content">
+      <div class="brand-wrapper">
+        <svg class="brand-logo-icon" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="logo-yellow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047" />
+              <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#logo-yellow-grad)" />
+          <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#090A0F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        </svg>
+        <span class="brand-title">Tastor</span>
+      </div>
+      <span class="header-tag">Design System v1.0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-pill">
+        <span>✨</span> Concepto: Soft Dark & Velvet Gold
+      </div>
+      <h1 class="hero-title">
+        Diseño para <span class="title-gradient">Tastor</span>
+      </h1>
+      <p class="hero-subtitle">
+        Una identidad visual atractiva, moderna y envolvente construida con Negro profundo, Gris carbón suave y acentos dorados/ámbar energizantes.
+      </p>
+    </section>
+
+    <!-- 1. Paleta Cromática -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">🎨 1. Paleta Cromática (Tokens)</h2>
+        <p class="section-desc">Colores primarios, superficies de fondo y contraste de acento.</p>
+      </div>
+
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #FBBF24;"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">Amarillo Tastor</p>
+            <p class="swatch-hex">#FBBF24</p>
+            <p class="swatch-role">Botones primarios y foco</p>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #F59E0B;"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">Ámbar Hover</p>
+            <p class="swatch-hex">#F59E0B</p>
+            <p class="swatch-role">Hover y estados activos</p>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #FDE047;"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">Amarillo Highlight</p>
+            <p class="swatch-hex">#FDE047</p>
+            <p class="swatch-role">Gradientes y luces</p>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #090A0F; border: 1px solid #232733;"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">Negro Canvas</p>
+            <p class="swatch-hex">#090A0F</p>
+            <p class="swatch-role">Fondo de la aplicación</p>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #14171E;"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">Gris Carbón (Card)</p>
+            <p class="swatch-hex">#14171E</p>
+            <p class="swatch-role">Superficie de tarjetas</p>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #1A1E27;"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">Gris Hover</p>
+            <p class="swatch-hex">#1A1E27</p>
+            <p class="swatch-role">Hover en publicaciones</p>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #0D0F14; border: 1px solid #232733;"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">Gris Input</p>
+            <p class="swatch-hex">#0D0F14</p>
+            <p class="swatch-role">Campos de formularios</p>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background: #232733;"></div>
+          <div class="swatch-info">
+            <p class="swatch-name">Borde Sutil</p>
+            <p class="swatch-hex">#232733</p>
+            <p class="swatch-role">Líneas divisorias soft</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Botones e Interacciones -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">🔘 2. Botones & Microinteracciones</h2>
+        <p class="section-desc">Formatos tipo píldora (*pill*) con elevación y resplandor suave (*glow*).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-showcase">
+          <p class="card-subtitle">Variantes Principales</p>
+          <div class="buttons-flex">
+            <button class="btn btn-primary">Botón Primario</button>
+            <button class="btn btn-secondary">Botón Secundario</button>
+            <button class="btn btn-outline">Botón Outline</button>
+            <button class="btn btn-danger">Eliminar</button>
+          </div>
+        </div>
+
+        <div class="card-showcase">
+          <p class="card-subtitle">Tamaños e Iconos</p>
+          <div class="buttons-flex">
+            <button class="btn btn-primary btn-sm">⚡ Publicar</button>
+            <button class="btn btn-secondary btn-sm">💬 Comentar</button>
+            <button class="btn btn-outline btn-sm">👤 Mi Perfil</button>
+            <button class="btn btn-primary" style="opacity: 0.5; cursor: not-allowed;" disabled>Deshabilitado</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Formularios e Inputs -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">📝 3. Formularios & Estados de Validación</h2>
+        <p class="section-desc">Inputs con fondo profundo, foco con resplandor dorado y alertas integradas.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-showcase">
+          <p class="card-subtitle">Estado Normal & Activo (Foco)</p>
+          <div class="form-group">
+            <label class="form-label">Nombre de Usuario</label>
+            <input type="text" class="form-control" value="nicolasrumie" placeholder="Tu usuario" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Correo Electrónico (Hacé clic para ver el foco dorado)</label>
+            <input type="email" class="form-control" placeholder="nombre@ejemplo.com" />
+          </div>
+        </div>
+
+        <div class="card-showcase">
+          <p class="card-subtitle">Estado de Error / Validación</p>
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <input type="password" class="form-control is-invalid" value="1234" />
+            <span class="invalid-feedback">La contraseña debe tener mínimo 8 caracteres, 1 mayúscula y 1 número.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Biografía</label>
+            <textarea class="form-control" rows="2" placeholder="Escribí una breve descripción..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Insignias, Badges y Avatares -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">🏷️ 4. Badges de Roles & Avatares</h2>
+        <p class="section-desc">Identificación visual clara para administradores y usuarios.</p>
+      </div>
+
+      <div class="card-showcase">
+        <p class="card-subtitle">Insignias de Rol y Estado</p>
+        <div class="badges-flex" style="align-items: center;">
+          <span class="badge badge-admin">👑 Administrador</span>
+          <span class="badge badge-user">👤 Usuario</span>
+          <span class="badge badge-active">● Cuenta Activa</span>
+          <span class="badge" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);">● Deshabilitada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Mockup de Publicación y Modal -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">📱 5. Previsualización de Componentes en Vivo</h2>
+        <p class="section-desc">Así lucirá una tarjeta de publicación y el sistema de modales interactivo.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Mockup Post -->
+        <div class="post-card-mockup">
+          <div class="post-header">
+            <div class="post-avatar">NR</div>
+            <div class="post-user-info">
+              <span class="post-user-name">
+                Nicolás Rumie
+                <span class="badge badge-admin" style="font-size: 0.65rem; padding: 0.15rem 0.5rem;">Admin</span>
+              </span>
+              <span class="post-username">&#64;nicolasrumie • Hace 10 minutos</span>
+            </div>
+          </div>
+
+          <h3 class="post-title">¡Nuevo diseño para Tastor en marcha! 🚀</h3>
+          <p class="post-body">
+            Acabamos de implementar la paleta Soft Dark & Velvet Gold: fondo negro obsidiana, tarjetas carbón suave y acentos en amarillo dorado. ¿Qué les parece?
+          </p>
+
+          <div class="post-footer">
+            <button class="post-action active">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span>24 Me gusta</span>
+            </button>
+
+            <button class="post-action">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>8 Comentarios</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mockup Modal -->
+        <div class="modal-preview-box">
+          <div class="modal-dialog-mockup">
+            <div class="modal-mockup-header">
+              <div class="modal-icon-circle">✓</div>
+              <h4 class="modal-dialog-title">¡Publicación Creada!</h4>
+            </div>
+            <p class="modal-dialog-body">
+              Tu publicación se ha guardado exitosamente y ya es visible para toda la comunidad de Tastor.
+            </p>
+            <div class="modal-dialog-footer">
+              <button class="btn btn-primary btn-sm">Aceptar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
