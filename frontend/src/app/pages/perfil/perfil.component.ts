@@ -16,3 +16,4 @@ export class PerfilComponent {
 
   constructor(public authService: AuthService) {}
 }
+

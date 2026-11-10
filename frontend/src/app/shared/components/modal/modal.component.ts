@@ -12,3 +12,4 @@ import { ModalService } from '../../../core/services/modal.service';
 export class ModalComponent {
   constructor(public modalService: ModalService) {}
 }
+

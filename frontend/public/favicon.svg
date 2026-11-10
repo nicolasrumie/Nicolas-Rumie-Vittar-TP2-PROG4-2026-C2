@@ -9,3 +9,4 @@
   <rect width="64" height="64" rx="16" fill="url(#grad)" />
   <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 </svg>
+
