@@ -51,7 +51,7 @@ tastor/
 
 ### Sprint #1 — Cimientos, Autenticación y Perfil (✓ Completado)
 - Configuración de proyectos Frontend (Angular 22 + Tailwind CSS) y Backend (NestJS + MongoDB Atlas).
-- Sistema de diseño propio "Soft Dark & Velvet Gold" con relieve táctil, degradados dorados y tarjetas carbón.
+- Sistema de diseño propio con relieve táctil, degradados dorados y tarjetas carbón.
 - Módulo de Autenticación completo con encriptación de contraseñas mediante Bcrypt y carga de foto de perfil (Multer).
 - Pantallas funcionales con validaciones reactivas y 0 alerts:
   - **Registro:** Formulario organizado en 3 grillas (Foto de perfil con preview, Datos personales y Bio con confirmación).

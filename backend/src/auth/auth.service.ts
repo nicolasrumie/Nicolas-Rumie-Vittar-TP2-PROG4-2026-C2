@@ -6,6 +6,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { UsersService } from '../users/users.service';
+import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { JwtPayload } from './strategies/jwt.strategy';
@@ -15,6 +16,7 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
+    private readonly cloudinaryService: CloudinaryService,
   ) {}
 
   async register(registerDto: RegisterDto, file?: Express.Multer.File) {
@@ -38,7 +40,10 @@ export class AuthService {
 
     const hashedPassword = await bcrypt.hash(registerDto.password, 10);
 
-    const fotoUrl = file ? `/uploads/avatars/${file.filename}` : '';
+    let fotoUrl = '';
+    if (file) {
+      fotoUrl = await this.cloudinaryService.uploadAvatar(file);
+    }
 
     const newUser = await this.usersService.create({
       nombre: registerDto.nombre,
