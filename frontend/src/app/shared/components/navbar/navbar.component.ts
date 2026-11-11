@@ -16,6 +16,14 @@ export class NavbarComponent {
 
   constructor(public authService: AuthService) {}
 
+  getAvatarUrl(fotoUrl?: string): string {
+    if (!fotoUrl) return '';
+    if (fotoUrl.startsWith('http://') || fotoUrl.startsWith('https://')) {
+      return fotoUrl;
+    }
+    return `${this.uploadsUrl}${fotoUrl.startsWith('/') ? '' : '/'}${fotoUrl}`;
+  }
+
   onLogout(): void {
     this.authService.logout();
   }

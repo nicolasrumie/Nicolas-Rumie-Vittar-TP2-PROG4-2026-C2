@@ -15,5 +15,13 @@ export class PerfilComponent {
   uploadsUrl = environment.uploadsUrl;
 
   constructor(public authService: AuthService) {}
+
+  getAvatarUrl(fotoUrl?: string): string {
+    if (!fotoUrl) return '';
+    if (fotoUrl.startsWith('http://') || fotoUrl.startsWith('https://')) {
+      return fotoUrl;
+    }
+    return `${this.uploadsUrl}${fotoUrl.startsWith('/') ? '' : '/'}${fotoUrl}`;
+  }
 }
 
