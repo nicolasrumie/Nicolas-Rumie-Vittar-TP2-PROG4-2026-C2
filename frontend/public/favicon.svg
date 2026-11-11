@@ -1,12 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6366f1" />
-      <stop offset="50%" stop-color="#8b5cf6" />
-      <stop offset="100%" stop-color="#ec4899" />
+    <linearGradient id="tastor-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#grad)" />
-  <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <rect width="64" height="64" rx="16" fill="url(#tastor-gold-grad)" />
+  <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#08090D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 </svg>
-
