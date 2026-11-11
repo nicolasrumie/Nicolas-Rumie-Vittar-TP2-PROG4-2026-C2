@@ -47,19 +47,14 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Capas de textura y relieve:
-     1. Halo cálido superior izquierdo
-     2. Halo ámbar inferior derecho
-     3. Luz focal en el centro
-     4. Trama sutil de cuadrícula en relieve (isométrica sutil de 40px)
-     5. Micro-puntos de profundidad */
+  /* Capas de textura y relieve */
   background-image:
-    radial-gradient(ellipse 900px 500px at 10% -5%, rgba(251, 191, 36, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 900px 600px at 90% 105%, rgba(245, 158, 11, 0.07) 0%, transparent 70%),
-    radial-gradient(ellipse 700px 400px at 50% 50%, rgba(251, 191, 36, 0.02) 0%, transparent 70%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    radial-gradient(rgba(251, 191, 36, 0.07) 1px, transparent 1px);
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(251, 191, 36, 0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 900px 600px at 85% 105%, rgba(245, 158, 11, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 700px 400px at 50% 50%, rgba(251, 191, 36, 0.03) 0%, transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    radial-gradient(rgba(251, 191, 36, 0.06) 1px, transparent 1px);
   background-size: 
     100% 100%,
     100% 100%,
@@ -89,29 +84,30 @@ html, body {
 
 /* Gradiente Dorado de Textos */
 .title-tastor-gradient {
-  background: linear-gradient(135deg, #FFFBEB 0%, #FDE047 50%, #F59E0B 100%);
+  background: linear-gradient(135deg, #FFFBEB 0%, #FDE047 45%, #F59E0B 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* Tarjeta Tastor con Relieve Táctil y Bisel */
 .card-tastor {
-  background: linear-gradient(165deg, #151924 0%, #11141D 60%, #0D1016 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-top: 1px solid rgba(251, 191, 36, 0.28); /* Bisel superior sutil */
+  background: linear-gradient(165deg, rgba(21, 25, 36, 0.95) 0%, rgba(17, 20, 29, 0.92) 60%, rgba(13, 16, 22, 0.96) 100%);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(251, 191, 36, 0.35); /* Bisel dorado superior */
   border-radius: 1.5rem;
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.12),
     0 20px 45px -15px rgba(0, 0, 0, 0.9),
     0 0 1px 1px rgba(0, 0, 0, 0.5);
   position: relative;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-tastor:hover {
-  border-color: rgba(251, 191, 36, 0.35);
+  border-color: rgba(251, 191, 36, 0.38);
   box-shadow:
-    inset 0 1px 2px 0 rgba(251, 191, 36, 0.2),
+    inset 0 1px 2px 0 rgba(251, 191, 36, 0.22),
     0 25px 50px -12px rgba(0, 0, 0, 0.95),
     0 0 25px rgba(251, 191, 36, 0.12);
 }
@@ -119,11 +115,11 @@ html, body {
 /* Tarjeta destacada con relieve extra */
 .card-tastor-relief {
   background: linear-gradient(165deg, #181D2A 0%, #121620 60%, #0E1118 100%);
-  border: 1px solid rgba(251, 191, 36, 0.2);
-  border-top: 1.5px solid rgba(251, 191, 36, 0.45);
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  border-top: 1.5px solid rgba(251, 191, 36, 0.5);
   border-radius: 1.5rem;
   box-shadow:
-    inset 0 1px 2px 0 rgba(255, 255, 255, 0.12),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.14),
     inset 0 -1px 2px 0 rgba(0, 0, 0, 0.4),
     0 20px 45px -10px rgba(0, 0, 0, 0.85);
 }
@@ -155,6 +151,33 @@ html, body {
   color: #556277;
 }
 
+/* Inputs con Icono Integrado */
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon .input-icon-left {
+  position: absolute;
+  left: 0.875rem;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8E98A8;
+  transition: color 0.2s ease;
+}
+
+.input-with-icon input:focus ~ .input-icon-left,
+.input-with-icon:focus-within .input-icon-left {
+  color: #FBBF24;
+}
+
+.input-with-icon input {
+  padding-left: 2.75rem !important;
+}
+
 /* Botones con estilo Soft & Velvet Gold */
 .btn-primary-tastor {
   display: inline-flex;
@@ -173,7 +196,25 @@ html, body {
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.4),
     0 0 22px rgba(251, 191, 36, 0.35),
     0 4px 12px rgba(0, 0, 0, 0.4);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary-tastor::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(60deg, transparent 40%, rgba(255, 255, 255, 0.3) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-primary-tastor:hover:not(:disabled)::after {
+  transform: translateX(100%);
 }
 
 .btn-primary-tastor:hover:not(:disabled) {
@@ -270,3 +311,36 @@ html, body {
   font-weight: 600;
   box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.05);
 }
+
+.badge-emerald {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(16, 185, 129, 0.12);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(19, 23, 32, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Pulsación suave para badges y orbes */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 3s infinite ease-in-out;
+}
+

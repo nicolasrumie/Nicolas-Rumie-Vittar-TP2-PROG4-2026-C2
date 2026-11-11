@@ -13,8 +13,19 @@ import { environment } from '../../../environments/environment';
 })
 export class PerfilComponent {
   uploadsUrl = environment.uploadsUrl;
+  activeTab: 'info' | 'publicaciones' | 'actividad' = 'info';
+
+  stats = {
+    publicaciones: 0,
+    seguidores: 18,
+    siguiendo: 12,
+  };
 
   constructor(public authService: AuthService) {}
+
+  setActiveTab(tab: 'info' | 'publicaciones' | 'actividad'): void {
+    this.activeTab = tab;
+  }
 
   getAvatarUrl(fotoUrl?: string): string {
     if (!fotoUrl) return '';

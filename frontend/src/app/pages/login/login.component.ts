@@ -20,6 +20,7 @@ import { ModalService } from '../../core/services/modal.service';
 export class LoginComponent {
   loginForm: FormGroup;
   isLoading = false;
+  showPassword = false;
 
   constructor(
     private fb: FormBuilder,
@@ -68,6 +69,10 @@ export class LoginComponent {
         this.modalService.showError('Error de Autenticación', msg);
       },
     });
+  }
+
+  togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
   }
 
   isFieldInvalid(fieldName: string): boolean {

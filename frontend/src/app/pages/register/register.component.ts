@@ -36,6 +36,8 @@ export class RegisterComponent {
   selectedFile: File | null = null;
   imagePreview: string | null = null;
   isLoading = false;
+  showPassword = false;
+  showRepeatPassword = false;
 
   constructor(
     private fb: FormBuilder,
@@ -148,6 +150,30 @@ export class RegisterComponent {
         this.modalService.showError('Error en el Registro', msg);
       },
     });
+  }
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
+  toggleRepeatPassword(): void {
+    this.showRepeatPassword = !this.showRepeatPassword;
+  }
+
+  getPasswordStrength(): { score: number; label: string; color: string; width: string } {
+    const pwd = this.registerForm.get('password')?.value || '';
+    if (!pwd) return { score: 0, label: 'Sin ingresar', color: 'bg-slate-700', width: 'w-0' };
+    
+    let score = 0;
+    if (pwd.length >= 8) score++;
+    if (/[A-Z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd) || pwd.length >= 12) score++;
+
+    if (score === 1) return { score: 1, label: 'Débil', color: 'bg-rose-500', width: 'w-1/4' };
+    if (score === 2) return { score: 2, label: 'Regular', color: 'bg-amber-500', width: 'w-2/4' };
+    if (score === 3) return { score: 3, label: 'Buena', color: 'bg-yellow-400', width: 'w-3/4' };
+    return { score: 4, label: 'Excelente', color: 'bg-emerald-400', width: 'w-full' };
   }
 
   isFieldInvalid(fieldName: string): boolean {

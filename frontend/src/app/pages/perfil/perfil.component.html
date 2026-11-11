@@ -1,109 +1,251 @@
-<div class="max-w-3xl mx-auto px-4 py-8 sm:py-12">
+<div class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
   <ng-container *ngIf="authService.currentUser$ | async as user; else notLogged">
-    <div class="card-tastor overflow-hidden relative">
-      <!-- Banner decorativo superior -->
-      <div class="h-32 sm:h-40 bg-gradient-to-r from-amber-500/20 via-yellow-400/10 to-[#14171E] border-b border-tastor-dark-border relative">
-        <div class="absolute inset-0 bg-[radial-gradient(#FBBF24_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+    
+    <div class="card-tastor overflow-hidden relative border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]">
+      
+      <!-- Portada de Perfil con Arte Abstracto Dorado & Velvet -->
+      <div class="h-40 sm:h-52 bg-gradient-to-r from-amber-600/30 via-yellow-500/20 to-[#0A0D14] border-b border-white/[0.08] relative overflow-hidden">
+        <!-- Textura de Malla e Iluminación -->
+        <div class="absolute inset-0 bg-[radial-gradient(#FBBF24_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-25"></div>
+        <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-4 left-6 flex items-center gap-2">
+          <span class="badge-gold !text-[10px] !py-0.5 !px-2 shadow-lg backdrop-blur-md">
+            ★ Tastor Member
+          </span>
+        </div>
       </div>
 
       <div class="px-6 pb-8 sm:px-8 relative">
+        
         <!-- Avatar y Acciones principales -->
-        <div class="flex flex-col sm:flex-row items-center sm:items-end justify-between -mt-16 sm:-mt-20 gap-4 mb-6">
-          <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-tastor-dark-card shadow-[0_0_25px_rgba(251,191,36,0.35)] bg-tastor-dark-canvas flex-shrink-0">
+        <div class="flex flex-col sm:flex-row items-center sm:items-end justify-between -mt-20 sm:-mt-24 gap-4 mb-6">
+          
+          <!-- Avatar con Doble Anillo Dorado y Status -->
+          <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-[#131720] shadow-[0_0_35px_rgba(251,191,36,0.35)] bg-[#090A0F] flex-shrink-0 group">
             <img
               *ngIf="user.fotoUrl; else defaultAvatar"
               [src]="getAvatarUrl(user.fotoUrl)"
               alt="Foto de perfil"
-              class="w-full h-full object-cover"
+              class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
             <ng-template #defaultAvatar>
-              <div class="w-full h-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 font-extrabold text-2xl flex items-center justify-center uppercase">
+              <div class="w-full h-full bg-gradient-to-tr from-amber-500 via-amber-400 to-yellow-200 text-slate-950 font-extrabold text-3xl flex items-center justify-center uppercase">
                 {{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}
               </div>
             </ng-template>
+
+            <!-- Badge flotante de estado en avatar -->
+            <span class="absolute bottom-2 right-2 w-4 h-4 bg-emerald-400 border-2 border-[#131720] rounded-full shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
           </div>
 
-          <div class="flex items-center gap-2">
+          <!-- Badges de Reconocimiento y Rol -->
+          <div class="flex items-center gap-2 flex-wrap justify-center">
             <span
-              class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"
-              [ngClass]="user.rol === 'administrador' ? 'bg-amber-400/15 text-amber-400 border border-amber-400/30 shadow-[0_0_12px_rgba(251,191,36,0.25)]' : 'bg-slate-800 text-slate-300 border border-slate-700'"
+              class="text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full flex items-center gap-1.5"
+              [ngClass]="user.rol === 'administrador' ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40 shadow-[0_0_15px_rgba(251,191,36,0.25)]' : 'bg-slate-800 text-slate-300 border border-slate-700'"
             >
-              {{ user.rol === 'administrador' ? '👑 Administrador' : '👤 Usuario' }}
+              <span>{{ user.rol === 'administrador' ? '👑' : '👤' }}</span>
+              <span>{{ user.rol === 'administrador' ? 'Administrador' : 'Usuario' }}</span>
             </span>
-            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-              ● {{ user.activo ? 'Cuenta Activa' : 'Inactiva' }}
+
+            <span class="badge-emerald !py-1.5">
+              <span>●</span> Cuenta Activa
             </span>
           </div>
         </div>
 
         <!-- Identidad -->
         <div class="text-center sm:text-left space-y-1 mb-6">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
-            {{ user.nombre }} {{ user.apellido }}
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center justify-center sm:justify-start gap-2">
+            <span>{{ user.nombre }} {{ user.apellido }}</span>
+            <span class="text-amber-400 text-lg" title="Verificado con credenciales">✓</span>
           </h2>
           <p class="text-amber-400 font-semibold text-sm">
             &#64;{{ user.nombreUsuario }}
           </p>
         </div>
 
-        <!-- Biografía -->
-        <div *ngIf="user.descripcion" class="p-4 bg-tastor-dark-input/60 rounded-2xl border border-tastor-dark-border mb-6">
-          <p class="text-xs font-semibold text-tastor-text-muted uppercase tracking-wider mb-1">Biografía</p>
-          <p class="text-sm text-slate-200 leading-relaxed italic">
+        <!-- Barra de Estadísticas Sociales -->
+        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 mb-8 p-3 rounded-2xl bg-[#090C12]/80 border border-white/[0.06] text-center">
+          <div class="p-2 sm:p-3 rounded-xl bg-white/[0.02]">
+            <span class="block text-lg sm:text-2xl font-extrabold text-white">{{ stats.publicaciones }}</span>
+            <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Posts</span>
+          </div>
+          <div class="p-2 sm:p-3 rounded-xl bg-white/[0.02]">
+            <span class="block text-lg sm:text-2xl font-extrabold text-amber-400">{{ stats.seguidores }}</span>
+            <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Seguidores</span>
+          </div>
+          <div class="p-2 sm:p-3 rounded-xl bg-white/[0.02]">
+            <span class="block text-lg sm:text-2xl font-extrabold text-white">{{ stats.siguiendo }}</span>
+            <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Siguiendo</span>
+          </div>
+          <div class="p-2 sm:p-3 rounded-xl bg-white/[0.02] col-span-3 sm:col-span-1 flex flex-col justify-center">
+            <span class="text-xs font-bold text-amber-300">Pionero #1</span>
+            <span class="text-[10px] text-slate-400">Nivel de Cuenta</span>
+          </div>
+        </div>
+
+        <!-- Biografía / Sobre mí -->
+        <div *ngIf="user.descripcion" class="p-4 sm:p-5 bg-[#090C12]/90 rounded-2xl border border-white/[0.08] mb-8 relative">
+          <div class="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+            </svg>
+            <span>Biografía</span>
+          </div>
+          <p class="text-sm text-slate-200 leading-relaxed italic pl-3 border-l-2 border-amber-400/50">
             "{{ user.descripcion }}"
           </p>
         </div>
 
-        <!-- Grilla de Información de la Cuenta -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-          <div class="p-3.5 bg-tastor-dark-input/80 rounded-xl border border-tastor-dark-border">
-            <span class="block text-[11px] font-semibold text-tastor-text-muted uppercase tracking-wider">Correo Electrónico</span>
-            <span class="text-sm font-medium text-slate-100 truncate block mt-0.5">{{ user.correo }}</span>
+        <!-- Pestañas de Navegación del Perfil -->
+        <div class="flex items-center gap-2 border-b border-white/[0.08] pb-3 mb-6">
+          <button
+            type="button"
+            (click)="setActiveTab('info')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition"
+            [ngClass]="activeTab === 'info' ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30 shadow-[0_0_15px_rgba(251,191,36,0.15)]' : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'"
+          >
+            📋 Información
+          </button>
+          <button
+            type="button"
+            (click)="setActiveTab('publicaciones')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition"
+            [ngClass]="activeTab === 'publicaciones' ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30 shadow-[0_0_15px_rgba(251,191,36,0.15)]' : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'"
+          >
+            📰 Publicaciones
+          </button>
+          <button
+            type="button"
+            (click)="setActiveTab('actividad')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition"
+            [ngClass]="activeTab === 'actividad' ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30 shadow-[0_0_15px_rgba(251,191,36,0.15)]' : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'"
+          >
+            ⚡ Actividad
+          </button>
+        </div>
+
+        <!-- Contenido Pestaña 1: Información -->
+        <div *ngIf="activeTab === 'info'" class="space-y-6">
+          <!-- Grilla de Información de la Cuenta -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            
+            <div class="p-4 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 text-lg flex-shrink-0">
+                ✉️
+              </div>
+              <div class="overflow-hidden">
+                <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Correo Electrónico</span>
+                <span class="text-sm font-medium text-slate-100 truncate block mt-0.5">{{ user.correo }}</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 text-lg flex-shrink-0">
+                🎂
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Fecha de Nacimiento</span>
+                <span class="text-sm font-medium text-slate-100 block mt-0.5">{{ user.fechaNacimiento | date:'dd/MM/yyyy' }}</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 text-lg flex-shrink-0">
+                🛡️
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Tipo de Membresía</span>
+                <span class="text-sm font-bold text-amber-400 block mt-0.5 capitalize">{{ user.rol }}</span>
+              </div>
+            </div>
+
+            <div class="p-4 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 text-lg flex-shrink-0">
+                🗓️
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Miembro Desde</span>
+                <span class="text-sm font-medium text-slate-100 block mt-0.5">{{ (user.createdAt || '2026-11-10') | date:'MMMM yyyy' }}</span>
+              </div>
+            </div>
+
           </div>
 
-          <div class="p-3.5 bg-tastor-dark-input/80 rounded-xl border border-tastor-dark-border">
-            <span class="block text-[11px] font-semibold text-tastor-text-muted uppercase tracking-wider">Fecha de Nacimiento</span>
-            <span class="text-sm font-medium text-slate-100 block mt-0.5">{{ user.fechaNacimiento | date:'dd/MM/yyyy' }}</span>
-          </div>
-
-          <div class="p-3.5 bg-tastor-dark-input/80 rounded-xl border border-tastor-dark-border">
-            <span class="block text-[11px] font-semibold text-tastor-text-muted uppercase tracking-wider">Rol en la Plataforma</span>
-            <span class="text-sm font-medium text-amber-400 block mt-0.5 capitalize">{{ user.rol }}</span>
-          </div>
-
-          <div class="p-3.5 bg-tastor-dark-input/80 rounded-xl border border-tastor-dark-border">
-            <span class="block text-[11px] font-semibold text-tastor-text-muted uppercase tracking-wider">Miembro desde</span>
-            <span class="text-sm font-medium text-slate-100 block mt-0.5">{{ (user.createdAt || '2026-11-10') | date:'MMMM yyyy' }}</span>
+          <!-- Banner Amigable de Funcionalidades -->
+          <div class="p-4 bg-gradient-to-r from-amber-400/15 via-amber-500/10 to-transparent border border-amber-400/25 rounded-2xl text-xs text-amber-200 flex items-start gap-3 shadow-sm">
+            <span class="text-xl">✨</span>
+            <div class="space-y-1">
+              <strong class="text-amber-300 font-bold block">Tu espacio personal</strong>
+              <p class="leading-relaxed text-slate-300">
+                Muy pronto vas a poder personalizar tu portada, guardar tus publicaciones favoritas y administrar tus fotos compartidas.
+              </p>
+            </div>
           </div>
         </div>
 
-        <!-- Nota Sprint 2 -->
-        <div class="p-4 bg-amber-400/10 border border-amber-400/20 rounded-2xl text-xs text-amber-300 flex items-start gap-3">
-          <span class="text-lg">📌</span>
-          <p class="leading-relaxed">
-            <strong>Próximamente en Sprint #2:</strong> En este perfil vas a poder ver el historial de tus publicaciones creadas, tus fotos compartidas y las reacciones recibidas de otros usuarios.
+        <!-- Contenido Pestaña 2: Publicaciones (Mockup / Preview) -->
+        <div *ngIf="activeTab === 'publicaciones'" class="text-center py-10 px-4 card-tastor-relief space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/25 text-amber-400 text-2xl flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(251,191,36,0.15)]">
+            ✍️
+          </div>
+          <h3 class="text-base font-bold text-white">Todavía no tenés publicaciones</h3>
+          <p class="text-xs text-slate-400 max-w-sm mx-auto">
+            Los posts, fotos y comentarios que compartas en el muro aparecerán organizados aquí.
           </p>
+          <a routerLink="/publicaciones" class="btn-secondary-tastor !text-xs !py-2 !px-4 mt-2 inline-flex">
+            Ir al Muro
+          </a>
         </div>
+
+        <!-- Contenido Pestaña 3: Actividad -->
+        <div *ngIf="activeTab === 'actividad'" class="space-y-3">
+          <div class="p-3.5 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <div>
+                <p class="text-xs font-semibold text-white">Sesión activa</p>
+                <p class="text-[10px] text-slate-400">Ingresaste a la plataforma desde este dispositivo</p>
+              </div>
+            </div>
+            <span class="text-[10px] text-amber-400 font-mono">Ahora</span>
+          </div>
+
+          <div class="p-3.5 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <div>
+                <p class="text-xs font-semibold text-white">Foto de perfil actualizada</p>
+                <p class="text-[10px] text-slate-400">Tu nueva imagen ya se ve en el muro</p>
+              </div>
+            </div>
+            <span class="text-[10px] text-slate-500 font-mono">Reciente</span>
+          </div>
+        </div>
+
       </div>
     </div>
   </ng-container>
 
   <!-- Si no ha iniciado sesión -->
   <ng-template #notLogged>
-    <div class="card-tastor p-8 sm:p-12 text-center max-w-md mx-auto space-y-4">
-      <div class="w-16 h-16 rounded-full bg-amber-400/10 border border-amber-400/25 text-amber-400 text-3xl flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(251,191,36,0.2)]">
+    <div class="card-tastor p-8 sm:p-12 text-center max-w-md mx-auto space-y-5 border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)]">
+      <div class="w-16 h-16 rounded-2xl bg-amber-400/10 border border-amber-400/25 text-amber-400 text-3xl flex items-center justify-center mx-auto shadow-[0_0_25px_rgba(251,191,36,0.25)]">
         🔒
       </div>
-      <h2 class="text-2xl font-bold title-tastor-gradient">Acceso a Mi Perfil</h2>
-      <p class="text-sm text-tastor-text-muted">
-        Debes iniciar sesión con tu cuenta de Tastor para visualizar y gestionar tus datos de perfil.
-      </p>
+      <div>
+        <h2 class="text-2xl font-bold title-tastor-gradient">Acceso a Mi Perfil</h2>
+        <p class="text-xs sm:text-sm text-tastor-text-muted mt-2">
+          Debes iniciar sesión con tu cuenta de Tastor para visualizar tu perfil y tus publicaciones.
+        </p>
+      </div>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-        <a routerLink="/login" class="btn-primary-tastor w-full sm:w-auto">
+        <a routerLink="/login" class="btn-primary-tastor w-full sm:w-auto !py-2.5 !px-5 !text-sm">
           Iniciar Sesión
         </a>
-        <a routerLink="/register" class="btn-secondary-tastor w-full sm:w-auto">
-          Crear Cuenta
+        <a routerLink="/register" class="btn-secondary-tastor w-full sm:w-auto !py-2.5 !px-5 !text-sm">
+          Registrarme
         </a>
       </div>
     </div>

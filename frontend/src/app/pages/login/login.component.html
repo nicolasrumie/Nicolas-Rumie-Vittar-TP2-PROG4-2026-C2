@@ -1,89 +1,142 @@
-<div class="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 sm:p-6">
-  <div class="card-tastor w-full max-w-md p-6 sm:p-8 relative overflow-hidden">
-    <!-- Glow decorativo superior -->
-    <div class="absolute -top-20 -right-20 w-44 h-44 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="min-h-[calc(100vh-8rem)] flex items-center justify-center p-4 sm:p-6 my-auto">
+  <div class="w-full max-w-md relative">
+    
+    <!-- Aura de luz decorativa posterior -->
+    <div class="absolute -top-10 -left-10 w-48 h-48 bg-amber-400/[0.08] rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-amber-500/[0.06] rounded-full blur-3xl pointer-events-none"></div>
 
-    <!-- Header del Login -->
-    <div class="text-center mb-8">
-      <div class="inline-flex w-14 h-14 rounded-2xl p-0.5 mb-4 shadow-[0_0_20px_rgba(251,191,36,0.35)]">
-        <svg viewBox="0 0 64 64" class="w-full h-full rounded-2xl">
-          <defs>
-            <linearGradient id="login-yellow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FDE047" />
-              <stop offset="100%" stop-color="#F59E0B" />
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="16" fill="url(#login-yellow-grad)" />
-          <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#090A0F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        </svg>
-      </div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold title-tastor-gradient">
-        Iniciar Sesión
-      </h2>
-      <p class="text-sm text-tastor-text-muted mt-1.5">
-        Ingresá a tu cuenta para conectar con la comunidad
-      </p>
-    </div>
+    <div class="card-tastor p-6 sm:p-8 relative overflow-hidden border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)]">
+      
+      <!-- Línea dorada superior decorativa -->
+      <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
 
-    <!-- Formulario -->
-    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5">
-      <div>
-        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2" for="usuario">
-          Usuario o Correo Electrónico *
-        </label>
-        <input
-          id="usuario"
-          type="text"
-          formControlName="usuario"
-          placeholder="ejemplo@correo.com o mi_usuario"
-          class="input-tastor"
-          [class.!border-rose-500]="isFieldInvalid('usuario')"
-        />
-        <p *ngIf="isFieldInvalid('usuario')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-          <span>⚠️</span> Ingresá tu correo electrónico o tu nombre de usuario.
+      <!-- Header del Login con Logo y Badge -->
+      <div class="text-center mb-7">
+        <div class="inline-flex w-16 h-16 rounded-2xl p-1 mb-3.5 shadow-[0_0_25px_rgba(251,191,36,0.35)] border border-amber-300/40 transform hover:scale-105 transition-all">
+          <svg viewBox="0 0 64 64" class="w-full h-full rounded-2xl">
+            <defs>
+              <linearGradient id="login-yellow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FDE047" />
+                <stop offset="100%" stop-color="#F59E0B" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#login-yellow-grad)" />
+            <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#08090D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+        </div>
+        
+        <h2 class="text-2xl sm:text-3xl font-extrabold title-tastor-gradient">
+          Iniciar Sesión
+        </h2>
+        <p class="text-xs sm:text-sm text-tastor-text-muted mt-1.5">
+          Ingresá a tu cuenta para ver qué hay de nuevo en el muro
         </p>
       </div>
 
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider" for="password">
+      <!-- Formulario -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4">
+        
+        <!-- Campo: Usuario o Correo -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5" for="usuario">
+            Usuario o Correo Electrónico *
+          </label>
+          <div class="input-with-icon">
+            <span class="input-icon-left">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+              </svg>
+            </span>
+            <input
+              id="usuario"
+              type="text"
+              formControlName="usuario"
+              placeholder="ejemplo@correo.com o mi_usuario"
+              class="input-tastor"
+              [class.!border-rose-500]="isFieldInvalid('usuario')"
+            />
+          </div>
+          <p *ngIf="isFieldInvalid('usuario')" class="text-xs text-rose-400 mt-1 flex items-center gap-1">
+            <span>⚠️</span> Ingresá tu correo electrónico o tu nombre de usuario.
+          </p>
+        </div>
+
+        <!-- Campo: Contraseña con Toggle Ver/Ocultar -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5" for="password">
             Contraseña *
           </label>
+          <div class="input-with-icon relative">
+            <span class="input-icon-left">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </span>
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Tu contraseña secreta"
+              class="input-tastor !pr-10"
+              [class.!border-rose-500]="isFieldInvalid('password')"
+            />
+            <!-- Botón Ojo Ver / Ocultar -->
+            <button
+              type="button"
+              (click)="togglePasswordVisibility()"
+              class="absolute right-3 text-slate-400 hover:text-amber-400 focus:outline-none transition p-1"
+              title="{{ showPassword ? 'Ocultar contraseña' : 'Ver contraseña' }}"
+            >
+              <svg *ngIf="!showPassword" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <svg *ngIf="showPassword" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+              </svg>
+            </button>
+          </div>
+          <p *ngIf="isFieldInvalid('password')" class="text-xs text-rose-400 mt-1 flex items-center gap-1">
+            <span>⚠️</span> Mínimo 8 caracteres, al menos 1 mayúscula y 1 número.
+          </p>
         </div>
-        <input
-          id="password"
-          type="password"
-          formControlName="password"
-          placeholder="Tu contraseña secreta"
-          class="input-tastor"
-          [class.!border-rose-500]="isFieldInvalid('password')"
-        />
-        <p *ngIf="isFieldInvalid('password')" class="text-xs text-rose-400 mt-1.5 flex items-center gap-1">
-          <span>⚠️</span> Mínimo 8 caracteres, al menos 1 mayúscula y 1 número.
-        </p>
+
+        <!-- Botón de Envío -->
+        <button
+          type="submit"
+          class="btn-primary-tastor w-full !py-3 !text-base mt-2 shadow-[0_0_25px_rgba(251,191,36,0.35)]"
+          [disabled]="isLoading"
+        >
+          <span *ngIf="isLoading" class="flex items-center gap-2">
+            <svg class="animate-spin h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+            Ingresando a tu cuenta...
+          </span>
+          <span *ngIf="!isLoading" class="flex items-center gap-2">
+            <span>Ingresar a Tastor</span>
+            <span>→</span>
+          </span>
+        </button>
+
+        <!-- Registro Link -->
+        <div class="pt-3 text-center text-xs sm:text-sm text-tastor-text-muted border-t border-white/[0.06] mt-4">
+          ¿Todavía no tenés cuenta?
+          <a routerLink="/register" class="text-amber-400 hover:text-amber-300 font-semibold ml-1 underline decoration-amber-400/40 hover:decoration-amber-300 transition">
+            Registrate gratis
+          </a>
+        </div>
+      </form>
+
+      <!-- Pie Amigable de Seguridad -->
+      <div class="mt-6 flex items-center justify-center gap-2 text-[11px] text-slate-400">
+        <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        <span>Conexión protegida y segura</span>
       </div>
 
-      <button
-        type="submit"
-        class="btn-primary-tastor w-full !py-3 !text-base"
-        [disabled]="isLoading"
-      >
-        <span *ngIf="isLoading" class="flex items-center gap-2">
-          <svg class="animate-spin h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-          </svg>
-          Verificando credenciales...
-        </span>
-        <span *ngIf="!isLoading">Ingresar a Tastor</span>
-      </button>
-
-      <div class="pt-2 text-center text-sm text-tastor-text-muted">
-        ¿Todavía no tenés cuenta?
-        <a routerLink="/register" class="text-amber-400 hover:text-amber-300 font-semibold ml-1 underline decoration-amber-400/40 hover:decoration-amber-300 transition">
-          Registrate gratis
-        </a>
-      </div>
-    </form>
+    </div>
   </div>
 </div>
