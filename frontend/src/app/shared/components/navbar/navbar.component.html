@@ -68,7 +68,7 @@
             class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
             [ngClass]="user.rol === 'administrador' ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40 shadow-[0_0_10px_rgba(251,191,36,0.2)]' : 'bg-slate-800 text-slate-400 border border-slate-700'"
           >
-            {{ user.rol === 'administrador' ? '👑 Admin' : '👤 Miembro' }}
+            {{ user.rol === 'administrador' ? 'Admin' : 'Miembro' }}
           </span>
         </a>
 
@@ -97,10 +97,9 @@
         </a>
         <a
           routerLink="/register"
-          class="btn-primary-tastor !py-1.5 !px-4 !text-sm flex items-center gap-1.5"
+          class="btn-primary-tastor !py-1.5 !px-4 !text-sm"
         >
-          <span>✨</span>
-          <span>Registrarse</span>
+          Registrarse
         </a>
       </ng-template>
     </div>

@@ -7,7 +7,7 @@
          ============================================================== -->
     <div class="lg:col-span-8 space-y-6">
       
-      <!-- Hero Banner Amigable con Iluminación Velvet Gold -->
+      <!-- Hero Banner con Iluminación Velvet Gold -->
       <div class="card-tastor p-6 sm:p-8 relative overflow-hidden border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]">
         <!-- Luz ambiental en esquina -->
         <div class="absolute -top-24 -right-24 w-60 h-60 bg-amber-400/[0.08] rounded-full blur-3xl pointer-events-none"></div>
@@ -15,7 +15,7 @@
         <div class="flex flex-col items-start gap-4">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="badge-gold">
-              ✨ Comunidad Tastor
+              Tastor Social
             </span>
             <span class="badge-emerald">
               ● Red en línea
@@ -23,18 +23,20 @@
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-            Comunidad de <span class="title-tastor-gradient">Tastor</span>
+            Lo que está pasando <span class="title-tastor-gradient">ahora</span>
           </h1>
 
           <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Tu nuevo punto de encuentro social. Conectate con tus compañeros, enterate de las novedades del campus y compartí tus ideas con la comunidad.
+            Enterate de todo en tiempo real. Compartí lo que pensás, tirá tus opiniones sin filtro y conectate con gente sin algoritmos raros.
           </p>
 
           <!-- Acciones para Invitado -->
           <div class="flex flex-wrap items-center gap-3 pt-2" *ngIf="!(authService.currentUser$ | async)">
             <a routerLink="/register" class="btn-primary-tastor flex items-center gap-2">
-              <span>🚀</span>
-              <span>Crear mi cuenta gratis</span>
+              <span>Crear cuenta</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
             </a>
             <a routerLink="/login" class="btn-secondary-tastor">
               Iniciar Sesión
@@ -63,10 +65,10 @@
 
             <div class="overflow-hidden">
               <p class="text-sm text-slate-200">
-                ¡Hola de nuevo, <strong class="text-white">{{ user.nombre }} {{ user.apellido }}</strong>!
+                Hola de nuevo, <strong class="text-white">{{ user.nombre }} {{ user.apellido }}</strong>
               </p>
               <p class="text-xs text-amber-400/90 font-medium">
-                &#64;{{ user.nombreUsuario }} · Miembro activo
+                &#64;{{ user.nombreUsuario }} · En línea
               </p>
             </div>
           </div>
@@ -105,7 +107,9 @@
           </ng-container>
           <ng-template #guestAvatar>
             <div class="w-10 h-10 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-sm font-bold ring-2 ring-white/10 flex-shrink-0">
-              👤
+              <svg class="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
             </div>
           </ng-template>
 
@@ -115,37 +119,43 @@
             (click)="onSprint2Feature('Creación de Publicaciones')"
             class="flex-1 text-left px-4 py-2.5 bg-[#090C12] hover:bg-[#0D111A] text-slate-400 hover:text-slate-200 border border-white/[0.06] hover:border-amber-400/30 rounded-2xl text-xs sm:text-sm transition flex items-center justify-between"
           >
-            <span>¿Qué estás pensando para compartir hoy?</span>
-            <span class="text-amber-400/70 text-xs hidden sm:inline">Compartir →</span>
+            <span>¿Qué está pasando?</span>
+            <span class="text-amber-400/70 text-xs hidden sm:inline">Postear →</span>
           </button>
         </div>
 
-        <!-- Barra inferior del Composer -->
+        <!-- Barra inferior del Composer con iconos SVG -->
         <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/[0.06] text-xs text-slate-400">
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-4">
             <button
               type="button"
               (click)="onSprint2Feature('Subida de Imagen')"
               class="flex items-center gap-1.5 hover:text-amber-400 transition"
             >
-              <span class="text-base">🖼️</span>
-              <span class="hidden sm:inline">Foto</span>
+              <svg class="w-4 h-4 text-amber-400/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Foto</span>
             </button>
             <button
               type="button"
               (click)="onSprint2Feature('Etiquetas')"
               class="flex items-center gap-1.5 hover:text-amber-400 transition"
             >
-              <span class="text-base">🏷️</span>
-              <span class="hidden sm:inline">Etiquetas</span>
+              <svg class="w-4 h-4 text-amber-400/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+              </svg>
+              <span>Etiquetas</span>
             </button>
             <button
               type="button"
               (click)="onSprint2Feature('Encuestas')"
               class="flex items-center gap-1.5 hover:text-amber-400 transition"
             >
-              <span class="text-base">📊</span>
-              <span class="hidden sm:inline">Encuesta</span>
+              <svg class="w-4 h-4 text-amber-400/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+              <span>Encuesta</span>
             </button>
           </div>
 
@@ -154,13 +164,13 @@
             (click)="onSprint2Feature('Publicar Post')"
             class="btn-primary-tastor !py-1.5 !px-4 !text-xs"
           >
-            Publicar
+            Postear
           </button>
         </div>
       </div>
 
       <!-- ==========================================
-           PUBLICACIÓN 1: POST OFICIAL DE BIENVENIDA
+           PUBLICACIÓN 1: POST OFICIAL (ESTILO TWITTER)
            ========================================== -->
       <article class="card-tastor p-6 space-y-4 border border-white/10 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.8)]">
         <!-- Cabecera de Autor -->
@@ -172,7 +182,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-sm font-bold text-white">Nicolás Rumie Vittar</span>
-                <span class="badge-gold !text-[9px] !py-0.5 !px-2">👑 Fundador</span>
+                <span class="badge-gold !text-[9px] !py-0.5 !px-2">Fundador</span>
               </div>
               <p class="text-xs text-tastor-text-muted">&#64;nicolas · Hace unos momentos</p>
             </div>
@@ -180,34 +190,32 @@
           <span class="text-slate-500 hover:text-white cursor-pointer px-2 text-base">•••</span>
         </div>
 
-        <!-- Contenido Amigable del Post -->
+        <!-- Contenido del Post -->
         <div class="space-y-3">
           <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-            ¡Hola a todos y bienvenidos a <strong class="text-amber-300">Tastor</strong>! ☕🎉 Este es nuestro nuevo punto de encuentro para compartir ideas, conectar con amigos y charlar sobre los proyectos de la facu. ¿Qué es lo primero que les gustaría compartir por acá? ¡Los leo en comentarios!
+            Bienvenidos a <strong class="text-amber-300">Tastor</strong>. Esta es la nueva red para tirar opiniones, debatir de lo que pinte y no fumarse el algoritmo de siempre. ¿Qué es lo primero que van a postear acá? Los leo.
           </p>
-
-          <!-- Banner Amigable de Comunidad -->
-          <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-400/10 via-[#131722] to-[#0A0D14] border border-amber-400/20 flex items-center gap-3.5">
-            <span class="text-2xl flex-shrink-0">✨</span>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Explorá el muro, completá tu perfil con tu avatar favorito y conectate con otros estudiantes de la comunidad.
-            </p>
-          </div>
         </div>
 
-        <!-- Barra de Reacciones Interactiva -->
+        <!-- Barra de Reacciones con SVGs limpios -->
         <div class="flex items-center justify-between pt-3 border-t border-white/[0.06] text-xs text-slate-400">
           <div class="flex items-center gap-6">
-            <!-- Botón Like Interactivo -->
+            <!-- Botón Like -->
             <button
               type="button"
               (click)="toggleLike()"
-              class="flex items-center gap-2 transition group"
+              class="flex items-center gap-1.5 transition group"
               [ngClass]="liked ? 'text-rose-400 font-bold' : 'hover:text-amber-400'"
             >
-              <span class="text-base transform group-hover:scale-125 transition-transform" [ngClass]="liked ? 'scale-110' : ''">
-                {{ liked ? '❤️' : '🤍' }}
-              </span>
+              <svg
+                class="w-4 h-4 transition-transform group-hover:scale-110"
+                [ngClass]="liked ? 'fill-rose-500 text-rose-500' : 'fill-none'"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
               <span>{{ likesCount }} Me gusta</span>
             </button>
 
@@ -215,9 +223,11 @@
             <button
               type="button"
               (click)="onSprint2Feature('Comentarios')"
-              class="flex items-center gap-2 hover:text-amber-400 transition"
+              class="flex items-center gap-1.5 hover:text-amber-400 transition"
             >
-              <span class="text-base">💬</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
               <span>6 Comentarios</span>
             </button>
 
@@ -225,19 +235,21 @@
             <button
               type="button"
               (click)="onSprint2Feature('Compartir')"
-              class="flex items-center gap-2 hover:text-amber-400 transition"
+              class="flex items-center gap-1.5 hover:text-amber-400 transition"
             >
-              <span class="text-base">🔗</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+              </svg>
               <span class="hidden sm:inline">Compartir</span>
             </button>
           </div>
 
-          <span class="text-[11px] text-slate-500 font-mono">Tastor Social</span>
+          <span class="text-[11px] text-slate-500 font-mono">Tastor</span>
         </div>
       </article>
 
       <!-- ==========================================
-           PUBLICACIÓN 2: POST RANDOM CASUAL (FLUJO NATURAL)
+           PUBLICACIÓN 2: POST CASUAL 1
            ========================================== -->
       <article class="card-tastor p-6 space-y-4 border border-white/10 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.8)]">
         <div class="flex items-center justify-between">
@@ -248,7 +260,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-sm font-bold text-white">Camila Gómez</span>
-                <span class="badge-dark !text-[9px]">Estudiante</span>
+                <span class="badge-dark !text-[9px]">En línea</span>
               </div>
               <p class="text-xs text-tastor-text-muted">&#64;cami_g · Hace 40 minutos</p>
             </div>
@@ -257,52 +269,64 @@
         </div>
 
         <p class="text-slate-200 text-sm leading-relaxed">
-          ¿Alguien para armar grupo de estudio para el parcial de la semana que viene? Nos podemos juntar en la biblioteca de la facu o virtual por Discord. ¡Avisen por acá! 📚☕
+          El café de hoy no pegó nada y tengo la energía de una tostadora desenchufada. Alguien sabe si abrieron la cafetería de la esquina o me tengo que resignar?
         </p>
 
         <div class="flex items-center justify-between pt-3 border-t border-white/[0.06] text-xs text-slate-400">
           <div class="flex items-center gap-6">
             <button class="flex items-center gap-1.5 hover:text-rose-400 transition">
-              <span>❤️</span> 18 Me gusta
+              <svg class="w-4 h-4 fill-none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              <span>18 Me gusta</span>
             </button>
             <button class="flex items-center gap-1.5 hover:text-amber-400 transition" (click)="onSprint2Feature('Comentarios')">
-              <span>💬</span> 4 Comentarios
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              <span>4 Comentarios</span>
             </button>
           </div>
-          <span class="text-[11px] text-slate-500">UTN Campus</span>
+          <span class="text-[11px] text-slate-500">Comunidad</span>
         </div>
       </article>
 
       <!-- ==========================================
-           PUBLICACIÓN 3: ANUNCIO UNIVERSITARIO
+           PUBLICACIÓN 3: POST CASUAL 2 (DEBATE CLÁSICO)
            ========================================== -->
       <article class="card-tastor p-6 space-y-4 border border-white/10">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-600 text-white font-bold text-xs flex items-center justify-center ring-2 ring-blue-400/40">
-              UTN
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 text-white font-bold text-xs flex items-center justify-center ring-2 ring-cyan-400/40">
+              LB
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-sm font-bold text-white">Comunidad UTN FRA</span>
-                <span class="badge-dark !text-[9px]">Institucional</span>
+                <span class="text-sm font-bold text-white">Lucas Benítez</span>
+                <span class="badge-dark !text-[9px]">Debate</span>
               </div>
-              <p class="text-xs text-tastor-text-muted">&#64;utn_fra · Hace 2 horas</p>
+              <p class="text-xs text-tastor-text-muted">&#64;lucas_b · Hace 2 horas</p>
             </div>
           </div>
           <span class="text-slate-500 hover:text-white cursor-pointer px-2 text-base">•••</span>
         </div>
 
         <p class="text-slate-200 text-sm leading-relaxed">
-          ¡Arrancó la semana de proyectos en la facultad! Mucho éxito a todos los equipos con sus presentaciones de fin de cuatrimestre 🎓🚀
+          No entiendo a la gente que dice que el verano es la mejor estación. 35 grados a la sombra y no se puede ni respirar. El invierno le pasa el trapo en todo, debate cerrado.
         </p>
 
         <div class="flex items-center gap-6 pt-3 border-t border-white/[0.06] text-xs text-slate-400">
           <button class="flex items-center gap-1.5 hover:text-rose-400 transition">
-            <span>❤️</span> 32 Me gusta
+            <svg class="w-4 h-4 fill-none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span>54 Me gusta</span>
           </button>
           <button class="flex items-center gap-1.5 hover:text-amber-400 transition" (click)="onSprint2Feature('Comentarios')">
-            <span>💬</span> 7 Comentarios
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            <span>19 Comentarios</span>
           </button>
         </div>
       </article>
@@ -318,37 +342,43 @@
       <div class="card-tastor p-5 space-y-4 border border-white/10">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-white flex items-center gap-2">
-            <span>🔥</span> Temas del momento
+            <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+            <span>Tendencias</span>
           </h3>
-          <span class="text-[10px] text-amber-400 font-bold uppercase tracking-wider">Popular</span>
+          <span class="text-[10px] text-amber-400 font-bold uppercase tracking-wider">Argentina</span>
         </div>
 
         <div class="space-y-3 text-xs">
           <div class="p-2.5 rounded-xl hover:bg-white/[0.04] transition cursor-pointer border border-transparent hover:border-white/[0.06]">
-            <p class="text-[10px] text-slate-400">Universidad · Tendencia</p>
-            <p class="font-bold text-white text-sm">#SemanaDeParciales</p>
-            <p class="text-[10px] text-amber-400/90 mt-0.5">142 publicaciones</p>
+            <p class="text-[10px] text-slate-400">Tendencia en Argentina</p>
+            <p class="font-bold text-white text-sm">#TeamInvierno</p>
+            <p class="text-[10px] text-amber-400/90 mt-0.5">24.5K publicaciones</p>
           </div>
 
           <div class="p-2.5 rounded-xl hover:bg-white/[0.04] transition cursor-pointer border border-transparent hover:border-white/[0.06]">
-            <p class="text-[10px] text-slate-400">Comunidad</p>
-            <p class="font-bold text-white text-sm">#GrupoDeEstudio</p>
-            <p class="text-[10px] text-slate-400 mt-0.5">98 publicaciones</p>
+            <p class="text-[10px] text-slate-400">Entretenimiento · Tendencia</p>
+            <p class="font-bold text-white text-sm">#Gaming</p>
+            <p class="text-[10px] text-slate-400 mt-0.5">18.2K publicaciones</p>
           </div>
 
           <div class="p-2.5 rounded-xl hover:bg-white/[0.04] transition cursor-pointer border border-transparent hover:border-white/[0.06]">
-            <p class="text-[10px] text-slate-400">Campus</p>
-            <p class="font-bold text-white text-sm">#CaféEnElCampus</p>
-            <p class="text-[10px] text-slate-400 mt-0.5">64 publicaciones</p>
+            <p class="text-[10px] text-slate-400">Tecnología</p>
+            <p class="font-bold text-white text-sm">#Programacion</p>
+            <p class="text-[10px] text-slate-400 mt-0.5">9.1K publicaciones</p>
           </div>
         </div>
       </div>
 
-      <!-- Widget 2: Sugerencias de Amigos (¿A quién seguir?) -->
+      <!-- Widget 2: Sugerencias de Amigos -->
       <div class="card-tastor p-5 space-y-4 border border-white/10">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-white flex items-center gap-2">
-            <span>👥</span> ¿A quién seguir?
+            <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span>A quién seguir</span>
           </h3>
           <span class="text-[10px] text-slate-400 font-semibold">Sugeridos</span>
         </div>
@@ -396,14 +426,16 @@
         </div>
       </div>
 
-      <!-- Widget 3: Espacio Universitario -->
+      <!-- Widget 3: Acerca de Tastor -->
       <div class="p-4 bg-gradient-to-br from-amber-400/10 via-[#131722] to-[#0A0D14] border border-amber-400/25 rounded-2xl text-xs space-y-2 text-slate-300">
         <div class="flex items-center gap-2 text-amber-300 font-bold">
-          <span>🎓</span>
-          <span>UTN Avellaneda</span>
+          <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Tastor Social</span>
         </div>
         <p class="text-[11px] leading-relaxed text-slate-300">
-          Espacio abierto para compartir proyectos, debatir ideas y estar al día con la comunidad universitaria.
+          Una red social directa, rápida y sin vueltas. Compartí lo que pensás, reaccioná a los posts y charlá con la gente en tiempo real.
         </p>
       </div>
 

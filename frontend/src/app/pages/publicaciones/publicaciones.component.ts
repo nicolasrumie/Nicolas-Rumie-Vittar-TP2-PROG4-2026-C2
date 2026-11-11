@@ -21,10 +21,10 @@ export class PublicacionesComponent implements OnInit {
 
   categories = [
     'Todas',
-    '✨ Novedades',
-    '🎓 Vida Universitaria',
-    '☕ Charlas',
-    '💡 Ideas & Proyectos',
+    'Novedades',
+    'Comunidad',
+    'Debates',
+    'Tendencias',
   ];
 
   constructor(
