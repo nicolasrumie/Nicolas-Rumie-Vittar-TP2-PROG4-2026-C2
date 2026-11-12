@@ -196,20 +196,68 @@
           </div>
         </div>
 
-        <!-- Contenido Pestaña 2: Publicaciones -->
-        <div *ngIf="activeTab === 'publicaciones'" class="text-center py-10 px-4 card-tastor-relief space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/25 text-amber-400 flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(251,191,36,0.15)]">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-            </svg>
+        <!-- Contenido Pestaña 2: Publicaciones (Últimas del usuario con métricas - Sprint 2) -->
+        <div *ngIf="activeTab === 'publicaciones'" class="space-y-4">
+          <!-- Cargando -->
+          <div *ngIf="isLoadingPosts" class="p-8 text-center card-tastor-relief space-y-3">
+            <div class="w-8 h-8 mx-auto border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-xs text-slate-400">Cargando tus publicaciones y métricas...</p>
           </div>
-          <h3 class="text-base font-bold text-white">Todavía no tenés publicaciones</h3>
-          <p class="text-xs text-slate-400 max-w-sm mx-auto">
-            Los posts, fotos y comentarios que compartas en el muro aparecerán organizados aquí.
-          </p>
-          <a routerLink="/publicaciones" class="btn-secondary-tastor !text-xs !py-2 !px-4 mt-2 inline-flex">
-            Ir al Muro
-          </a>
+
+          <!-- Listado de publicaciones del usuario y métricas -->
+          <div *ngIf="!isLoadingPosts && userPosts.length > 0" class="space-y-4">
+            
+            <!-- Tira de Métricas Personales -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="p-3 bg-[#090C12] border border-amber-400/20 rounded-xl text-center shadow-sm">
+                <span class="text-[10px] text-slate-400 block uppercase font-semibold">Tus Posts</span>
+                <span class="text-base sm:text-lg font-bold text-white">{{ stats.publicaciones }}</span>
+              </div>
+              <div class="p-3 bg-[#090C12] border border-amber-400/20 rounded-xl text-center shadow-sm">
+                <span class="text-[10px] text-slate-400 block uppercase font-semibold">Me Gusta Recibidos</span>
+                <span class="text-base sm:text-lg font-bold text-rose-400">{{ totalLikesReceived }}</span>
+              </div>
+              <div class="p-3 bg-[#090C12] border border-amber-400/20 rounded-xl text-center col-span-2 sm:col-span-1 shadow-sm">
+                <span class="text-[10px] text-slate-400 block uppercase font-semibold">Estado en Tastor</span>
+                <span class="text-xs font-bold text-emerald-400 flex items-center justify-center gap-1 mt-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span>Activo</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between px-1 text-xs text-slate-400">
+              <span>Tus últimas {{ userPosts.length }} publicaciones</span>
+              <a routerLink="/publicaciones" class="text-amber-400 hover:text-amber-300 transition font-medium">
+                Ir al muro completo →
+              </a>
+            </div>
+
+            <app-post-card
+              *ngFor="let post of userPosts"
+              [post]="post"
+              [currentUserId]="currentUser?._id"
+              [isAdmin]="currentUser?.rol === 'administrador'"
+              (postDeleted)="onPostDeleted($event)"
+              (postLiked)="onPostLiked($event)"
+            ></app-post-card>
+          </div>
+
+          <!-- Estado Vacío -->
+          <div *ngIf="!isLoadingPosts && userPosts.length === 0" class="text-center py-10 px-4 card-tastor-relief space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/25 text-amber-400 flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(251,191,36,0.15)]">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-white">Todavía no tenés publicaciones</h3>
+            <p class="text-xs text-slate-400 max-w-sm mx-auto">
+              Los posts y fotos que compartas en el muro aparecerán organizados aquí.
+            </p>
+            <a routerLink="/publicaciones" class="btn-secondary-tastor !text-xs !py-2 !px-4 mt-2 inline-flex">
+              Ir al Muro y publicar
+            </a>
+          </div>
         </div>
 
         <!-- Contenido Pestaña 3: Actividad -->

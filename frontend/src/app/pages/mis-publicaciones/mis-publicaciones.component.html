@@ -1,0 +1,328 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+    
+    <!-- ==============================================================
+         COLUMNA PRINCIPAL: PERFIL ESTILO X & TIMELINE PROPIO (lg:col-span-8)
+         ============================================================== -->
+    <div class="lg:col-span-8 space-y-4">
+      
+      <!-- Si el usuario está autenticado -->
+      <ng-container *ngIf="currentUser as user; else notLoggedTemplate">
+        
+        <!-- ==============================================================
+             HEADER ESTILO X (Twitter) CON PORTADA, AVATAR Y MÉTRICAS
+             ============================================================== -->
+        <div class="card-tastor relative overflow-hidden border border-white/10 shadow-2xl shadow-black/40">
+          
+          <!-- Portada con Gradiente Velvet Gold y Trama Táctil -->
+          <div class="h-28 sm:h-36 bg-gradient-to-r from-amber-500/20 via-[#1A2234] to-[#0F131D] relative border-b border-amber-400/20">
+            <div class="absolute -top-12 -right-12 w-48 h-48 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
+            <!-- Etiqueta superior estilo Twitter -->
+            <div class="absolute top-3 left-4 flex items-center gap-2">
+              <span class="badge-gold !text-[10px] !py-0.5 !px-2.5">
+                Mis Publicaciones
+              </span>
+              <span class="badge-emerald !text-[10px] !py-0.5 !px-2.5">
+                ● En línea
+              </span>
+            </div>
+          </div>
+
+          <!-- Contenido del Perfil Estilo X -->
+          <div class="px-5 sm:px-7 pb-6 relative">
+            
+            <!-- Fila Superior: Avatar Grande + Acciones Rápidas -->
+            <div class="flex items-end justify-between -mt-12 sm:-mt-14 mb-4">
+              <!-- Avatar del Usuario -->
+              <div class="relative">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-slate-800 border-4 border-[#08090D] shadow-xl shadow-black/50 ring-2 ring-amber-400/60">
+                  <img
+                    *ngIf="user.fotoUrl; else defaultHeaderAvatar"
+                    [src]="getAvatarUrl(user.fotoUrl)"
+                    [alt]="user.nombre"
+                    class="w-full h-full object-cover"
+                  />
+                  <ng-template #defaultHeaderAvatar>
+                    <div class="w-full h-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 font-extrabold text-2xl flex items-center justify-center uppercase">
+                      {{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}
+                    </div>
+                  </ng-template>
+                </div>
+                <span class="absolute bottom-1 right-1 w-4 h-4 bg-emerald-400 border-2 border-[#08090D] rounded-full"></span>
+              </div>
+
+              <!-- Botón Crear Nuevo Post en Muro -->
+              <a
+                routerLink="/publicaciones"
+                class="btn-primary-tastor !py-2 !px-4 !text-xs flex items-center gap-1.5 shadow-md shadow-amber-400/20"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>Nuevo Post</span>
+              </a>
+            </div>
+
+            <!-- Identidad del Usuario -->
+            <div class="space-y-1 mb-4">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-xl sm:text-2xl font-extrabold text-white">
+                  {{ user.nombre }} {{ user.apellido }}
+                </h1>
+                <span
+                  class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
+                  [ngClass]="user.rol === 'administrador' ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40' : 'bg-slate-800 text-slate-400 border border-slate-700'"
+                >
+                  {{ user.rol === 'administrador' ? 'Admin' : 'Miembro' }}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 font-mono">
+                &#64;{{ user.nombreUsuario }}
+              </p>
+            </div>
+
+            <!-- Biografía (si tiene) -->
+            <p *ngIf="user.descripcion" class="text-xs sm:text-sm text-slate-300 leading-relaxed italic pl-3 border-l-2 border-amber-400/50 mb-4">
+              "{{ user.descripcion }}"
+            </p>
+
+            <!-- Tira de Métricas Oficiales (Estilo X) -->
+            <div class="flex items-center gap-5 sm:gap-8 pt-3 border-t border-slate-800 text-xs sm:text-sm">
+              <div class="flex items-center gap-1.5">
+                <strong class="text-white font-bold">{{ totalPosts }}</strong>
+                <span class="text-slate-400 text-xs">Publicaciones</span>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <strong class="text-rose-400 font-bold">{{ totalLikesReceived }}</strong>
+                <span class="text-slate-400 text-xs">Me gusta recibidos</span>
+              </div>
+
+              <div class="flex items-center gap-1.5 text-slate-400 text-xs hidden sm:flex">
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Desde {{ (user.createdAt || '2026-11-10') | date:'MMMM yyyy' }}</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             BARRA DE ORDENAMIENTO DE TUS PUBLICACIONES
+             ============================================================== -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-[#0C101A] border border-slate-800/80 rounded-2xl">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              (click)="setSort('fecha')"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200"
+              [ngClass]="sortBy === 'fecha' ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent'"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Más recientes</span>
+            </button>
+
+            <button
+              type="button"
+              (click)="setSort('likes')"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200"
+              [ngClass]="sortBy === 'likes' ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40 shadow-sm' : 'text-slate-400 hover:text-white hover:bg-slate-800/60 border border-transparent'"
+            >
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+              <span>Más populares</span>
+            </button>
+          </div>
+
+          <div class="text-xs text-slate-400 self-end sm:self-center">
+            <span *ngIf="totalPosts > 0">
+              Mostrando <strong>{{ posts.length }}</strong> de <strong>{{ totalPosts }}</strong> publicaciones tuyas
+            </span>
+            <span *ngIf="totalPosts === 0 && !isLoading">
+              Sin publicaciones todavía
+            </span>
+          </div>
+        </div>
+
+        <!-- ==============================================================
+             TIMELINE DE POSTS PROPIOS (Con Scroll Suave)
+             ============================================================== -->
+        <div class="posts-scroll-container overflow-y-auto pr-1 sm:pr-2 space-y-4 max-h-[620px] lg:max-h-[calc(100vh-21rem)] min-h-[360px]">
+          
+          <!-- Estado de Carga (Skeleton Loader) -->
+          <div *ngIf="isLoading" class="space-y-4">
+            <div *ngFor="let item of [1, 2]" class="card-tastor p-5 border border-white/5 animate-pulse space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-800"></div>
+                <div class="space-y-2 flex-1">
+                  <div class="w-32 h-3 bg-slate-800 rounded"></div>
+                  <div class="w-20 h-2 bg-slate-800/60 rounded"></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="w-3/4 h-4 bg-slate-800 rounded"></div>
+                <div class="w-full h-3 bg-slate-800/70 rounded"></div>
+                <div class="w-5/6 h-3 bg-slate-800/70 rounded"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listado Exclusivo de tus publicaciones con <app-post-card> -->
+          <div *ngIf="!isLoading && posts.length > 0" class="space-y-4">
+            <app-post-card
+              *ngFor="let post of posts"
+              [post]="post"
+              [currentUserId]="currentUserId"
+              [isAdmin]="isAdmin"
+              (postDeleted)="onPostDeleted($event)"
+              (postLiked)="onPostLiked($event)"
+            ></app-post-card>
+          </div>
+
+          <!-- Estado Vacío (Sin publicaciones propias aún) -->
+          <div *ngIf="!isLoading && posts.length === 0" class="card-tastor p-12 text-center border border-white/10 space-y-3">
+            <div class="w-14 h-14 mx-auto rounded-full bg-amber-400/10 text-amber-400 flex items-center justify-center border border-amber-400/20 shadow-[0_0_20px_rgba(251,191,36,0.15)]">
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-white">Todavía no publicaste nada</h3>
+            <p class="text-xs text-slate-400 max-w-sm mx-auto">
+              Tus reflexiones, debates y fotos compartidas en Tastor se organizarán acá con sus métricas.
+            </p>
+            <a routerLink="/publicaciones" class="btn-primary-tastor !text-xs !py-2 !px-5 mt-2 inline-flex items-center gap-1.5">
+              <span>Ir al Muro y publicar</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- ==============================================================
+             PAGINACIÓN NUMÉRICA TRADICIONAL
+             ============================================================== -->
+        <nav *ngIf="!isLoading && totalPages > 1" class="flex items-center justify-center gap-1.5 pt-2" aria-label="Paginación de mis publicaciones">
+          <button
+            type="button"
+            (click)="changePage(currentPage - 1)"
+            [disabled]="currentPage === 1"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800/80 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span class="hidden sm:inline">Anterior</span>
+          </button>
+
+          <button
+            *ngFor="let page of pagesArray"
+            type="button"
+            (click)="changePage(page)"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl text-xs font-bold transition-all duration-200"
+            [ngClass]="page === currentPage ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20' : 'text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800/80'"
+          >
+            {{ page }}
+          </button>
+
+          <button
+            type="button"
+            (click)="changePage(currentPage + 1)"
+            [disabled]="currentPage === totalPages"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800/80 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1"
+          >
+            <span class="hidden sm:inline">Siguiente</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </nav>
+
+      </ng-container>
+
+      <!-- Si no ha iniciado sesión -->
+      <ng-template #notLoggedTemplate>
+        <div class="card-tastor p-8 sm:p-12 text-center space-y-4 border border-white/10 shadow-2xl shadow-black/50">
+          <div class="w-14 h-14 mx-auto rounded-full bg-amber-400/10 text-amber-400 flex items-center justify-center border border-amber-400/20 shadow-[0_0_20px_rgba(251,191,36,0.2)]">
+            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-white">Iniciá sesión para ver tus publicaciones</h2>
+          <p class="text-xs text-slate-400 max-w-sm mx-auto">
+            Accedé con tu cuenta de Tastor para consultar tu timeline personal, tus estadísticas y administrar tus posts.
+          </p>
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <a routerLink="/login" class="btn-primary-tastor !py-2 !px-5 !text-xs">
+              Iniciar Sesión
+            </a>
+            <a routerLink="/register" class="btn-secondary-tastor !py-2 !px-5 !text-xs">
+              Crear Cuenta
+            </a>
+          </div>
+        </div>
+      </ng-template>
+
+    </div>
+
+    <!-- ==============================================================
+         COLUMNA LATERAL: WIDGETS (lg:col-span-4)
+         ============================================================== -->
+    <div class="lg:col-span-4 space-y-6 lg:sticky lg:top-20 self-start">
+      
+      <!-- Widget 1: Resumen de Métricas -->
+      <div class="card-tastor p-5 space-y-3.5 border border-white/10">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Tus Estadísticas</span>
+        </h3>
+        
+        <div class="space-y-2.5 text-xs">
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <span class="text-slate-400">Total publicaciones</span>
+            <span class="font-bold text-white">{{ totalPosts }}</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <span class="text-slate-400">Me gusta recibidos</span>
+            <span class="font-bold text-rose-400">{{ totalLikesReceived }}</span>
+          </div>
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <span class="text-slate-400">Estado</span>
+            <span class="font-bold text-emerald-400">● Miembro activo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Widget 2: Enlace al Perfil Completo -->
+      <div class="p-4 bg-gradient-to-br from-amber-400/10 via-[#131722] to-[#0A0D14] border border-amber-400/25 rounded-2xl text-xs space-y-2.5 text-slate-300">
+        <div class="flex items-center gap-2 text-amber-300 font-bold">
+          <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span>Perfil Completo</span>
+        </div>
+        <p class="text-[11px] leading-relaxed text-slate-300">
+          Podés consultar tus datos personales, fecha de nacimiento y correo en la sección de Perfil.
+        </p>
+        <a routerLink="/perfil" class="btn-secondary-tastor !py-1.5 !px-3 !text-[11px] inline-flex items-center gap-1 mt-1">
+          <span>Ver mi información</span>
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

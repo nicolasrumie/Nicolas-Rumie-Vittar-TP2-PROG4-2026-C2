@@ -1,8 +1,15 @@
-import { Injectable } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ForbiddenException,
+  BadRequestException,
+} from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, Types } from 'mongoose';
 import { Post, PostDocument } from './schemas/post.schema';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
+import { CreatePostDto } from './dto/create-post.dto';
+import { QueryPostsDto } from './dto/query-posts.dto';
 
 @Injectable()
 export class PostsService {
@@ -11,16 +18,254 @@ export class PostsService {
     private readonly cloudinaryService: CloudinaryService,
   ) {}
 
-  async findAll() {
+  /**
+   * Crea una nueva publicación vinculada al usuario autenticado.
+   * Soporta imagen opcional mediante Multer y Cloudinary.
+   */
+  async create(
+    createPostDto: CreatePostDto,
+    userId: string,
+    file?: Express.Multer.File,
+  ): Promise<PostDocument> {
+    let urlImagen = createPostDto.urlImagen || '';
+
+    if (file) {
+      urlImagen = await this.cloudinaryService.uploadPostImage(file);
+    }
+
+    const nuevoPost = new this.postModel({
+      titulo: createPostDto.titulo,
+      descripcion: createPostDto.descripcion,
+      urlImagen,
+      usuario: new Types.ObjectId(userId),
+      likes: [],
+      bajaLogica: false,
+    });
+
+    const guardado = await nuevoPost.save();
     return this.postModel
-      .find({ bajaLogica: false })
+      .findById(guardado._id)
       .populate('usuario', 'nombre apellido nombreUsuario fotoUrl')
-      .sort({ createdAt: -1 })
       .exec();
   }
 
+  /**
+   * Obtiene publicaciones activas con paginación, orden (fecha o likes)
+   * y filtro opcional por userId.
+   */
+  async findAll(query: QueryPostsDto) {
+    const page = Math.max(1, Number(query.page) || 1);
+    const limit = Math.max(1, Math.min(50, Number(query.limit) || 10));
+    const skip = (page - 1) * limit;
+    const sortMode = query.sort || 'fecha';
+
+    const filter: any = { bajaLogica: false };
+
+    if (query.userId) {
+      if (!Types.ObjectId.isValid(query.userId)) {
+        throw new BadRequestException('ID de usuario inválido');
+      }
+      filter.usuario = new Types.ObjectId(query.userId);
+    }
+
+    const countPromise = this.postModel.countDocuments(filter).exec();
+
+    let postsPromise: Promise<any[]>;
+
+    if (sortMode === 'likes') {
+      postsPromise = this.postModel
+        .aggregate([
+          { $match: filter },
+          {
+            $addFields: {
+              likesCount: { $size: { $ifNull: ['$likes', []] } },
+            },
+          },
+          { $sort: { likesCount: -1, createdAt: -1 } },
+          { $skip: skip },
+          { $limit: limit },
+          {
+            $lookup: {
+              from: 'users',
+              localField: 'usuario',
+              foreignField: '_id',
+              as: 'usuario',
+            },
+          },
+          {
+            $unwind: {
+              path: '$usuario',
+              preserveNullAndEmptyArrays: true,
+            },
+          },
+          {
+            $project: {
+              titulo: 1,
+              descripcion: 1,
+              urlImagen: 1,
+              likes: 1,
+              bajaLogica: 1,
+              createdAt: 1,
+              updatedAt: 1,
+              'usuario._id': 1,
+              'usuario.nombre': 1,
+              'usuario.apellido': 1,
+              'usuario.nombreUsuario': 1,
+              'usuario.fotoUrl': 1,
+            },
+          },
+        ])
+        .exec();
+    } else {
+      postsPromise = this.postModel
+        .find(filter)
+        .populate('usuario', 'nombre apellido nombreUsuario fotoUrl')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean()
+        .exec();
+    }
+
+    const [totalPosts, posts] = await Promise.all([countPromise, postsPromise]);
+    const totalPages = Math.ceil(totalPosts / limit) || 1;
+
+    return {
+      posts,
+      totalPosts,
+      totalPages,
+      currentPage: page,
+      limit,
+    };
+  }
+
+  /**
+   * Busca un post específico por su ID.
+   */
+  async findById(id: string): Promise<PostDocument> {
+    if (!Types.ObjectId.isValid(id)) {
+      throw new BadRequestException('ID de publicación inválido');
+    }
+
+    const post = await this.postModel
+      .findOne({ _id: id, bajaLogica: false })
+      .populate('usuario', 'nombre apellido nombreUsuario fotoUrl')
+      .exec();
+
+    if (!post) {
+      throw new NotFoundException('Publicación no encontrada');
+    }
+
+    return post;
+  }
+
+  /**
+   * Baja lógica de la publicación. Solo permitida para el autor o un administrador.
+   */
+  async softDelete(
+    id: string,
+    user: any,
+  ): Promise<{ mensaje: string; id: string }> {
+    if (!Types.ObjectId.isValid(id)) {
+      throw new BadRequestException('ID de publicación inválido');
+    }
+
+    const post = await this.postModel
+      .findOne({ _id: id, bajaLogica: false })
+      .exec();
+
+    if (!post) {
+      throw new NotFoundException('Publicación no encontrada o ya eliminada');
+    }
+
+    const authorId = post.usuario.toString();
+    const currentUserId = user._id ? user._id.toString() : user.id?.toString();
+    const isAdmin = user.rol === 'administrador';
+
+    if (authorId !== currentUserId && !isAdmin) {
+      throw new ForbiddenException(
+        'No tienes permiso para eliminar esta publicación',
+      );
+    }
+
+    post.bajaLogica = true;
+    await post.save();
+
+    return {
+      mensaje: 'Publicación eliminada correctamente',
+      id: post._id.toString(),
+    };
+  }
+
+  /**
+   * Registra un Me Gusta en la publicación (máximo 1 por usuario).
+   */
+  async likePost(
+    id: string,
+    userId: string,
+  ): Promise<{ mensaje: string; likesCount: number; liked: boolean }> {
+    if (!Types.ObjectId.isValid(id)) {
+      throw new BadRequestException('ID de publicación inválido');
+    }
+
+    const post = await this.postModel
+      .findOne({ _id: id, bajaLogica: false })
+      .exec();
+
+    if (!post) {
+      throw new NotFoundException('Publicación no encontrada');
+    }
+
+    const userObjId = new Types.ObjectId(userId);
+    const alreadyLiked = post.likes.some(
+      (likeId) => likeId.toString() === userId,
+    );
+
+    if (!alreadyLiked) {
+      post.likes.push(userObjId);
+      await post.save();
+    }
+
+    return {
+      mensaje: 'Me gusta registrado',
+      likesCount: post.likes.length,
+      liked: true,
+    };
+  }
+
+  /**
+   * Quita el Me Gusta previamente otorgado por el usuario.
+   */
+  async unlikePost(
+    id: string,
+    userId: string,
+  ): Promise<{ mensaje: string; likesCount: number; liked: boolean }> {
+    if (!Types.ObjectId.isValid(id)) {
+      throw new BadRequestException('ID de publicación inválido');
+    }
+
+    const post = await this.postModel
+      .findOne({ _id: id, bajaLogica: false })
+      .exec();
+
+    if (!post) {
+      throw new NotFoundException('Publicación no encontrada');
+    }
+
+    post.likes = post.likes.filter((likeId) => likeId.toString() !== userId);
+    await post.save();
+
+    return {
+      mensaje: 'Me gusta eliminado',
+      likesCount: post.likes.length,
+      liked: false,
+    };
+  }
+
+  /**
+   * Sube imagen a Cloudinary (helper para compatibilidad)
+   */
   async uploadImage(file: Express.Multer.File): Promise<string> {
     return this.cloudinaryService.uploadPostImage(file);
   }
 }
-
