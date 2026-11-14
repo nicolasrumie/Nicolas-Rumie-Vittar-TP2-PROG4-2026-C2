@@ -9,16 +9,17 @@
 
 ## 🌐 Enlaces de Deploy
 
-- **Frontend (Angular):** [URL del deploy Frontend - En proceso]
-- **Backend (NestJS):** [URL del deploy Backend - En proceso]
+- **Frontend (Angular):** [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/)
+  - *Mirror / Preview Branch:* [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-git-develop-niko-c55f.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-git-develop-niko-c55f.vercel.app/)
+- **Backend (NestJS):** [https://tastor-backend.onrender.com/api](https://tastor-backend.onrender.com/api)
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas
 
-- **Frontend:** Angular, TypeScript, SCSS, HTML5, PWA, Chart.js.
+- **Frontend:** Angular 22, TypeScript, Tailwind CSS, SCSS, HTML5, PWA, Chart.js.
 - **Backend:** NestJS, TypeScript, Express, Mongoose, Passport, JWT, Bcrypt.
-- **Base de Datos:** MongoDB.
+- **Base de Datos:** MongoDB Atlas.
 - **Control de Versiones:** Git & GitHub (flujo de ramas por sprint con Pull Requests).
 
 ---
@@ -28,16 +29,17 @@
 ```text
 tastor/
 ├── docs/                 # Documentación y especificación de requerimientos (SRS)
-├── frontend/             # Aplicación Frontend en Angular
+│   └── design/           # Sistema de diseño, tokens y showroom interactivo
+├── frontend/             # Aplicación Frontend en Angular 22 + Tailwind CSS
 │   └── src/app/
 │       ├── core/         # Guards, interceptores y servicios singleton
-│       ├── shared/       # Componentes comunes, pipes, directivas y modelos
-│       └── pages/        # Vistas (Login, Registro, Feed, Mi Perfil, Dashboard)
+│       ├── shared/       # Componentes comunes, modal personalizado, navbar y modelos
+│       └── pages/        # Vistas (Login, Registro, Publicaciones, Mi Perfil)
 └── backend/              # API REST en NestJS
     └── src/
-        ├── auth/         # Autenticación, JWT, registro y login
+        ├── auth/         # Autenticación, JWT, registro con avatar y login
         ├── users/        # Gestión y administración de usuarios
-        ├── posts/        # Publicaciones y me gusta
+        ├── posts/        # Publicaciones y me gusta (esqueleto para Sprint 2)
         ├── comments/     # Comentarios
         ├── stats/        # Métricas y estadísticas
         └── common/       # Decoradores, filtros y guards compartidos
@@ -47,11 +49,17 @@ tastor/
 
 ## 🚀 Resumen por Sprint
 
-### Sprint #1 — Cimientos, Autenticación y Perfil (En progreso)
-- Configuración de proyectos Frontend (Angular) y Backend (NestJS).
-- Módulo de Autenticación con contraseñas encriptadas mediante Bcrypt y carga de foto de perfil.
-- Pantallas iniciales: Registro, Login, Feed y Mi Perfil con navegación y Favicon propio.
-- Deploy activo de la base del sistema.
+### Sprint #1 — Cimientos, Autenticación y Perfil (✓ Completado)
+- Configuración de proyectos Frontend (Angular 22 + Tailwind CSS) y Backend (NestJS + MongoDB Atlas).
+- Sistema de diseño propio con relieve táctil, degradados dorados y tarjetas carbón.
+- Módulo de Autenticación completo con encriptación de contraseñas mediante Bcrypt y carga de foto de perfil (Multer).
+- Pantallas funcionales con validaciones reactivas y 0 alerts:
+  - **Registro:** Formulario organizado en 3 grillas (Foto de perfil con preview, Datos personales y Bio con confirmación).
+  - **Login:** Autenticación por correo o usuario con control de credenciales.
+  - **Publicaciones:** Feed base navegable con roadmap.
+  - **Mi Perfil:** Identidad, badges de rol (Usuario / Admin) y metadatos.
+  - **Modal UI:** Sistema propio de alertas y confirmaciones (cero `window.alert()`).
+- Deploys activos en la nube: Vercel (Frontend) y Render (Backend).
 
 ### Sprint #2 — Feed de Publicaciones y Reacciones (Próximamente)
 - Publicaciones con paginación y ordenamiento por fecha o likes.
