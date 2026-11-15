@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -36,13 +36,15 @@ export class PerfilComponent implements OnInit, OnDestroy {
   constructor(
     public authService: AuthService,
     private postsService: PostsService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
     this.authSub = this.authService.currentUser$.subscribe((user) => {
       this.currentUser = user;
-      if (user?._id) {
-        this.loadUserPosts(user._id);
+      const uid = user?._id || (user as any)?.id;
+      if (uid) {
+        this.loadUserPosts(uid);
       }
     });
   }
@@ -53,8 +55,9 @@ export class PerfilComponent implements OnInit, OnDestroy {
 
   setActiveTab(tab: 'info' | 'publicaciones' | 'actividad'): void {
     this.activeTab = tab;
-    if (tab === 'publicaciones' && this.currentUser?._id && this.userPosts.length === 0) {
-      this.loadUserPosts(this.currentUser._id);
+    const uid = this.currentUser?._id || (this.currentUser as any)?.id;
+    if (tab === 'publicaciones' && uid && this.userPosts.length === 0) {
+      this.loadUserPosts(uid);
     }
   }
 
@@ -62,16 +65,18 @@ export class PerfilComponent implements OnInit, OnDestroy {
     this.isLoadingPosts = true;
     this.postsService.getUserRecentPosts(userId, 3).subscribe({
       next: (res) => {
-        this.userPosts = res.posts;
-        this.stats.publicaciones = res.totalPosts;
-        this.totalLikesReceived = res.posts.reduce(
+        this.userPosts = res.posts || [];
+        this.stats.publicaciones = res.totalPosts || 0;
+        this.totalLikesReceived = this.userPosts.reduce(
           (acc, p) => acc + (p.likes?.length || 0),
           0,
         );
         this.isLoadingPosts = false;
+        this.cdr.markForCheck();
       },
       error: (err) => {
         this.isLoadingPosts = false;
+        this.cdr.markForCheck();
         console.error('Error al cargar publicaciones del perfil:', err);
       },
     });
@@ -80,8 +85,9 @@ export class PerfilComponent implements OnInit, OnDestroy {
   onPostDeleted(deletedPostId: string): void {
     this.userPosts = this.userPosts.filter((p) => p._id !== deletedPostId);
     this.stats.publicaciones = Math.max(0, this.stats.publicaciones - 1);
-    if (this.currentUser?._id) {
-      this.loadUserPosts(this.currentUser._id);
+    const uid = this.currentUser?._id || (this.currentUser as any)?.id;
+    if (uid) {
+      this.loadUserPosts(uid);
     }
   }
 

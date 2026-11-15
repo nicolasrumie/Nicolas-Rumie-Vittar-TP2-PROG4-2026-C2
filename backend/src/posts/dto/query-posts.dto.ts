@@ -15,6 +15,12 @@ export class QueryPostsDto {
   limit?: number = 10;
 
   @IsOptional()
+  @Type(() => Number)
+  @IsNumber({}, { message: 'El offset debe ser un número' })
+  @Min(0, { message: 'El offset mínimo es 0' })
+  offset?: number;
+
+  @IsOptional()
   @IsString({ message: 'El orden debe ser un texto' })
   @IsIn(['fecha', 'likes'], {
     message: 'El ordenamiento solo puede ser "fecha" o "likes"',

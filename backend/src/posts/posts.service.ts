@@ -56,7 +56,10 @@ export class PostsService {
   async findAll(query: QueryPostsDto) {
     const page = Math.max(1, Number(query.page) || 1);
     const limit = Math.max(1, Math.min(50, Number(query.limit) || 10));
-    const skip = (page - 1) * limit;
+    const skip =
+      query.offset !== undefined && query.offset !== null
+        ? Math.max(0, Number(query.offset))
+        : (page - 1) * limit;
     const sortMode = query.sort || 'fecha';
 
     const filter: any = { bajaLogica: false };
