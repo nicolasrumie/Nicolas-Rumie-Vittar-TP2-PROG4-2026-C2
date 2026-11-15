@@ -80,10 +80,9 @@ export class PerfilComponent implements OnInit, OnDestroy {
   onPostDeleted(deletedPostId: string): void {
     this.userPosts = this.userPosts.filter((p) => p._id !== deletedPostId);
     this.stats.publicaciones = Math.max(0, this.stats.publicaciones - 1);
-    this.totalLikesReceived = this.userPosts.reduce(
-      (acc, p) => acc + (p.likes?.length || 0),
-      0,
-    );
+    if (this.currentUser?._id) {
+      this.loadUserPosts(this.currentUser._id);
+    }
   }
 
   onPostLiked(event: { postId: string; liked: boolean; count: number }): void {

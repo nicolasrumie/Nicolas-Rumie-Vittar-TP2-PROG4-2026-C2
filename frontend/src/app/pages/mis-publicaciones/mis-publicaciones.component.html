@@ -142,7 +142,7 @@
 
           <div class="text-xs text-slate-400 self-end sm:self-center">
             <span *ngIf="totalPosts > 0">
-              Mostrando <strong>{{ posts.length }}</strong> de <strong>{{ totalPosts }}</strong> publicaciones tuyas
+              Mostrando tus últimas <strong>{{ posts.length }}</strong> publicaciones (máx. 3)
             </span>
             <span *ngIf="totalPosts === 0 && !isLoading">
               Sin publicaciones todavía
@@ -205,45 +205,6 @@
           </div>
 
         </div>
-
-        <!-- ==============================================================
-             PAGINACIÓN NUMÉRICA TRADICIONAL
-             ============================================================== -->
-        <nav *ngIf="!isLoading && totalPages > 1" class="flex items-center justify-center gap-1.5 pt-2" aria-label="Paginación de mis publicaciones">
-          <button
-            type="button"
-            (click)="changePage(currentPage - 1)"
-            [disabled]="currentPage === 1"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800/80 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-            </svg>
-            <span class="hidden sm:inline">Anterior</span>
-          </button>
-
-          <button
-            *ngFor="let page of pagesArray"
-            type="button"
-            (click)="changePage(page)"
-            class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl text-xs font-bold transition-all duration-200"
-            [ngClass]="page === currentPage ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20' : 'text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800/80'"
-          >
-            {{ page }}
-          </button>
-
-          <button
-            type="button"
-            (click)="changePage(currentPage + 1)"
-            [disabled]="currentPage === totalPages"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800/80 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1"
-          >
-            <span class="hidden sm:inline">Siguiente</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </nav>
 
       </ng-container>
 

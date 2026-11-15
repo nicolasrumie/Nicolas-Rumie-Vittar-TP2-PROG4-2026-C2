@@ -31,7 +31,7 @@ export class MisPublicacionesComponent implements OnInit, OnDestroy {
   totalPages = 1;
   totalPosts = 0;
   totalLikesReceived = 0;
-  limit = 5;
+  limit = 3;
 
   constructor(
     public authService: AuthService,
@@ -118,14 +118,7 @@ export class MisPublicacionesComponent implements OnInit, OnDestroy {
   onPostDeleted(deletedPostId: string): void {
     this.posts = this.posts.filter((p) => p._id !== deletedPostId);
     this.totalPosts = Math.max(0, this.totalPosts - 1);
-    this.totalPages = Math.ceil(this.totalPosts / this.limit) || 1;
-    this.totalLikesReceived = this.posts.reduce(
-      (acc, p) => acc + (p.likes?.length || 0),
-      0,
-    );
-    if (this.posts.length === 0 && this.currentPage > 1) {
-      this.loadMyPosts(this.currentPage - 1);
-    }
+    this.loadMyPosts(1);
   }
 
   onPostLiked(event: { postId: string; liked: boolean; count: number }): void {
