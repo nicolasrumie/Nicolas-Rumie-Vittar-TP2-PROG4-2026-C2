@@ -1,10 +1,10 @@
-<article class="bg-slate-900/80 backdrop-blur-md border border-amber-500/15 hover:border-amber-500/30 transition-all duration-300 rounded-2xl p-5 shadow-lg shadow-black/25">
+<article class="bg-slate-900/80 backdrop-blur-md border border-amber-500/15 hover:border-amber-500/30 transition-all duration-300 rounded-2xl p-3.5 sm:p-4 shadow-lg shadow-black/25">
   <!-- Cabecera: Autor, Handle, Fecha y Acciones -->
-  <header class="flex items-center justify-between gap-3 mb-3">
-    <div class="flex items-center gap-3 min-w-0">
+  <header class="flex items-center justify-between gap-2.5 mb-2">
+    <div class="flex items-center gap-2.5 min-w-0">
       <!-- Avatar del autor -->
       <div class="relative shrink-0">
-        <div class="w-10 h-10 rounded-full border border-amber-500/30 overflow-hidden bg-slate-800 flex items-center justify-center">
+        <div class="w-9 h-9 rounded-full border border-amber-500/30 overflow-hidden bg-slate-800 flex items-center justify-center">
           <img
             *ngIf="post.usuario?.fotoUrl; else defaultAvatar"
             [src]="getAvatarUrl(post.usuario.fotoUrl)"
@@ -13,7 +13,7 @@
             loading="lazy"
           />
           <ng-template #defaultAvatar>
-            <div class="w-full h-full bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-slate-950 font-bold text-sm">
+            <div class="w-full h-full bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-slate-950 font-bold text-xs">
               {{ (post.usuario?.nombre || 'T').charAt(0).toUpperCase() }}
             </div>
           </ng-template>
@@ -23,14 +23,14 @@
       <!-- Datos del autor -->
       <div class="min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="font-semibold text-white text-sm hover:text-amber-400 transition-colors truncate">
+          <span class="font-semibold text-white text-xs sm:text-sm hover:text-amber-400 transition-colors truncate">
             {{ post.usuario?.nombre }} {{ post.usuario?.apellido }}
           </span>
-          <span class="text-xs text-slate-400 font-mono">
+          <span class="text-[11px] text-slate-400 font-mono">
             @{{ post.usuario?.nombreUsuario }}
           </span>
           <span class="text-slate-600 text-xs">·</span>
-          <time class="text-xs text-slate-400 whitespace-nowrap">
+          <time class="text-[11px] text-slate-400 whitespace-nowrap">
             {{ formatDate(post.createdAt) }}
           </time>
         </div>
@@ -43,7 +43,7 @@
         type="button"
         (click)="confirmDelete()"
         [disabled]="isDeleting"
-        class="text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 p-2 rounded-xl transition-all duration-200"
+        class="text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 p-1.5 rounded-xl transition-all duration-200"
         title="Eliminar publicación"
       >
         <svg *ngIf="!isDeleting" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -58,11 +58,11 @@
   </header>
 
   <!-- Contenido: Título y Descripción -->
-  <div class="mb-3">
-    <h3 class="text-base sm:text-lg font-bold text-amber-200/90 mb-1.5 leading-snug">
+  <div class="mb-2.5">
+    <h3 class="text-sm sm:text-base font-bold text-amber-200/90 mb-1 leading-snug">
       {{ post.titulo }}
     </h3>
-    <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+    <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed whitespace-pre-line">
       {{ post.descripcion }}
     </p>
   </div>
@@ -70,25 +70,25 @@
   <!-- Imagen adjunta (si existe) -->
   <div
     *ngIf="post.urlImagen"
-    class="relative overflow-hidden rounded-xl border border-slate-800 my-3 max-h-[460px] bg-slate-950/60 flex items-center justify-center group"
+    class="relative overflow-hidden rounded-xl border border-slate-800 my-2.5 max-h-[360px] bg-slate-950/60 flex items-center justify-center group"
   >
     <img
       [src]="getImageUrl(post.urlImagen)"
       [alt]="post.titulo"
-      class="w-full h-auto max-h-[460px] object-cover group-hover:scale-[1.01] transition-transform duration-300"
+      class="w-full h-auto max-h-[360px] object-cover group-hover:scale-[1.01] transition-transform duration-300"
       loading="lazy"
     />
   </div>
 
   <!-- Barra de interacción inferior -->
-  <footer class="flex items-center justify-between pt-3 mt-3 border-t border-slate-800/80 text-xs text-slate-400">
-    <div class="flex items-center gap-4">
+  <footer class="flex items-center justify-between pt-2.5 mt-2 border-t border-slate-800/80 text-xs text-slate-400">
+    <div class="flex items-center gap-3">
       <!-- Botón Me Gusta (Interactivo en tiempo real) -->
       <button
         type="button"
         (click)="toggleLike()"
         [disabled]="isLiking"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-200"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-all duration-200"
         [ngClass]="{
           'text-rose-400 bg-rose-500/10 font-semibold border border-rose-500/20': isLiked,
           'text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 border border-transparent': !isLiked
@@ -114,7 +114,7 @@
       <!-- Botón Comentarios (Preparado para Sprint 3) -->
       <a
         [routerLink]="['/publicacion', post._id]"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 border border-transparent transition-all duration-200"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 border border-transparent transition-all duration-200"
         title="Comentarios"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

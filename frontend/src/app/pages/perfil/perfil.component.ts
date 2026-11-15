@@ -29,8 +29,8 @@ export class PerfilComponent implements OnInit, OnDestroy {
 
   stats = {
     publicaciones: 0,
-    seguidores: 18,
-    siguiendo: 12,
+    seguidores: 0,
+    siguiendo: 0,
   };
 
   constructor(
