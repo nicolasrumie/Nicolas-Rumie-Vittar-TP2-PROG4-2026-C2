@@ -38,6 +38,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         'Usuario no autorizado o cuenta deshabilitada',
       );
     }
+    const rawRole = (user.rol || (user as any).perfil || payload.rol || 'usuario')
+      .toString()
+      .toLowerCase()
+      .trim();
+    if (rawRole === 'administrador' || rawRole === 'admin') {
+      user.rol = 'administrador';
+    }
     return user;
   }
 }

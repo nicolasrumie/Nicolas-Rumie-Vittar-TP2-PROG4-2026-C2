@@ -16,7 +16,42 @@ export class AuthService {
   constructor(
     private http: HttpClient,
     private router: Router,
-  ) {}
+  ) {
+    if (this.getToken()) {
+      this.refreshProfile();
+    }
+  }
+
+  refreshProfile(): void {
+    this.http.get<User>(`${this.apiUrl}/profile`).subscribe({
+      next: (user) => {
+        if (user) {
+          const normalized = this.normalizeUser(user);
+          localStorage.setItem('tastor_user', JSON.stringify(normalized));
+          this.currentUserSubject.next(normalized);
+        }
+      },
+      error: () => {
+        // Si falla silenciosamente (ej. backend sin /profile aún), conservar sesión local
+      },
+    });
+  }
+
+  private normalizeUser(user: any): User {
+    const rawRole = (user.rol || user.perfil || 'usuario')
+      .toString()
+      .toLowerCase()
+      .trim();
+    const rol =
+      rawRole === 'administrador' || rawRole === 'admin'
+        ? 'administrador'
+        : 'usuario';
+    return {
+      ...user,
+      _id: user._id || user.id,
+      rol,
+    };
+  }
 
   register(formData: FormData): Observable<any> {
     return this.http.post(`${this.apiUrl}/register`, formData);
@@ -35,8 +70,9 @@ export class AuthService {
       localStorage.setItem('tastor_token', authData.token);
     }
     if (authData.user) {
-      localStorage.setItem('tastor_user', JSON.stringify(authData.user));
-      this.currentUserSubject.next(authData.user);
+      const normalized = this.normalizeUser(authData.user);
+      localStorage.setItem('tastor_user', JSON.stringify(normalized));
+      this.currentUserSubject.next(normalized);
     }
   }
 

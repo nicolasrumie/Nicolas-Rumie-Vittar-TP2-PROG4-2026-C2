@@ -79,11 +79,19 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
   }
 
   get currentUserId(): string | undefined {
-    return this.currentUser?._id;
+    return this.currentUser?._id || (this.currentUser as any)?.id;
   }
 
   get isAdmin(): boolean {
-    return this.currentUser?.rol === 'administrador';
+    const rawRole = (
+      this.currentUser?.rol ||
+      (this.currentUser as any)?.perfil ||
+      ''
+    )
+      .toString()
+      .toLowerCase()
+      .trim();
+    return rawRole === 'administrador' || rawRole === 'admin';
   }
 
   loadPosts(page: number = 1): void {
@@ -259,6 +267,7 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
     this.posts = this.posts.filter((p) => p._id !== deletedPostId);
     this.totalPosts = Math.max(0, this.totalPosts - 1);
     this.totalPages = Math.ceil(this.totalPosts / this.limit) || 1;
+    this.cdr.markForCheck();
     if (this.posts.length === 0 && this.currentPage > 1) {
       this.loadPosts(this.currentPage - 1);
     }

@@ -178,9 +178,13 @@ export class PostsService {
       throw new NotFoundException('Publicación no encontrada o ya eliminada');
     }
 
-    const authorId = post.usuario.toString();
+    const authorId =
+      typeof post.usuario === 'object' && post.usuario?._id
+        ? post.usuario._id.toString()
+        : post.usuario?.toString();
     const currentUserId = user._id ? user._id.toString() : user.id?.toString();
-    const isAdmin = user.rol === 'administrador';
+    const rawRole = (user.rol || user.perfil || '').toString().toLowerCase().trim();
+    const isAdmin = rawRole === 'administrador' || rawRole === 'admin';
 
     if (authorId !== currentUserId && !isAdmin) {
       throw new ForbiddenException(

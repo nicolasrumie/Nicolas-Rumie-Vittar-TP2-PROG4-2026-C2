@@ -45,6 +45,10 @@ export class AuthService {
       fotoUrl = await this.cloudinaryService.uploadAvatar(file);
     }
 
+    const isRoleAdmin =
+      (registerDto.rol || '').toLowerCase().trim() === 'administrador' ||
+      (registerDto.rol || '').toLowerCase().trim() === 'admin';
+
     const newUser = await this.usersService.create({
       nombre: registerDto.nombre,
       apellido: registerDto.apellido,
@@ -54,7 +58,8 @@ export class AuthService {
       fechaNacimiento: new Date(registerDto.fechaNacimiento),
       descripcion: registerDto.descripcion || '',
       fotoUrl,
-      rol: registerDto.rol === 'administrador' ? 'administrador' : 'usuario',
+      rol: isRoleAdmin ? 'administrador' : 'usuario',
+      perfil: isRoleAdmin ? 'administrador' : 'usuario',
       activo: true,
     });
 
@@ -89,16 +94,26 @@ export class AuthService {
       throw new UnauthorizedException('Credenciales inválidas');
     }
 
+    const rawRole = (user.rol || (user as any).perfil || 'usuario')
+      .toString()
+      .toLowerCase()
+      .trim();
+    const normalizedRol =
+      rawRole === 'administrador' || rawRole === 'admin'
+        ? 'administrador'
+        : 'usuario';
+
     const payload: JwtPayload = {
       sub: user._id.toString(),
       correo: user.correo,
       nombreUsuario: user.nombreUsuario,
-      rol: user.rol,
+      rol: normalizedRol,
     };
 
     const token = this.jwtService.sign(payload);
 
     const userObj = user.toObject();
+    userObj.rol = normalizedRol;
     delete userObj.password;
 
     return {

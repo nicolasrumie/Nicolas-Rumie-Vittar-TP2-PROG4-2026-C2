@@ -6,6 +6,7 @@ import {
   OnInit,
   OnChanges,
   SimpleChanges,
+  ChangeDetectorRef,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -39,6 +40,7 @@ export class PostCardComponent implements OnInit, OnChanges {
   constructor(
     private postsService: PostsService,
     private modalService: ModalService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {
@@ -65,12 +67,13 @@ export class PostCardComponent implements OnInit, OnChanges {
   }
 
   get canDelete(): boolean {
-    if (!this.currentUserId || !this.post) return false;
+    if (!this.post) return false;
     if (this.isAdmin) return true;
+    if (!this.currentUserId) return false;
     const authorId =
       typeof this.post.usuario === 'string'
         ? this.post.usuario
-        : this.post.usuario?._id?.toString();
+        : this.post.usuario?._id?.toString() || (this.post.usuario as any)?.id?.toString();
     return authorId === this.currentUserId;
   }
 
@@ -167,17 +170,20 @@ export class PostCardComponent implements OnInit, OnChanges {
     if (!confirmed) return;
 
     this.isDeleting = true;
+    this.cdr.markForCheck();
     this.postsService.deletePost(this.post._id).subscribe({
       next: () => {
         this.isDeleting = false;
+        this.postDeleted.emit(this.post._id);
+        this.cdr.markForCheck();
         this.modalService.showSuccess(
           'Publicación Eliminada',
           'La publicación ha sido dada de baja correctamente.',
         );
-        this.postDeleted.emit(this.post._id);
       },
       error: (err) => {
         this.isDeleting = false;
+        this.cdr.markForCheck();
         this.modalService.showError(
           'Error al eliminar',
           err.error?.message || 'No fue posible eliminar la publicación.',
