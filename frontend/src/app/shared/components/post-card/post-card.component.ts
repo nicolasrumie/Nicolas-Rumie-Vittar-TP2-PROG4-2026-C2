@@ -201,12 +201,5 @@ export class PostCardComponent implements OnInit, OnChanges {
       'La sección de comentarios y la vista detallada de cada publicación estarán disponibles en el Sprint 3.',
     );
   }
-
-  onShareClick(): void {
-    this.modalService.showInfo(
-      'Próximamente',
-      'La opción para compartir publicaciones estará disponible próximamente.',
-    );
-  }
 }
 
