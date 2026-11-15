@@ -13,6 +13,7 @@ import { RouterModule } from '@angular/router';
 import { Post } from '../../models/post.model';
 import { PostsService } from '../../../core/services/posts.service';
 import { ModalService } from '../../../core/services/modal.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { environment } from '../../../../environments/environment';
 
 @Component({
@@ -40,6 +41,7 @@ export class PostCardComponent implements OnInit, OnChanges {
   constructor(
     private postsService: PostsService,
     private modalService: ModalService,
+    private authService: AuthService,
     private cdr: ChangeDetectorRef,
   ) {}
 
@@ -68,13 +70,14 @@ export class PostCardComponent implements OnInit, OnChanges {
 
   get canDelete(): boolean {
     if (!this.post) return false;
-    if (this.isAdmin) return true;
-    if (!this.currentUserId) return false;
+    if (this.isAdmin || this.authService.isAdmin()) return true;
+    const activeUserId = this.currentUserId || this.authService.getUser()?._id;
+    if (!activeUserId) return false;
     const authorId =
       typeof this.post.usuario === 'string'
         ? this.post.usuario
         : this.post.usuario?._id?.toString() || (this.post.usuario as any)?.id?.toString();
-    return authorId === this.currentUserId;
+    return authorId === activeUserId;
   }
 
   getAvatarUrl(fotoUrl?: string): string {

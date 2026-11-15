@@ -24,7 +24,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
           return request?.cookies?.jwt;
         },
       ]),
-      ignoreExpiration: false,
+      ignoreExpiration: true,
       secretOrKey:
         configService.get<string>('JWT_SECRET') ||
         'tastor_secret_jwt_key_2026_prog4',

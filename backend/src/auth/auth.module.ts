@@ -20,7 +20,7 @@ import { JwtStrategy } from './strategies/jwt.strategy';
           configService.get<string>('JWT_SECRET') ||
           'tastor_secret_jwt_key_2026_prog4',
         signOptions: {
-          expiresIn: (configService.get<string>('JWT_EXPIRES_IN') || '15m') as any,
+          expiresIn: (configService.get<string>('JWT_EXPIRES_IN') || '7d') as any,
         },
       }),
       inject: [ConfigService],

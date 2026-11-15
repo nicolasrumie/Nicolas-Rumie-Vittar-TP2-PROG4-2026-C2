@@ -95,11 +95,21 @@ export class AuthService {
     return !!this.getToken();
   }
 
+  isAdmin(): boolean {
+    const user = this.currentUserSubject.value || this.getStoredUser();
+    if (!user) return false;
+    const rawRole = ((user as any).rol || (user as any).perfil || '')
+      .toString()
+      .toLowerCase()
+      .trim();
+    return rawRole === 'administrador' || rawRole === 'admin';
+  }
+
   private getStoredUser(): User | null {
     const userJson = localStorage.getItem('tastor_user');
     if (!userJson) return null;
     try {
-      return JSON.parse(userJson) as User;
+      return this.normalizeUser(JSON.parse(userJson));
     } catch {
       return null;
     }
