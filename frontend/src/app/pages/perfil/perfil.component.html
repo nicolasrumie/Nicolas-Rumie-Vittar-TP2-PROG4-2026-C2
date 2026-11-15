@@ -3,16 +3,21 @@
     
     <div class="card-tastor overflow-hidden relative border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9)]">
       
-      <!-- Portada de Perfil con Arte Abstracto Dorado & Velvet -->
-      <div class="h-40 sm:h-52 bg-gradient-to-r from-amber-600/30 via-yellow-500/20 to-[#0A0D14] border-b border-white/[0.08] relative overflow-hidden">
+      <!-- Portada de Perfil con Arte Abstracto Dorado & Tastor celebrando en la esquina -->
+      <div class="h-40 sm:h-52 bg-gradient-to-r from-amber-600/30 via-yellow-500/20 to-[#0A0D14] border-b border-white/[0.08] relative overflow-visible">
         <!-- Textura de Malla e Iluminación -->
         <div class="absolute inset-0 bg-[radial-gradient(#FBBF24_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-25"></div>
-        <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute top-4 left-6 flex items-center gap-2">
           <span class="badge-gold !text-[10px] !py-0.5 !px-2.5 shadow-lg backdrop-blur-md">
             Miembro Tastor
           </span>
         </div>
+        <!-- Mascota Tastor celebrando en la esquina derecha de la portada -->
+        <img
+          src="/tastor-exito.png"
+          alt="Tastor celebrando en tu perfil"
+          class="w-28 h-28 sm:w-36 sm:h-36 object-contain absolute -bottom-4 right-4 sm:right-8 pointer-events-none select-none z-10 drop-shadow-[0_12px_22px_rgba(0,0,0,0.85)] hidden sm:block"
+        />
       </div>
 
       <div class="px-6 pb-8 sm:px-8 relative">
@@ -243,13 +248,13 @@
             ></app-post-card>
           </div>
 
-          <!-- Estado Vacío -->
-          <div *ngIf="!isLoadingPosts && userPosts.length === 0" class="text-center py-10 px-4 card-tastor-relief space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/25 text-amber-400 flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(251,191,36,0.15)]">
-              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-            </div>
+          <!-- Estado Vacío con Tastor buscando con catalejo -->
+          <div *ngIf="!isLoadingPosts && userPosts.length === 0" class="text-center py-8 px-4 card-tastor-relief space-y-3 relative overflow-visible mt-4">
+            <img
+              src="/tastor-vacio.png"
+              alt="Tastor buscando publicaciones"
+              class="w-28 h-28 mx-auto -mt-10 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.85)] select-none pointer-events-none"
+            />
             <h3 class="text-base font-bold text-white">Todavía no tenés publicaciones</h3>
             <p class="text-xs text-slate-400 max-w-sm mx-auto">
               Los posts y fotos que compartas en el muro aparecerán organizados aquí.

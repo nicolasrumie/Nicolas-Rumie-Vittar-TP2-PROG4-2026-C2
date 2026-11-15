@@ -7,10 +7,10 @@
          ============================================================== -->
     <div class="lg:col-span-8 space-y-3.5">
       
-      <!-- 1. Barra de Bienvenida Personalizada (Foto 2: Solo avatar y saludo) -->
+      <!-- 1. Barra de Bienvenida Personalizada con Tastor saludando en la esquina -->
       <div
         *ngIf="currentUser as user; else guestBar"
-        class="flex items-center gap-3.5 p-3.5 sm:p-4 bg-gradient-to-r from-amber-400/15 via-[#161B27] to-[#121622] border border-amber-400/30 rounded-2xl w-full shadow-lg shadow-black/25"
+        class="relative overflow-visible flex items-center gap-3.5 p-3.5 sm:p-4 pr-20 bg-gradient-to-r from-amber-400/15 via-[#161B27] to-[#121622] border border-amber-400/30 rounded-2xl w-full shadow-lg shadow-black/25 mt-2"
       >
         <div class="relative shrink-0">
           <img
@@ -35,6 +35,13 @@
             &#64;{{ user.nombreUsuario }} · En línea
           </p>
         </div>
+
+        <!-- Tastor saludando sobresaliendo por la esquina derecha -->
+        <img
+          src="/tastor-saludo.png"
+          alt="Tastor saludando"
+          class="w-20 h-20 sm:w-24 sm:h-24 object-contain absolute -top-6 right-2 sm:right-4 pointer-events-none select-none z-10 drop-shadow-[0_8px_16px_rgba(0,0,0,0.8)]"
+        />
       </div>
 
       <!-- Barra alternativa si no ha iniciado sesión -->
@@ -246,13 +253,13 @@
           ></app-post-card>
         </div>
 
-        <!-- Estado Vacío (Sin publicaciones) -->
-        <div *ngIf="!isLoading && posts.length === 0" class="card-tastor p-10 text-center border border-white/10 space-y-3">
-          <div class="w-14 h-14 mx-auto rounded-full bg-amber-400/10 text-amber-400 flex items-center justify-center border border-amber-400/20">
-            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-            </svg>
-          </div>
+        <!-- Estado Vacío (Sin publicaciones) con Tastor buscando con catalejo -->
+        <div *ngIf="!isLoading && posts.length === 0" class="card-tastor p-8 text-center border border-white/10 space-y-2 relative overflow-visible mt-4">
+          <img
+            src="/tastor-vacio.png"
+            alt="Tastor buscando publicaciones"
+            class="w-28 h-28 mx-auto -mt-12 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.85)] select-none pointer-events-none"
+          />
           <h3 class="text-sm sm:text-base font-bold text-white">No hay publicaciones disponibles</h3>
           <p class="text-xs text-slate-400 max-w-sm mx-auto">
             Sé el primero en compartir una novedad, debate o foto con la comunidad de Tastor.
@@ -344,8 +351,8 @@
         </div>
       </div>
 
-      <!-- Widget 2: Sugerencias de Amigos -->
-      <div class="card-tastor p-5 space-y-4 border border-white/10">
+      <!-- Widget 2: Sugerencias de Amigos con Tastor Forjando sobresaliendo en la esquina -->
+      <div class="card-tastor p-5 space-y-4 border border-white/10 relative overflow-visible">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-white flex items-center gap-2">
             <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -356,9 +363,16 @@
           <span class="text-[10px] text-slate-400 font-semibold">Sugeridos</span>
         </div>
 
-        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center space-y-1">
+        <div class="p-4 pr-20 rounded-xl bg-white/[0.02] border border-white/[0.06] text-left space-y-1 relative overflow-visible">
           <p class="text-xs font-bold text-amber-300">Próximamente</p>
-          <p class="text-[11px] text-slate-400">Las sugerencias de cuentas estarán disponibles muy pronto.</p>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Tastor está forjando las sugerencias de cuentas para vos.
+          </p>
+          <img
+            src="/tastor-forjando.png"
+            alt="Tastor forjando sugerencias"
+            class="w-24 h-24 object-contain absolute -bottom-4 -right-3 pointer-events-none select-none z-20 drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
+          />
         </div>
       </div>
 

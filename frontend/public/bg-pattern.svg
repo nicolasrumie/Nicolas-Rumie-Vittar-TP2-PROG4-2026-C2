@@ -32,10 +32,12 @@
     <path d="M18 2 L4 19 H16 L13 34 L29 15 H17 L18 2 Z" class="gold" />
   </g>
 
-  <!-- 4. Planet / Global Network (Top Right) -->
-  <g transform="translate(295, 36) rotate(-18)">
-    <circle cx="18" cy="18" r="11" class="slate" />
-    <ellipse cx="18" cy="18" rx="22" ry="6" transform="rotate(-20 18 18)" class="gold" />
+  <!-- 4. Viking Horned Helmet (Top Right) -->
+  <g transform="translate(292, 32) rotate(-12)">
+    <path d="M8 22 C8 13 13 8 20 8 C27 8 32 13 32 22 Z" class="gold" />
+    <path d="M8 18 C2 16 1 9 5 4 C5 10 7 13 10 14" class="slate" />
+    <path d="M32 18 C38 16 39 9 35 4 C35 10 33 13 30 14" class="slate" />
+    <line x1="20" y1="8" x2="20" y2="25" class="gold" />
   </g>
 
   <!-- 5. Heart / Like Reaction (Upper Mid Left) -->
@@ -108,10 +110,14 @@
     <path d="M14 14 H30 C32.8 14 35 16.2 35 19 V27 C35 29.8 32.8 32 30 32 H22 L16 36 V32 H14 C11.2 32 9 29.8 9 27 V20" class="gold" />
   </g>
 
-  <!-- 16. Crown / Founder Badge (Lower Center-Right) -->
+  <!-- 16. Viking Round Shield (Lower Center-Right) -->
   <g transform="translate(194, 246) rotate(-12)">
-    <path d="M3 24 L6 8 L14 16 L19 6 L24 16 L32 8 L35 24 H3 Z" class="gold" />
-    <line x1="5" y1="29" x2="33" y2="29" class="gold" />
+    <circle cx="18" cy="18" r="14" class="gold" />
+    <circle cx="18" cy="18" r="4" class="slate" />
+    <line x1="18" y1="4" x2="18" y2="14" class="gold-soft" />
+    <line x1="18" y1="22" x2="18" y2="32" class="gold-soft" />
+    <line x1="4" y1="18" x2="14" y2="18" class="gold-soft" />
+    <line x1="22" y1="18" x2="32" y2="18" class="gold-soft" />
   </g>
 
   <!-- 17. Code / Tech Brackets (Lower Right) -->
@@ -133,11 +139,11 @@
     <path d="M6 3 H24 C25.7 3 27 4.3 27 6 V31 L15 23 L3 31 V6 C3 4.3 4.3 3 6 3 Z" class="slate" />
   </g>
 
-  <!-- 20. Rocket / Launch (Bottom Center-Right) -->
-  <g transform="translate(232, 314) rotate(25)">
-    <path d="M16 2 C22 8 23 18 23 24 H9 C9 18 10 8 16 2 Z" class="gold" />
-    <path d="M9 18 L4 23 L9 24 M23 18 L28 23 L23 24" class="gold" />
-    <circle cx="16" cy="14" r="2.5" class="slate" />
+  <!-- 20. Viking Hammer / Forge (Bottom Center-Right) -->
+  <g transform="translate(232, 312) rotate(20)">
+    <rect x="4" y="4" width="24" height="12" rx="3" class="gold" />
+    <line x1="16" y1="16" x2="16" y2="32" class="slate" />
+    <line x1="12" y1="32" x2="20" y2="32" class="gold" />
   </g>
 
   <!-- 21. Sparkle Small (Scattered accents) -->
