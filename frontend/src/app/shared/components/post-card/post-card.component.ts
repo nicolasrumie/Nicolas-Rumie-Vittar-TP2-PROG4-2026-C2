@@ -185,5 +185,19 @@ export class PostCardComponent implements OnInit, OnChanges {
       },
     });
   }
+
+  onCommentClick(): void {
+    this.modalService.showInfo(
+      'Próximamente en Sprint 3',
+      'La sección de comentarios y la vista detallada de cada publicación estarán disponibles en el Sprint 3.',
+    );
+  }
+
+  onShareClick(): void {
+    this.modalService.showInfo(
+      'Próximamente',
+      'La opción para compartir publicaciones estará disponible próximamente.',
+    );
+  }
 }
 

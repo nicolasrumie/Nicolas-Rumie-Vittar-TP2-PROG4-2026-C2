@@ -112,10 +112,11 @@
       </button>
 
       <!-- Botón Comentarios (Preparado para Sprint 3) -->
-      <a
-        [routerLink]="['/publicacion', post._id]"
+      <button
+        type="button"
+        (click)="onCommentClick()"
         class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 border border-transparent transition-all duration-200"
-        title="Comentarios"
+        title="Comentarios (Próximamente en Sprint 3)"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -126,12 +127,13 @@
           />
         </svg>
         <span>Comentar</span>
-      </a>
+      </button>
     </div>
 
     <!-- Botón Compartir / Link -->
     <button
       type="button"
+      (click)="onShareClick()"
       class="text-slate-500 hover:text-slate-300 p-1.5 rounded-lg hover:bg-slate-800 transition-colors"
       title="Compartir"
     >
