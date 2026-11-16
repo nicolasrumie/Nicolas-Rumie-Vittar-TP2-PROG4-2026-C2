@@ -24,6 +24,20 @@ export function passwordMatchValidator(
   return null;
 }
 
+export function noFutureDateValidator(
+  control: AbstractControl,
+): ValidationErrors | null {
+  if (!control.value) return null;
+  const inputDate = new Date(control.value);
+  if (isNaN(inputDate.getTime())) {
+    return { invalidDate: true };
+  }
+  if (inputDate.getTime() > Date.now()) {
+    return { futureDate: true };
+  }
+  return null;
+}
+
 @Component({
   selector: 'app-register',
   standalone: true,
@@ -35,6 +49,8 @@ export class RegisterComponent {
   registerForm: FormGroup;
   selectedFile: File | null = null;
   imagePreview: string | null = null;
+  photoTouched = false;
+  maxDate: string = new Date().toISOString().split('T')[0];
   isLoading = false;
   showPassword = false;
   showRepeatPassword = false;
@@ -67,9 +83,8 @@ export class RegisterComponent {
           ],
         ],
         repetirPassword: ['', [Validators.required]],
-        fechaNacimiento: ['', [Validators.required]],
+        fechaNacimiento: ['', [Validators.required, noFutureDateValidator]],
         descripcion: [''],
-        rol: ['usuario', [Validators.required]],
       },
       { validators: passwordMatchValidator },
     );
@@ -77,6 +92,7 @@ export class RegisterComponent {
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
+    this.photoTouched = true;
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
 
@@ -109,11 +125,30 @@ export class RegisterComponent {
   removeImage(): void {
     this.selectedFile = null;
     this.imagePreview = null;
+    this.photoTouched = true;
   }
 
   onSubmit(): void {
+    this.photoTouched = true;
+
+    if (!this.selectedFile) {
+      this.registerForm.markAllAsTouched();
+      this.modalService.showWarning(
+        'Foto de perfil obligatoria',
+        'Por favor seleccioná una imagen de perfil antes de crear tu cuenta.',
+      );
+      return;
+    }
+
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
+      if (this.registerForm.get('fechaNacimiento')?.hasError('futureDate')) {
+        this.modalService.showWarning(
+          'Fecha de nacimiento inválida',
+          'La fecha de nacimiento no puede ser una fecha futura.',
+        );
+        return;
+      }
       this.modalService.showWarning(
         'Formulario incompleto',
         'Por favor verifica los campos marcados en rojo antes de continuar.',
@@ -129,9 +164,7 @@ export class RegisterComponent {
       formData.append(key, formValues[key]);
     });
 
-    if (this.selectedFile) {
-      formData.append('foto', this.selectedFile);
-    }
+    formData.append('foto', this.selectedFile);
 
     this.authService.register(formData).subscribe({
       next: (res) => {
@@ -144,9 +177,11 @@ export class RegisterComponent {
       },
       error: (err) => {
         this.isLoading = false;
-        const msg =
-          err.error?.message ||
-          'Ocurrió un error al registrar el usuario. Intenta nuevamente.';
+        const rawMsg = err.error?.message;
+        const msg = Array.isArray(rawMsg)
+          ? rawMsg[0]
+          : rawMsg ||
+            'Ocurrió un error al registrar el usuario. Intenta nuevamente.';
         this.modalService.showError('Error en el Registro', msg);
       },
     });
@@ -181,4 +216,3 @@ export class RegisterComponent {
     return !!(field && field.invalid && (field.dirty || field.touched));
   }
 }
-

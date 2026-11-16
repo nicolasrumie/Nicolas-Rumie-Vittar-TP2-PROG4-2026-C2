@@ -18,8 +18,8 @@ export class AuthService {
     private router: Router,
   ) {}
 
-  register(formData: FormData): Observable<any> {
-    return this.http.post(`${this.apiUrl}/register`, formData);
+  register(formData: FormData): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, formData);
   }
 
   login(credentials: { usuario: string; password: string }): Observable<AuthResponse> {
@@ -31,9 +31,6 @@ export class AuthService {
   }
 
   saveSession(authData: AuthResponse): void {
-    if (authData.token) {
-      localStorage.setItem('tastor_token', authData.token);
-    }
     if (authData.user) {
       localStorage.setItem('tastor_user', JSON.stringify(authData.user));
       this.currentUserSubject.next(authData.user);
@@ -41,14 +38,9 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('tastor_token');
     localStorage.removeItem('tastor_user');
     this.currentUserSubject.next(null);
     this.router.navigate(['/login']);
-  }
-
-  getToken(): string | null {
-    return localStorage.getItem('tastor_token');
   }
 
   getUser(): User | null {
@@ -56,7 +48,7 @@ export class AuthService {
   }
 
   isAuthenticated(): boolean {
-    return !!this.getToken();
+    return !!this.currentUserSubject.value;
   }
 
   private getStoredUser(): User | null {
@@ -69,4 +61,3 @@ export class AuthService {
     }
   }
 }
-

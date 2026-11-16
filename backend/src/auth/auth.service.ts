@@ -3,25 +3,54 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { UsersService } from '../users/users.service';
+import { UserDocument } from '../users/schemas/user.schema';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
-import { JwtPayload } from './strategies/jwt.strategy';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly usersService: UsersService,
-    private readonly jwtService: JwtService,
     private readonly cloudinaryService: CloudinaryService,
   ) {}
 
+  private sanitizeUser(user: UserDocument) {
+    return {
+      _id: user._id,
+      nombre: user.nombre,
+      apellido: user.apellido,
+      correo: user.correo,
+      nombreUsuario: user.nombreUsuario,
+      fechaNacimiento: user.fechaNacimiento,
+      descripcion: user.descripcion || '',
+      fotoUrl: user.fotoUrl,
+      rol: user.rol,
+      createdAt: (user as any).createdAt,
+    };
+  }
+
   async register(registerDto: RegisterDto, file?: Express.Multer.File) {
+    if (!file) {
+      throw new BadRequestException('La foto de perfil es obligatoria');
+    }
+
     if (registerDto.password !== registerDto.repetirPassword) {
       throw new BadRequestException('Las contraseñas no coinciden');
+    }
+
+    const birthDate = new Date(registerDto.fechaNacimiento);
+    if (isNaN(birthDate.getTime())) {
+      throw new BadRequestException('La fecha de nacimiento no es válida');
+    }
+
+    const now = new Date();
+    if (birthDate.getTime() > now.getTime()) {
+      throw new BadRequestException(
+        'La fecha de nacimiento no puede ser una fecha futura',
+      );
     }
 
     const emailExists = await this.usersService.findByEmail(registerDto.correo);
@@ -39,31 +68,24 @@ export class AuthService {
     }
 
     const hashedPassword = await bcrypt.hash(registerDto.password, 10);
-
-    let fotoUrl = '';
-    if (file) {
-      fotoUrl = await this.cloudinaryService.uploadAvatar(file);
-    }
+    const fotoUrl = await this.cloudinaryService.uploadAvatar(file);
 
     const newUser = await this.usersService.create({
-      nombre: registerDto.nombre,
-      apellido: registerDto.apellido,
-      correo: registerDto.correo,
-      nombreUsuario: registerDto.nombreUsuario,
+      nombre: registerDto.nombre.trim(),
+      apellido: registerDto.apellido.trim(),
+      correo: registerDto.correo.toLowerCase().trim(),
+      nombreUsuario: registerDto.nombreUsuario.trim(),
       password: hashedPassword,
-      fechaNacimiento: new Date(registerDto.fechaNacimiento),
-      descripcion: registerDto.descripcion || '',
+      fechaNacimiento: birthDate,
+      descripcion: registerDto.descripcion?.trim() || '',
       fotoUrl,
-      rol: registerDto.rol === 'administrador' ? 'administrador' : 'usuario',
+      rol: 'usuario',
       activo: true,
     });
 
-    const userObj = newUser.toObject();
-    delete userObj.password;
-
     return {
       message: 'Usuario registrado exitosamente',
-      user: userObj,
+      user: this.sanitizeUser(newUser),
     };
   }
 
@@ -89,22 +111,8 @@ export class AuthService {
       throw new UnauthorizedException('Credenciales inválidas');
     }
 
-    const payload: JwtPayload = {
-      sub: user._id.toString(),
-      correo: user.correo,
-      nombreUsuario: user.nombreUsuario,
-      rol: user.rol,
-    };
-
-    const token = this.jwtService.sign(payload);
-
-    const userObj = user.toObject();
-    delete userObj.password;
-
     return {
-      token,
-      user: userObj,
+      user: this.sanitizeUser(user),
     };
   }
 }
-

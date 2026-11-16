@@ -45,14 +45,17 @@
             <!-- Header Tarjeta 1 -->
             <div class="flex items-center gap-2.5 mb-2">
               <span class="w-6 h-6 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 font-extrabold text-xs flex items-center justify-center">01</span>
-              <h3 class="text-base font-bold text-white">Foto de Perfil</h3>
+              <h3 class="text-base font-bold text-white">Foto de Perfil *</h3>
             </div>
             <p class="text-xs text-tastor-text-muted mb-5 leading-relaxed">
-              Subí la foto que te identificará en el muro y publicaciones.
+              Subí la foto obligatoria que te identificará en el muro y publicaciones.
             </p>
 
             <!-- Recuadro Grande de Foto / Preview -->
-            <div class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto rounded-3xl overflow-hidden border-2 border-dashed border-amber-400/40 bg-[#0A0D13] flex flex-col items-center justify-center shadow-[inset_0_2px_10px_rgba(0,0,0,0.8),0_0_25px_rgba(251,191,36,0.15)] group transition-all">
+            <div
+              class="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto rounded-3xl overflow-hidden border-2 border-dashed border-amber-400/40 bg-[#0A0D13] flex flex-col items-center justify-center shadow-[inset_0_2px_10px_rgba(0,0,0,0.8),0_0_25px_rgba(251,191,36,0.15)] group transition-all"
+              [class.!border-rose-500]="photoTouched && !selectedFile"
+            >
               <img
                 *ngIf="imagePreview; else placeholderBox"
                 [src]="imagePreview"
@@ -107,6 +110,9 @@
               >
                 ✕ Quitar imagen
               </button>
+              <p *ngIf="photoTouched && !selectedFile" class="text-[10px] text-rose-400 text-center">
+                ⚠️ La foto de perfil es obligatoria.
+              </p>
             </div>
           </div>
 
@@ -251,42 +257,15 @@
                   <input
                     id="fechaNacimiento"
                     type="date"
+                    [max]="maxDate"
                     formControlName="fechaNacimiento"
                     class="input-tastor !py-2 !text-sm text-slate-200"
                     [class.!border-rose-500]="isFieldInvalid('fechaNacimiento')"
                   />
                 </div>
                 <p *ngIf="isFieldInvalid('fechaNacimiento')" class="text-[10px] text-rose-400 mt-1">
-                  ⚠️ Fecha obligatoria.
+                  {{ registerForm.get('fechaNacimiento')?.hasError('futureDate') ? '⚠️ La fecha de nacimiento no puede ser futura.' : '⚠️ Fecha obligatoria.' }}
                 </p>
-              </div>
-
-              <!-- Fila 5: Rol / Tipo de Cuenta -->
-              <div>
-                <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">
-                  Rol de la Cuenta *
-                </label>
-                <div class="grid grid-cols-2 gap-2">
-                  <label
-                    class="flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer transition text-xs font-semibold select-none shadow-sm"
-                    [ngClass]="registerForm.get('rol')?.value === 'usuario'
-                      ? 'bg-amber-400/15 border-amber-400 text-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.2)]'
-                      : 'bg-[#0A0D13] border-white/10 text-slate-400 hover:border-slate-600'"
-                  >
-                    <input type="radio" formControlName="rol" value="usuario" class="hidden" />
-                    <span>Usuario</span>
-                  </label>
-
-                  <label
-                    class="flex items-center justify-center gap-2 p-2.5 rounded-xl border cursor-pointer transition text-xs font-semibold select-none shadow-sm"
-                    [ngClass]="registerForm.get('rol')?.value === 'administrador'
-                      ? 'bg-amber-400/15 border-amber-400 text-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.2)]'
-                      : 'bg-[#0A0D13] border-white/10 text-slate-400 hover:border-slate-600'"
-                  >
-                    <input type="radio" formControlName="rol" value="administrador" class="hidden" />
-                    <span>Administrador</span>
-                  </label>
-                </div>
               </div>
             </div>
           </div>

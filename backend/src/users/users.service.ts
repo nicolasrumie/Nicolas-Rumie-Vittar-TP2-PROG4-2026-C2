@@ -30,13 +30,4 @@ export class UsersService {
       })
       .exec();
   }
-
-  async findById(id: string): Promise<UserDocument | null> {
-    return this.userModel.findById(id).select('-password').exec();
-  }
-
-  async findAll(): Promise<UserDocument[]> {
-    return this.userModel.find({ activo: true }).select('-password').exec();
-  }
 }
-

@@ -9,16 +9,16 @@
 
 ## 🌐 Enlaces de Deploy
 
-- **Frontend (Angular):** [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/)
-  - *Mirror / Preview Branch:* [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-git-develop-niko-c55f.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-git-develop-niko-c55f.vercel.app/)
+- **Frontend (Angular):** [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2.vercel.app/)
+  - *URL alternativa Vercel:* [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/)
 - **Backend (NestJS):** [https://tastor-backend.onrender.com/api](https://tastor-backend.onrender.com/api)
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas
 
-- **Frontend:** Angular 22, TypeScript, Tailwind CSS, SCSS, HTML5, PWA, Chart.js.
-- **Backend:** NestJS, TypeScript, Express, Mongoose, Passport, JWT, Bcrypt.
+- **Frontend:** Angular 22, TypeScript, Tailwind CSS, SCSS, HTML5.
+- **Backend:** NestJS, TypeScript, Express, Mongoose, Bcrypt, Multer, Cloudinary.
 - **Base de Datos:** MongoDB Atlas.
 - **Control de Versiones:** Git & GitHub (flujo de ramas por sprint con Pull Requests).
 
@@ -37,7 +37,7 @@ tastor/
 │       └── pages/        # Vistas (Login, Registro, Publicaciones, Mi Perfil)
 └── backend/              # API REST en NestJS
     └── src/
-        ├── auth/         # Autenticación, JWT, registro con avatar y login
+        ├── auth/         # Autenticación, registro con avatar y login
         ├── users/        # Gestión y administración de usuarios
         ├── posts/        # Publicaciones y me gusta (esqueleto para Sprint 2)
         ├── comments/     # Comentarios
