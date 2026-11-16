@@ -5,14 +5,12 @@
       
       <!-- Portada de Perfil con Arte Abstracto Dorado & Tastor celebrando en la esquina -->
       <div class="h-40 sm:h-52 bg-gradient-to-r from-amber-600/30 via-yellow-500/20 to-[#0A0D14] border-b border-white/[0.08] relative overflow-visible">
-        <!-- Textura de Malla e Iluminación -->
         <div class="absolute inset-0 bg-[radial-gradient(#FBBF24_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-25"></div>
         <div class="absolute top-4 left-6 flex items-center gap-2">
           <span class="badge-gold !text-[10px] !py-0.5 !px-2.5 shadow-lg backdrop-blur-md">
             Miembro Tastor
           </span>
         </div>
-        <!-- Mascota Tastor celebrando en la esquina derecha de la portada -->
         <img
           src="/tastor-exito.png"
           alt="Tastor celebrando en tu perfil"
@@ -22,10 +20,9 @@
 
       <div class="px-6 pb-8 sm:px-8 relative">
         
-        <!-- Avatar y Acciones principales -->
+        <!-- Avatar y Badges -->
         <div class="flex flex-col sm:flex-row items-center sm:items-end justify-between -mt-20 sm:-mt-24 gap-4 mb-6">
           
-          <!-- Avatar con Doble Anillo Dorado y Status -->
           <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden border-4 border-[#131720] shadow-[0_0_35px_rgba(251,191,36,0.35)] bg-[#090A0F] flex-shrink-0 group">
             <img
               *ngIf="user.fotoUrl; else defaultAvatar"
@@ -38,12 +35,9 @@
                 {{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}
               </div>
             </ng-template>
-
-            <!-- Indicador activo en avatar -->
             <span class="absolute bottom-2 right-2 w-4 h-4 bg-emerald-400 border-2 border-[#131720] rounded-full shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
           </div>
 
-          <!-- Badges de Reconocimiento y Rol -->
           <div class="flex items-center gap-2 flex-wrap justify-center">
             <span
               class="text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full flex items-center gap-1.5"
@@ -60,214 +54,108 @@
 
         <!-- Identidad -->
         <div class="text-center sm:text-left space-y-1 mb-6">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center justify-center sm:justify-start gap-2">
-            <span>{{ user.nombre }} {{ user.apellido }}</span>
-            <span class="text-amber-400 text-base" title="Verificado">✓</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            {{ user.nombre }} {{ user.apellido }}
           </h2>
           <p class="text-amber-400 font-semibold text-sm">
             &#64;{{ user.nombreUsuario }}
           </p>
         </div>
 
-        <!-- Barra de Estadísticas Sociales -->
-        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 mb-8 p-3 rounded-2xl bg-[#090C12]/80 border border-white/[0.06] text-center">
-          <div class="p-2 sm:p-3 rounded-xl bg-white/[0.02]">
-            <span class="block text-lg sm:text-2xl font-extrabold text-white">{{ stats.publicaciones }}</span>
-            <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Posts</span>
-          </div>
-          <div class="p-2 sm:p-3 rounded-xl bg-white/[0.02]">
-            <span class="block text-lg sm:text-2xl font-extrabold text-amber-400">{{ stats.seguidores }}</span>
-            <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Seguidores</span>
-          </div>
-          <div class="p-2 sm:p-3 rounded-xl bg-white/[0.02]">
-            <span class="block text-lg sm:text-2xl font-extrabold text-white">{{ stats.siguiendo }}</span>
-            <span class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Siguiendo</span>
-          </div>
-          <div class="p-2 sm:p-3 rounded-xl bg-white/[0.02] col-span-3 sm:col-span-1 flex flex-col justify-center">
-            <span class="text-xs font-bold text-amber-300">Nivel 1</span>
-            <span class="text-[10px] text-slate-400">Comunidad</span>
-          </div>
-        </div>
-
-        <!-- Biografía / Sobre mí -->
-        <div *ngIf="user.descripcion" class="p-4 sm:p-5 bg-[#090C12]/90 rounded-2xl border border-white/[0.08] mb-8 relative">
+        <!-- Biografía / Descripción -->
+        <div *ngIf="user.descripcion" class="p-4 sm:p-5 bg-[#141A29]/90 rounded-2xl border border-white/10 mb-6 relative">
           <div class="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-amber-400">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
             </svg>
-            <span>Biografía</span>
+            <span>Descripción</span>
           </div>
           <p class="text-sm text-slate-200 leading-relaxed italic pl-3 border-l-2 border-amber-400/50">
             "{{ user.descripcion }}"
           </p>
         </div>
 
-        <!-- Pestañas de Navegación del Perfil (sin emojis) -->
-        <div class="flex items-center gap-2 border-b border-white/[0.08] pb-3 mb-6">
-          <button
-            type="button"
-            (click)="setActiveTab('info')"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition"
-            [ngClass]="activeTab === 'info' ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30 shadow-[0_0_15px_rgba(251,191,36,0.15)]' : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'"
-          >
-            Información
-          </button>
-          <button
-            type="button"
-            (click)="setActiveTab('publicaciones')"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition"
-            [ngClass]="activeTab === 'publicaciones' ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30 shadow-[0_0_15px_rgba(251,191,36,0.15)]' : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'"
-          >
-            Publicaciones
-          </button>
-          <button
-            type="button"
-            (click)="setActiveTab('actividad')"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition"
-            [ngClass]="activeTab === 'actividad' ? 'bg-amber-400/15 text-amber-300 border border-amber-400/30 shadow-[0_0_15px_rgba(251,191,36,0.15)]' : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'"
-          >
-            Actividad
-          </button>
+        <!-- Datos Personales -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
+          
+          <div class="p-4 bg-[#141A29]/90 rounded-2xl border border-white/10 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div class="overflow-hidden">
+              <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Correo Electrónico</span>
+              <span class="text-sm font-medium text-slate-100 truncate block mt-0.5">{{ user.correo }}</span>
+            </div>
+          </div>
+
+          <div class="p-4 bg-[#141A29]/90 rounded-2xl border border-white/10 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Fecha de Nacimiento</span>
+              <span class="text-sm font-medium text-slate-100 block mt-0.5">{{ user.fechaNacimiento | date:'dd/MM/yyyy' }}</span>
+            </div>
+          </div>
+
+          <div class="p-4 bg-[#141A29]/90 rounded-2xl border border-white/10 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Rol</span>
+              <span class="text-sm font-bold text-amber-400 block mt-0.5 capitalize">{{ user.rol }}</span>
+            </div>
+          </div>
+
+          <div class="p-4 bg-[#141A29]/90 rounded-2xl border border-white/10 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Nombre de Usuario</span>
+              <span class="text-sm font-medium text-slate-100 block mt-0.5">&#64;{{ user.nombreUsuario }}</span>
+            </div>
+          </div>
+
         </div>
 
-        <!-- Contenido Pestaña 1: Información -->
-        <div *ngIf="activeTab === 'info'" class="space-y-6">
-          <!-- Grilla con Iconos SVG -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            
-            <div class="p-4 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 flex-shrink-0">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div class="overflow-hidden">
-                <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Correo Electrónico</span>
-                <span class="text-sm font-medium text-slate-100 truncate block mt-0.5">{{ user.correo }}</span>
-              </div>
-            </div>
-
-            <div class="p-4 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 flex-shrink-0">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div>
-                <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Fecha de Nacimiento</span>
-                <span class="text-sm font-medium text-slate-100 block mt-0.5">{{ user.fechaNacimiento | date:'dd/MM/yyyy' }}</span>
-              </div>
-            </div>
-
-            <div class="p-4 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 flex-shrink-0">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <div>
-                <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Tipo de Membresía</span>
-                <span class="text-sm font-bold text-amber-400 block mt-0.5 capitalize">{{ user.rol }}</span>
-              </div>
-            </div>
-
-            <div class="p-4 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/25 flex items-center justify-center text-amber-400 flex-shrink-0">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Miembro Desde</span>
-                <span class="text-sm font-medium text-slate-100 block mt-0.5">{{ (user.createdAt || '2026-11-10') | date:'MMMM yyyy' }}</span>
-              </div>
-            </div>
-
+        <!-- Últimas 3 Publicaciones del Usuario -->
+        <div class="pt-6 border-t border-white/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+              </svg>
+              <span>Últimas 3 Publicaciones</span>
+            </h3>
+            <a routerLink="/publicaciones" class="text-xs text-amber-400 hover:text-amber-300 font-semibold transition">
+              Ir al muro de publicaciones →
+            </a>
           </div>
 
-          <!-- Últimas 3 Publicaciones visibles directamente en Mi Perfil -->
-          <div class="pt-4 border-t border-white/[0.08] space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                </svg>
-                <span>Últimas 3 Publicaciones</span>
-              </h3>
-              <a routerLink="/publicaciones" class="text-xs text-amber-400 hover:text-amber-300 font-semibold transition">
-                Ir al muro de publicaciones →
-              </a>
-            </div>
-
-            <div *ngIf="isLoadingPosts" class="p-6 text-center card-tastor-relief">
-              <div class="w-6 h-6 mx-auto border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
-            </div>
-
-            <div *ngIf="!isLoadingPosts && userPosts.length > 0" class="space-y-3">
-              <app-post-card
-                *ngFor="let post of userPosts"
-                [post]="post"
-                [currentUserId]="currentUser?._id"
-                [isAdmin]="authService.isAdmin()"
-                (postDeleted)="onPostDeleted($event)"
-                (postLiked)="onPostLiked($event)"
-              ></app-post-card>
-            </div>
-
-            <div *ngIf="!isLoadingPosts && userPosts.length === 0" class="p-6 text-center card-tastor-relief text-xs text-slate-400">
-              Todavía no realizaste publicaciones.
-            </div>
-          </div>
-        </div>
-
-        <!-- Contenido Pestaña 2: Publicaciones (Últimas del usuario con métricas - Sprint 2) -->
-        <div *ngIf="activeTab === 'publicaciones'" class="space-y-4">
-          <!-- Cargando -->
-          <div *ngIf="isLoadingPosts" class="p-8 text-center card-tastor-relief space-y-3">
-            <div class="w-8 h-8 mx-auto border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
-            <p class="text-xs text-slate-400">Cargando tus publicaciones y métricas...</p>
+          <div *ngIf="isLoadingPosts" class="p-8 text-center card-tastor-relief">
+            <div class="w-7 h-7 mx-auto border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
           </div>
 
-          <!-- Listado de publicaciones del usuario y métricas -->
-          <div *ngIf="!isLoadingPosts && userPosts.length > 0" class="space-y-4">
-            
-            <!-- Tira de Métricas Personales -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div class="p-3 bg-[#090C12] border border-amber-400/20 rounded-xl text-center shadow-sm">
-                <span class="text-[10px] text-slate-400 block uppercase font-semibold">Tus Posts</span>
-                <span class="text-base sm:text-lg font-bold text-white">{{ stats.publicaciones }}</span>
-              </div>
-              <div class="p-3 bg-[#090C12] border border-amber-400/20 rounded-xl text-center shadow-sm">
-                <span class="text-[10px] text-slate-400 block uppercase font-semibold">Me Gusta Recibidos</span>
-                <span class="text-base sm:text-lg font-bold text-rose-400">{{ totalLikesReceived }}</span>
-              </div>
-              <div class="p-3 bg-[#090C12] border border-amber-400/20 rounded-xl text-center col-span-2 sm:col-span-1 shadow-sm">
-                <span class="text-[10px] text-slate-400 block uppercase font-semibold">Estado en Tastor</span>
-                <span class="text-xs font-bold text-emerald-400 flex items-center justify-center gap-1 mt-1">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>Activo</span>
-                </span>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between px-1 text-xs text-slate-400">
-              <span>Tus últimas {{ userPosts.length }} publicaciones</span>
-              <a routerLink="/publicaciones" class="text-amber-400 hover:text-amber-300 transition font-medium">
-                Ir al muro completo →
-              </a>
-            </div>
-
+          <div *ngIf="!isLoadingPosts && userPosts.length > 0" class="space-y-3.5">
             <app-post-card
               *ngFor="let post of userPosts"
               [post]="post"
               [currentUserId]="currentUser?._id"
-              [isAdmin]="currentUser?.rol === 'administrador'"
               (postDeleted)="onPostDeleted($event)"
               (postLiked)="onPostLiked($event)"
             ></app-post-card>
           </div>
 
-          <!-- Estado Vacío con Tastor buscando con catalejo -->
           <div *ngIf="!isLoadingPosts && userPosts.length === 0" class="text-center py-8 px-4 card-tastor-relief space-y-3 relative overflow-visible mt-4">
             <img
               src="/tastor-vacio.png"
@@ -276,36 +164,8 @@
             />
             <h3 class="text-base font-bold text-white">Todavía no tenés publicaciones</h3>
             <p class="text-xs text-slate-400 max-w-sm mx-auto">
-              Los posts y fotos que compartas en el muro aparecerán organizados aquí.
+              Tus últimas 3 publicaciones compartidas en el muro aparecerán aquí.
             </p>
-            <a routerLink="/publicaciones" class="btn-secondary-tastor !text-xs !py-2 !px-4 mt-2 inline-flex">
-              Ir al Muro y publicar
-            </a>
-          </div>
-        </div>
-
-        <!-- Contenido Pestaña 3: Actividad -->
-        <div *ngIf="activeTab === 'actividad'" class="space-y-3">
-          <div class="p-3.5 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              <div>
-                <p class="text-xs font-semibold text-white">Sesión activa</p>
-                <p class="text-[10px] text-slate-400">Ingresaste a la plataforma desde este dispositivo</p>
-              </div>
-            </div>
-            <span class="text-[10px] text-amber-400 font-mono">Ahora</span>
-          </div>
-
-          <div class="p-3.5 bg-[#090C12]/90 rounded-2xl border border-white/[0.06] flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-              <div>
-                <p class="text-xs font-semibold text-white">Foto de perfil actualizada</p>
-                <p class="text-[10px] text-slate-400">Tu nueva imagen ya se ve en el muro</p>
-              </div>
-            </div>
-            <span class="text-[10px] text-slate-500 font-mono">Reciente</span>
           </div>
         </div>
 

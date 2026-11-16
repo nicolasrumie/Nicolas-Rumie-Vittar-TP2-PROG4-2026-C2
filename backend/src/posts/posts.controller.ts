@@ -104,9 +104,14 @@ export class PostsController {
   async softDelete(
     @Param('id') id: string,
     @Headers('x-user-id') headerUserId?: string,
+    @Body('userId') bodyUserId?: string,
     @Query('userId') queryUserId?: string,
   ) {
-    const user = await this.resolveActiveUser(headerUserId, undefined, queryUserId);
+    const user = await this.resolveActiveUser(
+      headerUserId,
+      bodyUserId,
+      queryUserId,
+    );
     return this.postsService.softDelete(id, user);
   }
 
@@ -137,11 +142,12 @@ export class PostsController {
   async unlikePost(
     @Param('id') id: string,
     @Headers('x-user-id') headerUserId?: string,
+    @Body('userId') bodyUserId?: string,
     @Query('userId') queryUserId?: string,
   ) {
     const user = await this.resolveActiveUser(
       headerUserId,
-      undefined,
+      bodyUserId,
       queryUserId,
     );
     return this.postsService.unlikePost(id, user._id.toString());

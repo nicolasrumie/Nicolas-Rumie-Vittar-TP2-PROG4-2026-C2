@@ -26,7 +26,6 @@ import { environment } from '../../../../environments/environment';
 export class PostCardComponent implements OnInit, OnChanges {
   @Input({ required: true }) post!: Post;
   @Input() currentUserId?: string;
-  @Input() isAdmin: boolean = false;
 
   @Output() postDeleted = new EventEmitter<string>();
   @Output() postLiked = new EventEmitter<{ postId: string; liked: boolean; count: number }>();
@@ -71,9 +70,10 @@ export class PostCardComponent implements OnInit, OnChanges {
 
   get canDelete(): boolean {
     if (!this.post) return false;
-    if (this.isAdmin || this.authService.isAdmin()) return true;
-    const activeUserId = this.currentUserId || this.authService.getUser()?._id;
+    const currentUser = this.authService.getUser();
+    const activeUserId = this.currentUserId || currentUser?._id;
     if (!activeUserId) return false;
+    if (currentUser?.rol === 'administrador') return true;
     const authorId =
       typeof this.post.usuario === 'string'
         ? this.post.usuario
