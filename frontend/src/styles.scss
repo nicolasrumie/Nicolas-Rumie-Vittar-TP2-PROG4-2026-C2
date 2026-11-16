@@ -14,10 +14,10 @@
   --tastor-yellow-subtle: rgba(251, 191, 36, 0.12);
 
   --tastor-bg-canvas: #151B28;
-  --tastor-bg-card: #0F131D;
-  --tastor-bg-hover: #191E2B;
-  --tastor-bg-elevated: #1F2536;
-  --tastor-bg-input: #0A0D13;
+  --tastor-bg-card: #1E2638;
+  --tastor-bg-hover: #252F45;
+  --tastor-bg-elevated: #28324A;
+  --tastor-bg-input: #0F141F;
 
   --tastor-border-subtle: #242B3B;
   --tastor-border-light: #2E364A;
@@ -86,35 +86,35 @@ html, body {
 
 /* Tarjeta Tastor con Relieve Táctil y Bisel */
 .card-tastor {
-  background: linear-gradient(165deg, rgba(21, 25, 36, 0.95) 0%, rgba(17, 20, 29, 0.92) 60%, rgba(13, 16, 22, 0.96) 100%);
+  background: linear-gradient(165deg, rgba(34, 43, 64, 0.96) 0%, rgba(27, 35, 52, 0.95) 60%, rgba(22, 28, 43, 0.97) 100%);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top: 1px solid rgba(251, 191, 36, 0.35); /* Bisel dorado superior */
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-top: 1px solid rgba(251, 191, 36, 0.42); /* Bisel dorado superior */
   border-radius: 1.5rem;
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.12),
-    0 20px 45px -15px rgba(0, 0, 0, 0.9),
-    0 0 1px 1px rgba(0, 0, 0, 0.5);
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.16),
+    0 20px 45px -15px rgba(0, 0, 0, 0.85),
+    0 0 1px 1px rgba(0, 0, 0, 0.45);
   position: relative;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-tastor:hover {
-  border-color: rgba(251, 191, 36, 0.38);
+  border-color: rgba(251, 191, 36, 0.45);
   box-shadow:
-    inset 0 1px 2px 0 rgba(251, 191, 36, 0.22),
-    0 25px 50px -12px rgba(0, 0, 0, 0.95),
-    0 0 25px rgba(251, 191, 36, 0.12);
+    inset 0 1px 2px 0 rgba(251, 191, 36, 0.25),
+    0 25px 50px -12px rgba(0, 0, 0, 0.9),
+    0 0 25px rgba(251, 191, 36, 0.14);
 }
 
 /* Tarjeta destacada con relieve extra */
 .card-tastor-relief {
-  background: linear-gradient(165deg, #181D2A 0%, #121620 60%, #0E1118 100%);
-  border: 1px solid rgba(251, 191, 36, 0.22);
-  border-top: 1.5px solid rgba(251, 191, 36, 0.5);
+  background: linear-gradient(165deg, #263047 0%, #1E2638 60%, #181F2F 100%);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  border-top: 1.5px solid rgba(251, 191, 36, 0.55);
   border-radius: 1.5rem;
   box-shadow:
-    inset 0 1px 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.16),
     inset 0 -1px 2px 0 rgba(0, 0, 0, 0.4),
     0 20px 45px -10px rgba(0, 0, 0, 0.85);
 }
