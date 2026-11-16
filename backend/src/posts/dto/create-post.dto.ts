@@ -14,5 +14,8 @@ export class CreatePostDto {
   @IsOptional()
   @IsString()
   urlImagen?: string;
-}
 
+  @IsOptional()
+  @IsString()
+  userId?: string;
+}

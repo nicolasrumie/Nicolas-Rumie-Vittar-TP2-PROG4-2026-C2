@@ -9,16 +9,16 @@
 
 ## 🌐 Enlaces de Deploy
 
-- **Frontend (Angular):** [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/)
-  - *Mirror / Preview Branch:* [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-git-develop-niko-c55f.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-git-develop-niko-c55f.vercel.app/)
+- **Frontend (Angular):** [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2.vercel.app/)
+  - *URL alternativa Vercel:* [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/)
 - **Backend (NestJS):** [https://tastor-backend.onrender.com/api](https://tastor-backend.onrender.com/api)
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas
 
-- **Frontend:** Angular 22, TypeScript, Tailwind CSS, SCSS, HTML5, PWA, Chart.js.
-- **Backend:** NestJS, TypeScript, Express, Mongoose, Passport, JWT, Bcrypt.
+- **Frontend:** Angular 22, TypeScript, Tailwind CSS, SCSS, HTML5.
+- **Backend:** NestJS, TypeScript, Express, Mongoose, Bcrypt, Multer, Cloudinary.
 - **Base de Datos:** MongoDB Atlas.
 - **Control de Versiones:** Git & GitHub (flujo de ramas por sprint con Pull Requests).
 
@@ -32,17 +32,15 @@ tastor/
 │   └── design/           # Sistema de diseño, tokens y showroom interactivo
 ├── frontend/             # Aplicación Frontend en Angular 22 + Tailwind CSS
 │   └── src/app/
-│       ├── core/         # Guards, interceptores y servicios singleton
-│       ├── shared/       # Componentes comunes, modal personalizado, navbar y modelos
+│       ├── core/         # Servicios singleton de datos y estado
+│       ├── shared/       # Componentes reutilizables (post-card, modal, navbar) y modelos
 │       └── pages/        # Vistas (Login, Registro, Publicaciones, Mi Perfil)
 └── backend/              # API REST en NestJS
     └── src/
-        ├── auth/         # Autenticación, JWT, registro con avatar y login
-        ├── users/        # Gestión y administración de usuarios
-        ├── posts/        # Publicaciones y me gusta (esqueleto para Sprint 2)
-        ├── comments/     # Comentarios
-        ├── stats/        # Métricas y estadísticas
-        └── common/       # Decoradores, filtros y guards compartidos
+        ├── auth/         # Autenticación, registro con avatar y login
+        ├── users/        # Esquema y persistencia de usuarios
+        ├── posts/        # Publicaciones, paginación, ordenamiento, likes y baja lógica
+        └── cloudinary/   # Almacenamiento de imágenes en la nube
 ```
 
 ---
@@ -51,29 +49,12 @@ tastor/
 
 ### Sprint #1 — Cimientos, Autenticación y Perfil (✓ Completado)
 - Configuración de proyectos Frontend (Angular 22 + Tailwind CSS) y Backend (NestJS + MongoDB Atlas).
-- Sistema de diseño propio con relieve táctil, degradados dorados y tarjetas carbón.
-- Módulo de Autenticación completo con encriptación de contraseñas mediante Bcrypt y carga de foto de perfil (Multer).
-- Pantallas funcionales con validaciones reactivas y 0 alerts:
-  - **Registro:** Formulario organizado en 3 grillas (Foto de perfil con preview, Datos personales y Bio con confirmación).
-  - **Login:** Autenticación por correo o usuario con control de credenciales.
-  - **Publicaciones:** Feed base navegable con roadmap.
-  - **Mi Perfil:** Identidad, badges de rol (Usuario / Admin) y metadatos.
-  - **Modal UI:** Sistema propio de alertas y confirmaciones (cero `window.alert()`).
-- Deploys activos en la nube: Vercel (Frontend) y Render (Backend).
+- Módulo de Autenticación con encriptación de contraseñas mediante Bcrypt, validación de fecha de nacimiento no futura y carga obligatoria de foto de perfil (Multer + Cloudinary).
+- Registro público con asignación estricta de rol `usuario`.
+- Pantallas funcionales con validaciones reactivas y modales personalizados (cero `window.alert()`).
 
-### Sprint #2 — Feed de Publicaciones y Reacciones (Próximamente)
-- Publicaciones con paginación y ordenamiento por fecha o likes.
-- Componente modular de post, dar/quitar "Me Gusta" y baja lógica de publicaciones propias.
-- Vista de Mi Perfil con últimas 3 publicaciones y sus comentarios.
-
-### Sprint #3 — Comentarios y Ciclo de Vida de Sesión (Próximamente)
-- Vista detallada de publicación con comentarios paginados ("Cargar más").
-- Edición de comentarios propios con indicador "Editado".
-- Control de sesión: Token JWT con vencimiento de 15 min y modal de renovación a los 10 min.
-- Pantalla de carga (Splash) con validación de token.
-
-### Sprint #4 — Panel Administrador, Métricas y PWA (Próximamente)
-- Dashboard de administración de usuarios (altas y bajas lógicas, asignación de roles).
-- Dashboard de estadísticas con gráficos interactivos y filtro de fechas.
-- Implementación de PWA, 3 pipes y 3 directivas propias.
-
+### Sprint #2 — Feed de Publicaciones, Paginación, Likes y Mi Perfil (✓ Completado)
+- Alta de publicaciones con título, descripción e imagen opcional.
+- Feed paginado con ordenamiento por **Fecha** (por defecto) o por **Cantidad de Me Gusta** (`likes`).
+- Componente modular reutilizable `<app-post-card>` con botón interactivo para dar/quitar "Me Gusta" en tiempo real y baja lógica de publicaciones.
+- Vista **Mi Perfil** con todos los datos personales del usuario autenticado y sus últimas 3 publicaciones.

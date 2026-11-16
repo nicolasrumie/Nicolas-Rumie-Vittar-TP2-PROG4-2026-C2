@@ -1,11 +1,37 @@
 import {
+  IsDateString,
   IsEmail,
   IsNotEmpty,
   IsOptional,
   IsString,
   Matches,
   MinLength,
+  registerDecorator,
+  ValidationOptions,
+  ValidationArguments,
 } from 'class-validator';
+
+export function IsNotFutureDate(validationOptions?: ValidationOptions) {
+  return function (object: Object, propertyName: string) {
+    registerDecorator({
+      name: 'isNotFutureDate',
+      target: object.constructor,
+      propertyName: propertyName,
+      options: validationOptions,
+      validator: {
+        validate(value: any, _args: ValidationArguments) {
+          if (!value) return false;
+          const date = new Date(value);
+          if (isNaN(date.getTime())) return false;
+          return date.getTime() <= Date.now();
+        },
+        defaultMessage(_args: ValidationArguments) {
+          return 'La fecha de nacimiento no puede ser una fecha futura';
+        },
+      },
+    });
+  };
+}
 
 export class RegisterDto {
   @IsString({ message: 'El nombre debe ser una cadena de texto' })
@@ -36,14 +62,11 @@ export class RegisterDto {
   repetirPassword: string;
 
   @IsNotEmpty({ message: 'La fecha de nacimiento es obligatoria' })
+  @IsDateString({}, { message: 'La fecha de nacimiento debe tener un formato válido' })
+  @IsNotFutureDate({ message: 'La fecha de nacimiento no puede ser una fecha futura' })
   fechaNacimiento: string;
 
   @IsOptional()
   @IsString()
   descripcion?: string;
-
-  @IsOptional()
-  @IsString()
-  rol?: string;
 }
-

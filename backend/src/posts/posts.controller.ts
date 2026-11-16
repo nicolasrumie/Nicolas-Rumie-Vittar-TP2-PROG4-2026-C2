@@ -6,31 +6,52 @@ import {
   Body,
   Param,
   Query,
-  UseGuards,
+  Headers,
   UseInterceptors,
   UploadedFile,
-  Request,
   HttpCode,
   HttpStatus,
   BadRequestException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { memoryStorage } from 'multer';
 import { PostsService } from './posts.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import { QueryPostsDto } from './dto/query-posts.dto';
-import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { UsersService } from '../users/users.service';
 
 @Controller('posts')
 export class PostsController {
-  constructor(private readonly postsService: PostsService) {}
+  constructor(
+    private readonly postsService: PostsService,
+    private readonly usersService: UsersService,
+  ) {}
+
+  private async resolveActiveUser(
+    headerUserId?: string,
+    bodyUserId?: string,
+    queryUserId?: string,
+  ) {
+    const userId = (headerUserId || bodyUserId || queryUserId || '').trim();
+    if (!userId) {
+      throw new UnauthorizedException(
+        'Debes iniciar sesión para realizar esta acción',
+      );
+    }
+    const user = await this.usersService.findById(userId);
+    if (!user || !user.activo) {
+      throw new UnauthorizedException(
+        'Usuario no válido o cuenta deshabilitada',
+      );
+    }
+    return user;
+  }
 
   /**
    * Crea una nueva publicación con imagen opcional.
-   * Requiere autenticación JWT.
    */
   @Post()
-  @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.CREATED)
   @UseInterceptors(
     FileInterceptor('imagen', {
@@ -53,11 +74,18 @@ export class PostsController {
   )
   async create(
     @Body() createPostDto: CreatePostDto,
-    @Request() req: any,
+    @Headers('x-user-id') headerUserId?: string,
     @UploadedFile() file?: Express.Multer.File,
   ) {
-    const userId = req.user._id || req.user.id;
-    return this.postsService.create(createPostDto, userId, file);
+    const user = await this.resolveActiveUser(
+      headerUserId,
+      createPostDto.userId,
+    );
+    return this.postsService.create(
+      createPostDto,
+      user._id.toString(),
+      file,
+    );
   }
 
   /**
@@ -69,42 +97,53 @@ export class PostsController {
   }
 
   /**
-   * Obtiene una publicación por su ID.
-   */
-  @Get(':id')
-  async findById(@Param('id') id: string) {
-    return this.postsService.findById(id);
-  }
-
-  /**
-   * Baja lógica de la publicación. Solo permitida para el autor o admin.
+   * Baja lógica de la publicación. Solo permitida para el autor o administrador.
    */
   @Delete(':id')
-  @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
-  async softDelete(@Param('id') id: string, @Request() req: any) {
-    return this.postsService.softDelete(id, req.user);
+  async softDelete(
+    @Param('id') id: string,
+    @Headers('x-user-id') headerUserId?: string,
+    @Query('userId') queryUserId?: string,
+  ) {
+    const user = await this.resolveActiveUser(headerUserId, undefined, queryUserId);
+    return this.postsService.softDelete(id, user);
   }
 
   /**
    * Da "Me Gusta" a una publicación.
    */
   @Post(':id/like')
-  @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
-  async likePost(@Param('id') id: string, @Request() req: any) {
-    const userId = (req.user._id || req.user.id).toString();
-    return this.postsService.likePost(id, userId);
+  async likePost(
+    @Param('id') id: string,
+    @Headers('x-user-id') headerUserId?: string,
+    @Body('userId') bodyUserId?: string,
+    @Query('userId') queryUserId?: string,
+  ) {
+    const user = await this.resolveActiveUser(
+      headerUserId,
+      bodyUserId,
+      queryUserId,
+    );
+    return this.postsService.likePost(id, user._id.toString());
   }
 
   /**
    * Quita el "Me Gusta" de una publicación.
    */
   @Delete(':id/like')
-  @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
-  async unlikePost(@Param('id') id: string, @Request() req: any) {
-    const userId = (req.user._id || req.user.id).toString();
-    return this.postsService.unlikePost(id, userId);
+  async unlikePost(
+    @Param('id') id: string,
+    @Headers('x-user-id') headerUserId?: string,
+    @Query('userId') queryUserId?: string,
+  ) {
+    const user = await this.resolveActiveUser(
+      headerUserId,
+      undefined,
+      queryUserId,
+    );
+    return this.postsService.unlikePost(id, user._id.toString());
   }
 }

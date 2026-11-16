@@ -16,26 +16,7 @@ export class AuthService {
   constructor(
     private http: HttpClient,
     private router: Router,
-  ) {
-    if (this.getToken()) {
-      this.refreshProfile();
-    }
-  }
-
-  refreshProfile(): void {
-    this.http.get<User>(`${this.apiUrl}/profile`).subscribe({
-      next: (user) => {
-        if (user) {
-          const normalized = this.normalizeUser(user);
-          localStorage.setItem('tastor_user', JSON.stringify(normalized));
-          this.currentUserSubject.next(normalized);
-        }
-      },
-      error: () => {
-        // Si falla silenciosamente (ej. backend sin /profile aún), conservar sesión local
-      },
-    });
-  }
+  ) {}
 
   private normalizeUser(user: any): User {
     const rawRole = (user.rol || user.perfil || 'usuario')
@@ -53,8 +34,8 @@ export class AuthService {
     };
   }
 
-  register(formData: FormData): Observable<any> {
-    return this.http.post(`${this.apiUrl}/register`, formData);
+  register(formData: FormData): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, formData);
   }
 
   login(credentials: { usuario: string; password: string }): Observable<AuthResponse> {
@@ -66,9 +47,6 @@ export class AuthService {
   }
 
   saveSession(authData: AuthResponse): void {
-    if (authData.token) {
-      localStorage.setItem('tastor_token', authData.token);
-    }
     if (authData.user) {
       const normalized = this.normalizeUser(authData.user);
       localStorage.setItem('tastor_user', JSON.stringify(normalized));
@@ -77,26 +55,21 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('tastor_token');
     localStorage.removeItem('tastor_user');
     this.currentUserSubject.next(null);
     this.router.navigate(['/login']);
   }
 
-  getToken(): string | null {
-    return localStorage.getItem('tastor_token');
-  }
-
   getUser(): User | null {
-    return this.currentUserSubject.value;
+    return this.currentUserSubject.value || this.getStoredUser();
   }
 
   isAuthenticated(): boolean {
-    return !!this.getToken();
+    return !!this.getUser();
   }
 
   isAdmin(): boolean {
-    const user = this.currentUserSubject.value || this.getStoredUser();
+    const user = this.getUser();
     if (!user) return false;
     const rawRole = ((user as any).rol || (user as any).perfil || '')
       .toString()
@@ -115,4 +88,3 @@ export class AuthService {
     }
   }
 }
-

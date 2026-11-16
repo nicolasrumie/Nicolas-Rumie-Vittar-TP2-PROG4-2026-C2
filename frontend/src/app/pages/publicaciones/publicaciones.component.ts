@@ -286,17 +286,6 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
     }
   }
 
-  selectCategory(category: string): void {
-    this.selectedCategory = category;
-  }
-
-  onSprintFeature(feature: string): void {
-    this.modalService.showInfo(
-      'Próximamente',
-      `La función "${feature}" estará disponible en el próximo sprint.`,
-    );
-  }
-
   getAvatarUrl(fotoUrl?: string): string {
     if (!fotoUrl) return '';
     if (fotoUrl.startsWith('http://') || fotoUrl.startsWith('https://')) {

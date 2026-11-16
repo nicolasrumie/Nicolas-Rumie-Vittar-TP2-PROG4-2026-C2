@@ -143,26 +143,6 @@ export class PostsService {
   }
 
   /**
-   * Busca un post específico por su ID.
-   */
-  async findById(id: string): Promise<PostDocument> {
-    if (!Types.ObjectId.isValid(id)) {
-      throw new BadRequestException('ID de publicación inválido');
-    }
-
-    const post = await this.postModel
-      .findOne({ _id: id, bajaLogica: false })
-      .populate('usuario', 'nombre apellido nombreUsuario fotoUrl')
-      .exec();
-
-    if (!post) {
-      throw new NotFoundException('Publicación no encontrada');
-    }
-
-    return post;
-  }
-
-  /**
    * Baja lógica de la publicación. Solo permitida para el autor o un administrador.
    */
   async softDelete(
@@ -267,12 +247,5 @@ export class PostsService {
       likesCount: post.likes.length,
       liked: false,
     };
-  }
-
-  /**
-   * Sube imagen a Cloudinary (helper para compatibilidad)
-   */
-  async uploadImage(file: Express.Multer.File): Promise<string> {
-    return this.cloudinaryService.uploadPostImage(file);
   }
 }

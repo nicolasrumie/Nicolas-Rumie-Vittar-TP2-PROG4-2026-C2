@@ -58,10 +58,11 @@ export class PostCardComponent implements OnInit, OnChanges {
   private updateLikeState(): void {
     if (!this.post) return;
     this.likesCount = this.post.likes?.length || 0;
-    if (this.currentUserId && this.post.likes) {
+    const activeUserId = this.currentUserId || this.authService.getUser()?._id;
+    if (activeUserId && this.post.likes) {
       this.isLiked = this.post.likes.some((id) => {
         const idStr = typeof id === 'string' ? id : (id as any)._id?.toString() || (id as any).toString();
-        return idStr === this.currentUserId;
+        return idStr === activeUserId;
       });
     } else {
       this.isLiked = false;
@@ -120,7 +121,8 @@ export class PostCardComponent implements OnInit, OnChanges {
   }
 
   toggleLike(): void {
-    if (!this.currentUserId) {
+    const activeUserId = this.currentUserId || this.authService.getUser()?._id;
+    if (!activeUserId) {
       this.modalService.showWarning(
         'Iniciar Sesión',
         'Debes iniciar sesión para reaccionar a esta publicación.',
@@ -134,7 +136,6 @@ export class PostCardComponent implements OnInit, OnChanges {
     const previousLiked = this.isLiked;
     const previousCount = this.likesCount;
 
-    // Actualización optimista instantánea
     this.isLiked = !previousLiked;
     this.likesCount += this.isLiked ? 1 : -1;
 
@@ -150,7 +151,6 @@ export class PostCardComponent implements OnInit, OnChanges {
         });
       },
       error: (err) => {
-        // Revertir en caso de error
         this.isLiked = previousLiked;
         this.likesCount = previousCount;
         this.isLiking = false;
@@ -194,12 +194,4 @@ export class PostCardComponent implements OnInit, OnChanges {
       },
     });
   }
-
-  onCommentClick(): void {
-    this.modalService.showInfo(
-      'Próximamente en Sprint 3',
-      'La sección de comentarios y la vista detallada de cada publicación estarán disponibles en el Sprint 3.',
-    );
-  }
 }
-

@@ -8,14 +8,10 @@ export interface User {
   descripcion?: string;
   fotoUrl?: string;
   rol: 'usuario' | 'administrador';
-  activo: boolean;
   createdAt?: string;
-  updatedAt?: string;
 }
 
 export interface AuthResponse {
-  token: string;
   user: User;
   message?: string;
 }
-

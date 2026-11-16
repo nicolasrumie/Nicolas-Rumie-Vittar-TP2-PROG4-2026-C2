@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
@@ -7,6 +7,7 @@ import {
   PostsResponse,
   LikeResponse,
 } from '../../shared/models/post.model';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root',
@@ -14,7 +15,17 @@ import {
 export class PostsService {
   private readonly apiUrl = `${environment.apiUrl}/posts`;
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService,
+  ) {}
+
+  private getUserHeaders(): HttpHeaders {
+    const userId = this.authService.getUser()?._id || '';
+    return userId
+      ? new HttpHeaders({ 'x-user-id': userId })
+      : new HttpHeaders();
+  }
 
   /**
    * Obtiene publicaciones con soporte de paginación, orden y filtro de usuario.
@@ -22,6 +33,7 @@ export class PostsService {
   getPosts(params?: {
     page?: number;
     limit?: number;
+    offset?: number;
     sort?: 'fecha' | 'likes';
     userId?: string;
   }): Observable<PostsResponse> {
@@ -30,6 +42,7 @@ export class PostsService {
     if (params) {
       if (params.page) httpParams = httpParams.set('page', params.page.toString());
       if (params.limit) httpParams = httpParams.set('limit', params.limit.toString());
+      if (params.offset !== undefined) httpParams = httpParams.set('offset', params.offset.toString());
       if (params.sort) httpParams = httpParams.set('sort', params.sort);
       if (params.userId) httpParams = httpParams.set('userId', params.userId);
     }
@@ -38,25 +51,30 @@ export class PostsService {
   }
 
   /**
-   * Obtiene el detalle de una publicación por ID.
-   */
-  getPostById(id: string): Observable<Post> {
-    return this.http.get<Post>(`${this.apiUrl}/${id}`);
-  }
-
-  /**
    * Crea una nueva publicación (con FormData para soportar imagen opcional).
    */
   createPost(formData: FormData): Observable<Post> {
-    return this.http.post<Post>(this.apiUrl, formData);
+    const userId = this.authService.getUser()?._id;
+    if (userId && !formData.has('userId')) {
+      formData.append('userId', userId);
+    }
+    return this.http.post<Post>(this.apiUrl, formData, {
+      headers: this.getUserHeaders(),
+    });
   }
 
   /**
    * Elimina una publicación (Baja lógica).
    */
   deletePost(id: string): Observable<{ mensaje: string; id: string }> {
+    const userId = this.authService.getUser()?._id || '';
+    const params = userId ? new HttpParams().set('userId', userId) : undefined;
     return this.http.delete<{ mensaje: string; id: string }>(
       `${this.apiUrl}/${id}`,
+      {
+        headers: this.getUserHeaders(),
+        params,
+      },
     );
   }
 
@@ -64,14 +82,24 @@ export class PostsService {
    * Da Me Gusta a una publicación.
    */
   likePost(id: string): Observable<LikeResponse> {
-    return this.http.post<LikeResponse>(`${this.apiUrl}/${id}/like`, {});
+    const userId = this.authService.getUser()?._id || '';
+    return this.http.post<LikeResponse>(
+      `${this.apiUrl}/${id}/like`,
+      { userId },
+      { headers: this.getUserHeaders() },
+    );
   }
 
   /**
    * Quita el Me Gusta de una publicación.
    */
   unlikePost(id: string): Observable<LikeResponse> {
-    return this.http.delete<LikeResponse>(`${this.apiUrl}/${id}/like`);
+    const userId = this.authService.getUser()?._id || '';
+    const params = userId ? new HttpParams().set('userId', userId) : undefined;
+    return this.http.delete<LikeResponse>(`${this.apiUrl}/${id}/like`, {
+      headers: this.getUserHeaders(),
+      params,
+    });
   }
 
   /**
@@ -88,4 +116,3 @@ export class PostsService {
     return this.getPosts({ userId, limit, page: 1, sort: 'fecha' });
   }
 }
-
