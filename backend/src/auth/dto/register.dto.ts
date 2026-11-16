@@ -6,7 +6,7 @@ import {
   IsString,
   Matches,
   MinLength,
-   registerDecorator,
+  registerDecorator,
   ValidationOptions,
   ValidationArguments,
 } from 'class-validator';
