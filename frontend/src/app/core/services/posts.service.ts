@@ -113,6 +113,6 @@ export class PostsService {
    * Obtiene las últimas 3 publicaciones de un usuario específico (para el perfil).
    */
   getUserRecentPosts(userId: string, limit: number = 3): Observable<PostsResponse> {
-    return this.getPosts({ userId, limit, page: 1, sort: 'fecha' });
+    return this.getPosts({ userId, limit, offset: 0, sort: 'fecha' });
   }
 }

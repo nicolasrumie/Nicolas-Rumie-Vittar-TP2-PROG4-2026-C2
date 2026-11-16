@@ -99,7 +99,7 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
     this.currentPage = page;
 
     const queryParams: any = {
-      page: this.currentPage,
+      offset: (this.currentPage - 1) * this.limit,
       limit: this.limit,
       sort: this.sortBy,
     };

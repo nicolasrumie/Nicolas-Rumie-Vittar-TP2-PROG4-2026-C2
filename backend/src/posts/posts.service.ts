@@ -54,21 +54,25 @@ export class PostsService {
    * y filtro opcional por userId.
    */
   async findAll(query: QueryPostsDto) {
-    const page = Math.max(1, Number(query.page) || 1);
     const limit = Math.max(1, Math.min(50, Number(query.limit) || 10));
-    const skip =
-      query.offset !== undefined && query.offset !== null
-        ? Math.max(0, Number(query.offset))
-        : (page - 1) * limit;
+    const hasExplicitOffset =
+      query.offset !== undefined && query.offset !== null;
+    const page = hasExplicitOffset
+      ? Math.floor(Math.max(0, Number(query.offset)) / limit) + 1
+      : Math.max(1, Number(query.page) || 1);
+    const skip = hasExplicitOffset
+      ? Math.max(0, Number(query.offset))
+      : (page - 1) * limit;
     const sortMode = query.sort || 'fecha';
 
     const filter: any = { bajaLogica: false };
 
-    if (query.userId) {
-      if (!Types.ObjectId.isValid(query.userId)) {
+    const targetUserId = query.userId || query.usuario;
+    if (targetUserId) {
+      if (!Types.ObjectId.isValid(targetUserId)) {
         throw new BadRequestException('ID de usuario inválido');
       }
-      filter.usuario = new Types.ObjectId(query.userId);
+      filter.usuario = new Types.ObjectId(targetUserId);
     }
 
     const countPromise = this.postModel.countDocuments(filter).exec();
@@ -208,10 +212,14 @@ export class PostsService {
       (likeId) => likeId.toString() === userId,
     );
 
-    if (!alreadyLiked) {
-      post.likes.push(userObjId);
-      await post.save();
+    if (alreadyLiked) {
+      throw new BadRequestException(
+        'El usuario ya dio me gusta a esta publicación',
+      );
     }
+
+    post.likes.push(userObjId);
+    await post.save();
 
     return {
       mensaje: 'Me gusta registrado',
@@ -237,6 +245,16 @@ export class PostsService {
 
     if (!post) {
       throw new NotFoundException('Publicación no encontrada');
+    }
+
+    const hadLiked = post.likes.some(
+      (likeId) => likeId.toString() === userId,
+    );
+
+    if (!hadLiked) {
+      throw new BadRequestException(
+        'No se puede quitar el me gusta porque el usuario no lo había realizado',
+      );
     }
 
     post.likes = post.likes.filter((likeId) => likeId.toString() !== userId);

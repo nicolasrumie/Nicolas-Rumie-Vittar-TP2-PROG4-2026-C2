@@ -18,7 +18,7 @@ export class QueryPostsDto {
   @Type(() => Number)
   @IsNumber({}, { message: 'El offset debe ser un número' })
   @Min(0, { message: 'El offset mínimo es 0' })
-  offset?: number;
+  offset?: number = 0;
 
   @IsOptional()
   @IsString({ message: 'El orden debe ser un texto' })
@@ -30,5 +30,8 @@ export class QueryPostsDto {
   @IsOptional()
   @IsString({ message: 'El userId debe ser un texto' })
   userId?: string;
-}
 
+  @IsOptional()
+  @IsString({ message: 'El usuario debe ser un texto' })
+  usuario?: string;
+}
