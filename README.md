@@ -9,8 +9,7 @@
 
 ## 🌐 Enlaces de Deploy
 
-- **Frontend (Angular):** [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2.vercel.app/)
-  - *URL alternativa Vercel:* [https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-2026-c2-niko-c55f.vercel.app/)
+- **Frontend (Angular):** [https://nicolas-rumie-vittar-tp-2-prog-4-20.vercel.app/](https://nicolas-rumie-vittar-tp-2-prog-4-20.vercel.app/)
 - **Backend (NestJS):** [https://tastor-backend.onrender.com/api](https://tastor-backend.onrender.com/api)
 
 ---
