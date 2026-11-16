@@ -41,7 +41,7 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
   currentPage = 1;
   totalPages = 1;
   totalPosts = 0;
-  limit = 5;
+  limit = 8;
 
   // Formulario de creación de posts
   newPostTitle = '';
