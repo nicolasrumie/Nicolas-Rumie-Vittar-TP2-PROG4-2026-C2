@@ -57,12 +57,12 @@ export class App implements OnInit {
         catchError(() => of(null)),
       )
       .subscribe({
-        next: (res) => {
+        next: (res: { user?: any } | null) => {
           clearTimeout(safetyTimer);
           if (res && res.user) {
-            // Sesión válida: navegar a publicaciones si estaba en la raíz o login
+            // Sesión válida: navegar directamente a publicaciones si estaba en la raíz, login o registro
             const path = window.location.pathname;
-            if (path === '/' || path === '/login' || path === '/register') {
+            if (path === '/' || path === '/login' || path === '/register' || path === '') {
               this.router.navigate(['/publicaciones']);
             }
           } else {

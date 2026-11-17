@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -45,7 +45,7 @@ export function noFutureDateValidator(
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss'],
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit {
   registerForm: FormGroup;
   selectedFile: File | null = null;
   imagePreview: string | null = null;
@@ -88,6 +88,12 @@ export class RegisterComponent {
       },
       { validators: passwordMatchValidator },
     );
+  }
+
+  ngOnInit(): void {
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate(['/publicaciones']);
+    }
   }
 
   onFileSelected(event: Event): void {

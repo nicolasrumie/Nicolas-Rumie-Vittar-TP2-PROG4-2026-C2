@@ -5,11 +5,22 @@ import { PublicacionesComponent } from './pages/publicaciones/publicaciones.comp
 import { PublicacionDetalleComponent } from './pages/publicacion-detalle/publicacion-detalle.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
 import { authGuard } from './core/guards/auth.guard';
+import { guestGuard } from './core/guards/guest.guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
-  { path: 'login', component: LoginComponent, title: 'Tastor — Iniciar Sesión' },
-  { path: 'register', component: RegisterComponent, title: 'Tastor — Registro' },
+  { path: '', redirectTo: 'publicaciones', pathMatch: 'full' },
+  {
+    path: 'login',
+    component: LoginComponent,
+    canActivate: [guestGuard],
+    title: 'Tastor — Iniciar Sesión',
+  },
+  {
+    path: 'register',
+    component: RegisterComponent,
+    canActivate: [guestGuard],
+    title: 'Tastor — Registro',
+  },
   {
     path: 'publicaciones',
     component: PublicacionesComponent,
@@ -28,5 +39,5 @@ export const routes: Routes = [
     canActivate: [authGuard],
     title: 'Tastor — Mi Perfil',
   },
-  { path: '**', redirectTo: 'login' },
+  { path: '**', redirectTo: 'publicaciones' },
 ];
