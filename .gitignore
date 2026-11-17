@@ -30,3 +30,6 @@ backend/uploads/*
 !backend/uploads/avatars/.gitkeep
 !backend/uploads/posts/.gitkeep
 
+# Documentación privada de estudio personal
+docs/guia_proyecto/
+

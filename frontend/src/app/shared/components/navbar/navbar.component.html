@@ -1,0 +1,107 @@
+<nav class="sticky top-0 z-50 bg-[#08090D]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.8)] relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-2/5 after:h-[1px] after:bg-gradient-to-r after:from-transparent after:via-amber-400/40 after:to-transparent">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    
+    <!-- Brand Logo con Resplandor Ámbar -->
+    <a routerLink="/publicaciones" class="flex items-center gap-3 group">
+      <div class="relative w-9 h-9 rounded-xl shadow-[0_0_18px_rgba(251,191,36,0.35)] group-hover:shadow-[0_0_28px_rgba(251,191,36,0.65)] transition-all transform group-hover:scale-105 border border-amber-300/40">
+        <svg viewBox="0 0 64 64" class="w-full h-full rounded-xl">
+          <defs>
+            <linearGradient id="nav-yellow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047" />
+              <stop offset="100%" stop-color="#F59E0B" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#nav-yellow-grad)" />
+          <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#08090D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        </svg>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent">
+          Tastor
+        </span>
+      </div>
+    </a>
+
+    <!-- Nav Items & Acceso -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Si está autenticado -->
+      <ng-container *ngIf="authService.currentUser$ | async as user; else guestNav">
+        <a
+          routerLink="/publicaciones"
+          routerLinkActive="!text-amber-300 !bg-amber-400/15 !border-amber-400/40 !shadow-[0_0_20px_rgba(251,191,36,0.2)]"
+          class="flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white px-3.5 py-1.5 rounded-full border border-transparent hover:border-white/10 hover:bg-white/[0.04] transition duration-200"
+        >
+          <svg class="w-4 h-4 text-amber-400/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+          </svg>
+          <span>Muro</span>
+        </a>
+
+        <a
+          routerLink="/perfil"
+          routerLinkActive="!border-amber-400 !bg-amber-400/10 !shadow-[0_0_20px_rgba(251,191,36,0.3)]"
+          class="flex items-center gap-2.5 bg-gradient-to-r from-[#171C28] to-[#11141E] hover:from-[#1E2536] hover:to-[#161A26] border border-white/10 hover:border-amber-400/40 rounded-full py-1 pl-1.5 pr-3 transition shadow-sm group"
+        >
+          <!-- Avatar con Dot de Conexión Verde -->
+          <div class="relative">
+            <img
+              *ngIf="user.fotoUrl; else defaultAvatar"
+              [src]="getAvatarUrl(user.fotoUrl)"
+              alt="Avatar"
+              class="w-7 h-7 rounded-full object-cover ring-2 ring-amber-400/70 group-hover:ring-amber-300 transition"
+            />
+            <ng-template #defaultAvatar>
+              <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 text-slate-950 font-bold text-xs flex items-center justify-center ring-2 ring-amber-400/70 uppercase">
+                {{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}
+              </div>
+            </ng-template>
+            <!-- Indicador Online -->
+            <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#11141E] rounded-full"></span>
+          </div>
+
+          <span class="text-sm font-semibold text-slate-200 group-hover:text-amber-300 transition hidden sm:inline">
+            {{ user.nombreUsuario }}
+          </span>
+
+          <span
+            class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
+            [ngClass]="user.rol === 'administrador' ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40 shadow-[0_0_10px_rgba(251,191,36,0.2)]' : 'bg-slate-800 text-slate-400 border border-slate-700'"
+          >
+            {{ user.rol === 'administrador' ? 'Admin' : 'Miembro' }}
+          </span>
+        </a>
+
+        <!-- Botón Salir con Icono -->
+        <button
+          type="button"
+          (click)="onLogout()"
+          title="Cerrar sesión"
+          class="flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-rose-400 bg-[#141822] hover:bg-rose-500/10 border border-white/10 hover:border-rose-500/30 px-3 py-1.5 rounded-full transition"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span class="hidden sm:inline">Salir</span>
+        </button>
+      </ng-container>
+
+      <!-- Si es invitado -->
+      <ng-template #guestNav>
+        <a
+          routerLink="/login"
+          routerLinkActive="!text-amber-300"
+          class="text-sm font-semibold text-slate-300 hover:text-white px-3 py-1.5 rounded-full hover:bg-white/[0.04] transition"
+        >
+          Iniciar Sesión
+        </a>
+        <a
+          routerLink="/register"
+          class="btn-primary-tastor !py-1.5 !px-4 !text-sm"
+        >
+          Registrarse
+        </a>
+      </ng-template>
+    </div>
+  </div>
+</nav>
