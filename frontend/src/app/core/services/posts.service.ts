@@ -51,6 +51,13 @@ export class PostsService {
   }
 
   /**
+   * Obtiene una publicación por su ID para la vista detallada (Sprint 3).
+   */
+  getPostById(id: string): Observable<Post> {
+    return this.http.get<Post>(`${this.apiUrl}/${id}`);
+  }
+
+  /**
    * Crea una nueva publicación (con FormData para soportar imagen opcional).
    */
   createPost(formData: FormData): Observable<Post> {

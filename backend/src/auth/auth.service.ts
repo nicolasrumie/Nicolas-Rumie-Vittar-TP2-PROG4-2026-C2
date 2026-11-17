@@ -3,6 +3,7 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
 import { UsersService } from '../users/users.service';
 import { UserDocument } from '../users/schemas/user.schema';
@@ -15,7 +16,31 @@ export class AuthService {
   constructor(
     private readonly usersService: UsersService,
     private readonly cloudinaryService: CloudinaryService,
+    private readonly jwtService: JwtService,
   ) {}
+
+  /**
+   * Genera el token JWT firmado con duración estricta de 15 minutos (Sprint 3).
+   */
+  private generateToken(user: UserDocument | any): string {
+    const rawRole = (user.rol || user.perfil || 'usuario')
+      .toString()
+      .toLowerCase()
+      .trim();
+    const rol =
+      rawRole === 'administrador' || rawRole === 'admin'
+        ? 'administrador'
+        : 'usuario';
+
+    const payload = {
+      sub: (user._id || user.id).toString(),
+      email: user.correo || user.email,
+      nombreUsuario: user.nombreUsuario,
+      rol,
+    };
+
+    return this.jwtService.sign(payload);
+  }
 
   private sanitizeUser(user: UserDocument) {
     const rawRole = (user.rol || (user as any).perfil || 'usuario')
@@ -93,8 +118,11 @@ export class AuthService {
       activo: true,
     });
 
+    const token = this.generateToken(newUser);
+
     return {
       message: 'Usuario registrado exitosamente',
+      token,
       user: this.sanitizeUser(newUser),
     };
   }
@@ -121,8 +149,42 @@ export class AuthService {
       throw new UnauthorizedException('Credenciales inválidas');
     }
 
+    const token = this.generateToken(user);
+
     return {
+      token,
       user: this.sanitizeUser(user),
+    };
+  }
+
+  /**
+   * Valida la sesión activa y retorna los datos del usuario autenticado.
+   */
+  async autorizar(user: any) {
+    if (!user) {
+      throw new UnauthorizedException('Sesión no autorizada');
+    }
+    return {
+      user,
+    };
+  }
+
+  /**
+   * Emite un nuevo token por otros 15 minutos para extender la sesión (Sprint 3).
+   */
+  async refrescar(user: any) {
+    if (!user) {
+      throw new UnauthorizedException('Sesión no autorizada');
+    }
+    const dbUser = await this.usersService.findById(user.id || user._id);
+    if (!dbUser || !dbUser.activo) {
+      throw new UnauthorizedException('Usuario no válido o deshabilitado');
+    }
+
+    const token = this.generateToken(dbUser);
+    return {
+      token,
+      user: this.sanitizeUser(dbUser),
     };
   }
 }

@@ -1,3 +1,29 @@
+<!-- Splash / Pantalla de Bienvenida y Carga Inicial (Sprint 3) -->
+<div *ngIf="isCheckingAuth" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#08090D] select-none transition-opacity duration-300">
+  <div class="relative flex flex-col items-center text-center px-4 max-w-sm">
+    <img
+      src="/tastor-forjando.png"
+      alt="Cargando Tastor"
+      class="w-32 h-32 sm:w-36 sm:h-36 object-contain mb-6 drop-shadow-[0_15px_30px_rgba(251,191,36,0.25)] animate-pulse"
+    />
+    <div class="flex items-center gap-3 mb-2 justify-center">
+      <svg class="animate-spin h-5 w-5 text-amber-400 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+      </svg>
+      <span class="text-base sm:text-lg font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-500 bg-clip-text text-transparent">
+        ¡Te damos la bienvenida a Tastor!
+      </span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-200 font-semibold mb-1">
+      Iniciando la aplicación...
+    </p>
+    <p class="text-[11px] text-slate-400 leading-relaxed">
+      Verificando si hay un usuario logueado en este dispositivo.
+    </p>
+  </div>
+</div>
+
 <!-- Fondo Ambiental con Orbes de Luz Cálida y Malla de Profundidad -->
 <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
   <div class="absolute -top-32 left-1/4 w-[500px] h-[500px] bg-amber-400/[0.05] rounded-full blur-[130px] animate-subtle-pulse"></div>
@@ -5,7 +31,7 @@
   <div class="absolute bottom-10 -left-20 w-[400px] h-[400px] bg-yellow-400/[0.03] rounded-full blur-[110px]"></div>
 </div>
 
-<div class="relative z-10 min-h-screen flex flex-col justify-between">
+<div class="relative z-10 min-h-screen flex flex-col justify-between" [class.invisible]="isCheckingAuth">
   <!-- Barra de Navegación -->
   <app-navbar></app-navbar>
 
