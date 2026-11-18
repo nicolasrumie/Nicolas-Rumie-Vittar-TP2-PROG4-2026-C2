@@ -69,19 +69,26 @@ export class SessionTimerService {
       clearTimeout(this.expirationTimeout);
       this.expirationTimeout = null;
     }
-    this.isModalOpen = false;
+    if (this.isModalOpen) {
+      this.modalService.close();
+      this.isModalOpen = false;
+    }
   }
 
   /**
-   * Muestra el modal de confirmación a los 10 minutos.
+   * Muestra el modal de confirmación a los 10 minutos (o al tiempo configurado).
    */
   private promptExtendSession(): void {
     if (this.isModalOpen) return;
     this.isModalOpen = true;
 
-    // Si pasan los 5 minutos restantes sin respuesta, se fuerza el logout
+    // Guarda el token actual para verificar que sigue siendo la misma sesión
+    const sessionTokenAtPrompt = this.authService.getToken();
+
+    // Si pasan los minutos de gracia restantes sin respuesta, se fuerza el logout
     this.expirationTimeout = setTimeout(() => {
       if (this.isModalOpen) {
+        this.isModalOpen = false;
         this.modalService.close();
         this.authService.logout();
       }
@@ -100,6 +107,12 @@ export class SessionTimerService {
         if (this.expirationTimeout) {
           clearTimeout(this.expirationTimeout);
           this.expirationTimeout = null;
+        }
+
+        // Si la sesión ya expiró, fue cerrada o el usuario inició otra sesión, descartar
+        const currentToken = this.authService.getToken();
+        if (!currentToken || currentToken !== sessionTokenAtPrompt) {
+          return;
         }
 
         if (accepted) {

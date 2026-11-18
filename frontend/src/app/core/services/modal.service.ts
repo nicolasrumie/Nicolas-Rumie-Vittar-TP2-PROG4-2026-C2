@@ -28,6 +28,10 @@ export class ModalService {
   private confirmResolve: ((value: boolean) => void) | null = null;
 
   show(options: ModalOptions): void {
+    if (this.confirmResolve) {
+      this.confirmResolve(false);
+      this.confirmResolve = null;
+    }
     this.modalState.next({
       isOpen: true,
       options: {
@@ -60,6 +64,11 @@ export class ModalService {
     confirmText = 'Confirmar',
     cancelText = 'Cancelar',
   ): Promise<boolean> {
+    if (this.confirmResolve) {
+      this.confirmResolve(false);
+      this.confirmResolve = null;
+    }
+
     this.show({
       title,
       message,
@@ -91,6 +100,10 @@ export class ModalService {
   }
 
   close(): void {
+    if (this.confirmResolve) {
+      this.confirmResolve(false);
+      this.confirmResolve = null;
+    }
     this.modalState.next({
       isOpen: false,
       options: { title: '', message: '' },

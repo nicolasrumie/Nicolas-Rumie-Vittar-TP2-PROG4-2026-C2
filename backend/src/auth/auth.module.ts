@@ -14,13 +14,15 @@ import { JwtStrategy } from './jwt.strategy';
     CloudinaryModule,
     // 1. Passport con estrategia JWT por defecto
     PassportModule.register({ defaultStrategy: 'jwt' }),
-    // 2. JwtModule configurado con expiración de 15 minutos obligatoria
+    // 2. JwtModule configurado con expiración dinámica (por defecto 15m según requerimientos de cátedra)
     JwtModule.registerAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => ({
-        secret: configService.get<string>('JWT_SECRET'),
+        secret:
+          configService.get<string>('JWT_SECRET') ||
+          'tastor_secret_jwt_key_2026_prog4',
         signOptions: {
-          expiresIn: '15m', // Vencimiento estricto de 15 minutos según requerimientos
+          expiresIn: (configService.get<string>('JWT_EXPIRES_IN') || '15m') as any,
         },
       }),
       inject: [ConfigService],

@@ -31,7 +31,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(), // Busca el token en la cabecera Authorization: Bearer <token>
       ignoreExpiration: false, // Regla estricta: si expiró (15m), rechaza con 401
       secretOrKey:
-        configService.get<string>('JWT_SECRET'),
+        configService.get<string>('JWT_SECRET') ||
+        'tastor_secret_jwt_key_2026_prog4',
     });
   }
 
