@@ -106,7 +106,7 @@ export class PostsController {
   }
 
   /**
-   * Obtiene una publicación por su ID para la vista detallada (Sprint 3).
+   * Obtiene una publicación por su ID para la vista detallada.
    */
   @Get(':id')
   async findOne(@Param('id') id: string) {
