@@ -29,8 +29,11 @@ export class User {
   @Prop({ default: '' })
   fotoUrl: string;
 
-  @Prop({ default: 'usuario', enum: ['usuario', 'administrador'] })
+  @Prop({ default: 'usuario' })
   rol: string;
+
+  @Prop({ default: 'usuario' })
+  perfil?: string;
 
   @Prop({ default: true })
   activo: boolean;

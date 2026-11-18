@@ -18,6 +18,21 @@ export class AuthService {
     private router: Router,
   ) {}
 
+  private normalizeUser(user: any): User {
+    const rawRole = (user.rol || user.perfil || 'usuario')
+      .toString()
+      .toLowerCase()
+      .trim();
+    const rol =
+      rawRole === 'administrador' || rawRole === 'admin'
+        ? 'administrador'
+        : 'usuario';
+    return {
+      ...user,
+      _id: user._id || user.id,
+      rol,
+    };
+  }
   register(formData: FormData): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/register`, formData);
   }
@@ -32,8 +47,9 @@ export class AuthService {
 
   saveSession(authData: AuthResponse): void {
     if (authData.user) {
-      localStorage.setItem('tastor_user', JSON.stringify(authData.user));
-      this.currentUserSubject.next(authData.user);
+      const normalized = this.normalizeUser(authData.user);
+      localStorage.setItem('tastor_user', JSON.stringify(normalized));
+      this.currentUserSubject.next(normalized);
     }
   }
 
@@ -44,18 +60,18 @@ export class AuthService {
   }
 
   getUser(): User | null {
-    return this.currentUserSubject.value;
+    return this.currentUserSubject.value || this.getStoredUser();
   }
 
   isAuthenticated(): boolean {
-    return !!this.currentUserSubject.value;
+    return !!this.getUser();
   }
 
   private getStoredUser(): User | null {
     const userJson = localStorage.getItem('tastor_user');
     if (!userJson) return null;
     try {
-      return JSON.parse(userJson) as User;
+      return this.normalizeUser(JSON.parse(userJson));
     } catch {
       return null;
     }

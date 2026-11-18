@@ -20,6 +20,11 @@ import { CloudinaryModule } from './cloudinary/cloudinary.module';
         uri:
           configService.get<string>('MONGODB_URI') ||
           'mongodb://127.0.0.1:27017/tastor',
+        maxPoolSize: 10,
+        minPoolSize: 2,
+        serverSelectionTimeoutMS: 5000,
+        socketTimeoutMS: 45000,
+        family: 4, // Forzar IPv4 para evitar retardos de resolución DNS IPv6 en Windows
       }),
       inject: [ConfigService],
     }),

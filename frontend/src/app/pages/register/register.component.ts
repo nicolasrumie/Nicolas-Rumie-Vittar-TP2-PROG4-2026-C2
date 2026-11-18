@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
@@ -60,6 +60,7 @@ export class RegisterComponent {
     private authService: AuthService,
     private modalService: ModalService,
     private router: Router,
+    private cdr: ChangeDetectorRef,
   ) {
     this.registerForm = this.fb.group(
       {
@@ -117,6 +118,7 @@ export class RegisterComponent {
       const reader = new FileReader();
       reader.onload = () => {
         this.imagePreview = reader.result as string;
+        this.cdr.markForCheck();
       };
       reader.readAsDataURL(file);
     }
@@ -126,6 +128,7 @@ export class RegisterComponent {
     this.selectedFile = null;
     this.imagePreview = null;
     this.photoTouched = true;
+    this.cdr.markForCheck();
   }
 
   onSubmit(): void {

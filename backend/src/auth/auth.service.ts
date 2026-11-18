@@ -18,6 +18,15 @@ export class AuthService {
   ) {}
 
   private sanitizeUser(user: UserDocument) {
+    const rawRole = (user.rol || (user as any).perfil || 'usuario')
+      .toString()
+      .toLowerCase()
+      .trim();
+    const rol =
+      rawRole === 'administrador' || rawRole === 'admin'
+        ? 'administrador'
+        : 'usuario';
+
     return {
       _id: user._id,
       nombre: user.nombre,
@@ -27,7 +36,7 @@ export class AuthService {
       fechaNacimiento: user.fechaNacimiento,
       descripcion: user.descripcion || '',
       fotoUrl: user.fotoUrl,
-      rol: user.rol,
+      rol,
       createdAt: (user as any).createdAt,
     };
   }

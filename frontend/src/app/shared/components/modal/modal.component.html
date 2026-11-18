@@ -1,35 +1,56 @@
 <div
   *ngIf="(modalService.modalState$ | async)?.isOpen as isOpen"
-  class="fixed inset-0 z-[9999] bg-[#090A0F]/80 backdrop-blur-md flex items-center justify-center p-4 transition-all"
+  class="fixed inset-0 z-[9999] bg-[#090A0F]/80 backdrop-blur-md flex items-center justify-center p-4 pt-12 transition-all"
   (click)="modalService.close()"
 >
   <div
-    class="bg-[#14171E] border border-tastor-dark-border rounded-2xl p-6 w-full max-w-md shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_1px_1px_rgba(255,255,255,0.05)] relative overflow-hidden space-y-4"
+    class="bg-[#14171E] border border-tastor-dark-border rounded-2xl p-6 pt-7 w-full max-w-md shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_1px_1px_rgba(255,255,255,0.05)] relative overflow-visible space-y-4"
     (click)="$event.stopPropagation()"
   >
-    <!-- Glow sutil de fondo -->
-    <div class="absolute -top-16 -right-16 w-36 h-36 bg-amber-400/10 rounded-full blur-2xl pointer-events-none"></div>
+    <!-- Mascota Tastor el Vikingo sobresaliendo en la esquina superior derecha del modal -->
+    <img
+      [src]="
+        (modalService.modalState$ | async)?.options?.type === 'success'
+          ? '/tastor-exito.png'
+          : (modalService.modalState$ | async)?.options?.type === 'info'
+          ? '/tastor-forjando.png'
+          : '/tastor-alerta.png'
+      "
+      alt="Tastor el Vikingo"
+      class="w-28 h-28 sm:w-32 sm:h-32 object-contain absolute -top-16 -right-3 sm:-right-5 pointer-events-none select-none z-20 drop-shadow-[0_12px_20px_rgba(0,0,0,0.85)] transition-transform duration-300 hover:scale-105"
+    />
 
-    <div class="flex items-center gap-3">
-      <!-- Icono contextual -->
+    <div class="flex items-center gap-3.5 pr-20">
+      <!-- Badge de estado contextual -->
       <div
-        class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0"
+        class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-base flex-shrink-0 shadow-lg"
         [ngClass]="{
-          'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.3)]': (modalService.modalState$ | async)?.options?.type === 'success',
-          'bg-rose-500/15 text-rose-400 border border-rose-500/30 shadow-[0_0_15px_rgba(244,63,94,0.3)]': (modalService.modalState$ | async)?.options?.type === 'error',
-          'bg-amber-400/15 text-amber-400 border border-amber-400/30 shadow-[0_0_15px_rgba(251,191,36,0.3)]': (modalService.modalState$ | async)?.options?.type === 'warning',
-          'bg-amber-400/10 text-amber-300 border border-amber-400/25': (modalService.modalState$ | async)?.options?.type === 'info'
+          'bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.25)]': (modalService.modalState$ | async)?.options?.type === 'success',
+          'bg-rose-500/15 text-rose-400 border border-rose-500/40 shadow-[0_0_15px_rgba(244,63,94,0.25)]': (modalService.modalState$ | async)?.options?.type === 'error',
+          'bg-amber-400/15 text-amber-300 border border-amber-400/40 shadow-[0_0_15px_rgba(251,191,36,0.25)]': (modalService.modalState$ | async)?.options?.type === 'warning',
+          'bg-amber-400/15 text-amber-300 border border-amber-400/35': (modalService.modalState$ | async)?.options?.type === 'info'
         }"
       >
         <span *ngIf="(modalService.modalState$ | async)?.options?.type === 'success'">✓</span>
         <span *ngIf="(modalService.modalState$ | async)?.options?.type === 'error'">✕</span>
         <span *ngIf="(modalService.modalState$ | async)?.options?.type === 'warning'">!</span>
-        <span *ngIf="(modalService.modalState$ | async)?.options?.type === 'info'">i</span>
+        <span *ngIf="(modalService.modalState$ | async)?.options?.type === 'info'">⚒</span>
       </div>
 
-      <h3 class="text-lg font-bold text-white">
-        {{ (modalService.modalState$ | async)?.options?.title }}
-      </h3>
+      <div class="space-y-0.5">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400/90 block">
+          {{
+            (modalService.modalState$ | async)?.options?.type === 'success'
+              ? '¡Victoria en Tastor!'
+              : (modalService.modalState$ | async)?.options?.type === 'info'
+              ? 'En la forja de Tastor'
+              : 'Guardia de Tastor'
+          }}
+        </span>
+        <h3 class="text-lg font-bold text-white leading-snug">
+          {{ (modalService.modalState$ | async)?.options?.title }}
+        </h3>
+      </div>
     </div>
 
     <div class="text-sm text-slate-300 leading-relaxed">

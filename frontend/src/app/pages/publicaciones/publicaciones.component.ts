@@ -1,53 +1,244 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
 import { AuthService } from '../../core/services/auth.service';
+import { PostsService } from '../../core/services/posts.service';
 import { ModalService } from '../../core/services/modal.service';
+import { Post } from '../../shared/models/post.model';
+import { User } from '../../shared/models/user.model';
+import { PostCardComponent } from '../../shared/components/post-card/post-card.component';
 import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-publicaciones',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    FormsModule,
+    ReactiveFormsModule,
+    PostCardComponent,
+  ],
   templateUrl: './publicaciones.component.html',
   styleUrls: ['./publicaciones.component.scss'],
 })
-export class PublicacionesComponent implements OnInit {
+export class PublicacionesComponent implements OnInit, OnDestroy {
   uploadsUrl = environment.uploadsUrl;
 
-  liked = false;
-  likesCount = 14;
-  selectedCategory = 'Todas';
+  currentUser: User | null = null;
+  private authSub?: Subscription;
 
-  categories = [
-    'Todas',
-    'Novedades',
-    'Comunidad',
-    'Debates',
-    'Tendencias',
-  ];
+  // Lista de publicaciones
+  posts: Post[] = [];
+  isLoading = false;
+
+  // Paginación y ordenamiento
+  sortBy: 'fecha' | 'likes' = 'fecha';
+  currentPage = 1;
+  totalPages = 1;
+  totalPosts = 0;
+  limit = 8;
+
+  // Formulario de creación de posts
+  newPostTitle = '';
+  newPostDescription = '';
+  selectedFile: File | null = null;
+  imagePreview: string | null = null;
+  isSubmitting = false;
 
   constructor(
     public authService: AuthService,
+    private postsService: PostsService,
     private modalService: ModalService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
-  ngOnInit(): void {}
-
-  toggleLike(): void {
-    this.liked = !this.liked;
-    this.likesCount += this.liked ? 1 : -1;
+  ngOnInit(): void {
+    this.authSub = this.authService.currentUser$.subscribe((user) => {
+      this.currentUser = user;
+    });
+    this.loadPosts(1);
   }
 
-  selectCategory(category: string): void {
-    this.selectedCategory = category;
+  ngOnDestroy(): void {
+    this.authSub?.unsubscribe();
   }
 
-  onSprint2Feature(feature: string): void {
-    this.modalService.showInfo(
-      'Próximamente',
-      `Estamos terminando los últimos detalles para "${feature}". ¡Muy pronto vas a poder usarlo en el muro!`,
-    );
+  get currentUserId(): string | undefined {
+    return this.currentUser?._id || (this.currentUser as any)?.id;
+  }
+
+  loadPosts(page: number = 1): void {
+    this.isLoading = true;
+    this.currentPage = page;
+
+    const queryParams: any = {
+      offset: (this.currentPage - 1) * this.limit,
+      limit: this.limit,
+      sort: this.sortBy,
+    };
+
+    this.postsService
+      .getPosts(queryParams)
+      .subscribe({
+        next: (res) => {
+          this.posts = res?.posts || [];
+          this.totalPosts = res?.totalPosts || 0;
+          this.totalPages = res?.totalPages || 1;
+          this.currentPage = res?.currentPage || 1;
+          this.isLoading = false;
+          this.cdr.markForCheck();
+        },
+        error: (err) => {
+          this.isLoading = false;
+          this.cdr.markForCheck();
+          console.error('Error al cargar publicaciones:', err);
+        },
+      });
+  }
+
+  setSort(sort: 'fecha' | 'likes'): void {
+    if (this.sortBy === sort) return;
+    this.sortBy = sort;
+    this.loadPosts(1);
+  }
+
+  changePage(page: number): void {
+    if (page < 1 || page > this.totalPages || page === this.currentPage) return;
+    this.loadPosts(page);
+    window.scrollTo({ top: 300, behavior: 'smooth' });
+  }
+
+  get pagesArray(): number[] {
+    const pages: number[] = [];
+    for (let i = 1; i <= this.totalPages; i++) {
+      pages.push(i);
+    }
+    return pages;
+  }
+
+  onFileSelected(event: any): void {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.match(/image\/(jpeg|jpg|png|webp)/)) {
+      this.modalService.showError(
+        'Formato no permitido',
+        'Solo se permiten imágenes en formato JPG, PNG o WEBP.',
+      );
+      event.target.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      this.modalService.showError(
+        'Archivo demasiado pesado',
+        'La imagen no debe superar los 5 MB.',
+      );
+      event.target.value = '';
+      return;
+    }
+
+    this.selectedFile = file;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.imagePreview = reader.result as string;
+      this.cdr.markForCheck();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  removeSelectedImage(): void {
+    this.selectedFile = null;
+    this.imagePreview = null;
+    this.cdr.markForCheck();
+  }
+
+  onSubmitPost(): void {
+    if (!this.currentUser) {
+      this.modalService.showWarning(
+        'Sesión Requerida',
+        'Debes iniciar sesión para poder publicar en el muro.',
+      );
+      return;
+    }
+
+    const titleTrimmed = this.newPostTitle.trim();
+    const descTrimmed = this.newPostDescription.trim();
+
+    if (titleTrimmed.length < 3) {
+      this.modalService.showWarning(
+        'Título Incompleto',
+        'El título debe tener al menos 3 caracteres.',
+      );
+      return;
+    }
+
+    if (descTrimmed.length < 5) {
+      this.modalService.showWarning(
+        'Descripción Incompleta',
+        'Escribe al menos 5 caracteres en la descripción de tu publicación.',
+      );
+      return;
+    }
+
+    this.isSubmitting = true;
+    const formData = new FormData();
+    formData.append('titulo', titleTrimmed);
+    formData.append('descripcion', descTrimmed);
+
+    if (this.selectedFile) {
+      formData.append('imagen', this.selectedFile);
+    }
+
+    this.postsService.createPost(formData).subscribe({
+      next: () => {
+        this.isSubmitting = false;
+        this.newPostTitle = '';
+        this.newPostDescription = '';
+        this.removeSelectedImage();
+
+        this.modalService.showSuccess(
+          '¡Publicado!',
+          'Tu publicación ya está disponible en el muro de Tastor.',
+        );
+
+        this.loadPosts(1);
+      },
+      error: (err) => {
+        this.isSubmitting = false;
+        this.modalService.showError(
+          'Error al publicar',
+          err.error?.message || 'No se pudo crear la publicación.',
+        );
+      },
+    });
+  }
+
+  onPostDeleted(deletedPostId: string): void {
+    this.posts = this.posts.filter((p) => p._id !== deletedPostId);
+    this.totalPosts = Math.max(0, this.totalPosts - 1);
+    this.totalPages = Math.ceil(this.totalPosts / this.limit) || 1;
+    this.cdr.markForCheck();
+    if (this.posts.length === 0 && this.currentPage > 1) {
+      this.loadPosts(this.currentPage - 1);
+    }
+  }
+
+  onPostLiked(event: { postId: string; liked: boolean; count: number }): void {
+    const post = this.posts.find((p) => p._id === event.postId);
+    if (post && this.currentUserId) {
+      if (event.liked) {
+        if (!post.likes.includes(this.currentUserId)) {
+          post.likes.push(this.currentUserId);
+        }
+      } else {
+        post.likes = post.likes.filter((id) => id !== this.currentUserId);
+      }
+    }
   }
 
   getAvatarUrl(fotoUrl?: string): string {

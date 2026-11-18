@@ -1,30 +1,85 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { AuthService } from '../../core/services/auth.service';
+import { PostsService } from '../../core/services/posts.service';
+import { Post } from '../../shared/models/post.model';
+import { User } from '../../shared/models/user.model';
+import { PostCardComponent } from '../../shared/components/post-card/post-card.component';
 import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, PostCardComponent],
   templateUrl: './perfil.component.html',
   styleUrls: ['./perfil.component.scss'],
 })
-export class PerfilComponent {
+export class PerfilComponent implements OnInit, OnDestroy {
   uploadsUrl = environment.uploadsUrl;
-  activeTab: 'info' | 'publicaciones' | 'actividad' = 'info';
 
-  stats = {
-    publicaciones: 0,
-    seguidores: 18,
-    siguiendo: 12,
-  };
+  currentUser: User | null = null;
+  private authSub?: Subscription;
 
-  constructor(public authService: AuthService) {}
+  userPosts: Post[] = [];
+  isLoadingPosts = false;
 
-  setActiveTab(tab: 'info' | 'publicaciones' | 'actividad'): void {
-    this.activeTab = tab;
+  constructor(
+    public authService: AuthService,
+    private postsService: PostsService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  ngOnInit(): void {
+    this.authSub = this.authService.currentUser$.subscribe((user) => {
+      this.currentUser = user;
+      const uid = user?._id || (user as any)?.id;
+      if (uid) {
+        this.loadUserPosts(uid);
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.authSub?.unsubscribe();
+  }
+
+  loadUserPosts(userId: string): void {
+    this.isLoadingPosts = true;
+    this.postsService.getUserRecentPosts(userId, 3).subscribe({
+      next: (res) => {
+        this.userPosts = res.posts || [];
+        this.isLoadingPosts = false;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        this.isLoadingPosts = false;
+        this.cdr.markForCheck();
+        console.error('Error al cargar publicaciones del perfil:', err);
+      },
+    });
+  }
+
+  onPostDeleted(deletedPostId: string): void {
+    this.userPosts = this.userPosts.filter((p) => p._id !== deletedPostId);
+    const uid = this.currentUser?._id || (this.currentUser as any)?.id;
+    if (uid) {
+      this.loadUserPosts(uid);
+    }
+  }
+
+  onPostLiked(event: { postId: string; liked: boolean; count: number }): void {
+    const post = this.userPosts.find((p) => p._id === event.postId);
+    if (post && this.currentUser?._id) {
+      if (event.liked) {
+        if (!post.likes.includes(this.currentUser._id)) {
+          post.likes.push(this.currentUser._id);
+        }
+      } else {
+        post.likes = post.likes.filter((id) => id !== this.currentUser?._id);
+      }
+    }
   }
 
   getAvatarUrl(fotoUrl?: string): string {
@@ -35,4 +90,3 @@ export class PerfilComponent {
     return `${this.uploadsUrl}${fotoUrl.startsWith('/') ? '' : '/'}${fotoUrl}`;
   }
 }
-

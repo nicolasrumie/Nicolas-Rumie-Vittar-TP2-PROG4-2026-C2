@@ -3,7 +3,7 @@
   <!-- Cabecera de la Página con Stepper Visual Conectado -->
   <div class="text-center mb-8 sm:mb-10">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-xs font-bold text-amber-300 uppercase tracking-widest mb-3 shadow-[0_0_15px_rgba(251,191,36,0.15)]">
-      Nuevo Miembro
+      Nuevo Miembro del Clan
     </div>
     
     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold title-tastor-gradient tracking-tight">
@@ -225,7 +225,7 @@
               <!-- Fila 3: Nombre de Usuario con Prefijo @ -->
               <div>
                 <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1" for="nombreUsuario">
-                  Nombre de Usuario (Handle) *
+                  Nombre de Usuario *
                 </label>
                 <div class="input-with-icon">
                   <span class="input-icon-left font-bold text-amber-400">@</span>
@@ -276,10 +276,16 @@
            COLUMNA 3: SEGURIDAD, BIO & REGISTRO (lg:col-span-12 xl:col-span-4)
            ========================================== -->
       <div class="lg:col-span-12 xl:col-span-4 flex flex-col">
-        <div class="card-tastor p-6 flex flex-col justify-between h-full space-y-5">
+        <div class="card-tastor p-6 flex flex-col justify-between h-full space-y-5 relative overflow-visible">
+          <!-- Mascota Tastor con Escudo custodiando la seguridad en la esquina superior derecha -->
+          <img
+            src="/tastor-alerta.png"
+            alt="Tastor custodiando tu cuenta"
+            class="w-24 h-24 object-contain absolute -top-12 -right-2 pointer-events-none select-none z-20 drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]"
+          />
           <div class="space-y-4">
             <!-- Header Tarjeta 3 -->
-            <div class="flex items-center gap-2.5 mb-2">
+            <div class="flex items-center gap-2.5 mb-2 pr-16">
               <span class="w-6 h-6 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 font-extrabold text-xs flex items-center justify-center">03</span>
               <h3 class="text-base font-bold text-white">Seguridad & Biografía</h3>
             </div>

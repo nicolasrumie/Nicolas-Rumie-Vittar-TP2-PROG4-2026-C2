@@ -5,26 +5,23 @@
     <div class="absolute -top-10 -left-10 w-48 h-48 bg-amber-400/[0.08] rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-amber-500/[0.06] rounded-full blur-3xl pointer-events-none"></div>
 
-    <div class="card-tastor p-6 sm:p-8 relative overflow-hidden border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)]">
+    <div class="card-tastor p-6 sm:p-8 pt-10 relative overflow-visible border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] mt-10">
       
       <!-- Línea dorada superior decorativa -->
-      <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
+      <div class="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
 
-      <!-- Header del Login con Logo y Badge -->
-      <div class="text-center mb-7">
-        <div class="inline-flex w-16 h-16 rounded-2xl p-1 mb-3.5 shadow-[0_0_25px_rgba(251,191,36,0.35)] border border-amber-300/40 transform hover:scale-105 transition-all">
-          <svg viewBox="0 0 64 64" class="w-full h-full rounded-2xl">
-            <defs>
-              <linearGradient id="login-yellow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#FDE047" />
-                <stop offset="100%" stop-color="#F59E0B" />
-              </linearGradient>
-            </defs>
-            <rect width="64" height="64" rx="16" fill="url(#login-yellow-grad)" />
-            <path d="M 18 20 L 46 20 M 32 20 L 32 46 M 25 46 L 39 46" stroke="#08090D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-          </svg>
-        </div>
-        
+      <!-- Mascota Tastor el Vikingo sobresaliendo arriba a la derecha de la tarjeta -->
+      <img
+        src="/tastor-saludo.png"
+        alt="Tastor el Vikingo saludando"
+        class="w-28 h-28 sm:w-32 sm:h-32 object-contain absolute -top-20 -right-3 sm:-right-5 pointer-events-none select-none z-20 drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"
+      />
+
+      <!-- Header del Login -->
+      <div class="text-left sm:text-center mb-7 pr-20 sm:pr-0">
+        <span class="inline-block text-[10px] font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 border border-amber-400/30 px-2.5 py-0.5 rounded-full mb-2">
+          Bienvenido al Muro
+        </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold title-tastor-gradient">
           Iniciar Sesión
         </h2>
