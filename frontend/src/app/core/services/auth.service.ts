@@ -33,7 +33,6 @@ export class AuthService {
       rol,
     };
   }
-
   register(formData: FormData): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/register`, formData);
   }
