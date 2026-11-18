@@ -103,7 +103,7 @@ export class PostsService {
   }
 
   /**
-   * Helper toggle: da o quita like según el estado actual.
+   * Da o quita like según el estado actual.
    */
   toggleLike(id: string, currentlyLiked: boolean): Observable<LikeResponse> {
     return currentlyLiked ? this.unlikePost(id) : this.likePost(id);
