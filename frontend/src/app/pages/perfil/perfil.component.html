@@ -209,6 +209,7 @@
                 [post]="post"
                 [currentUserId]="currentUser?._id"
                 [isAdmin]="authService.isAdmin()"
+                (openDetail)="openPostDetail($event)"
                 (postDeleted)="onPostDeleted($event)"
                 (postLiked)="onPostLiked($event)"
               ></app-post-card>
@@ -262,6 +263,7 @@
               [post]="post"
               [currentUserId]="currentUser?._id"
               [isAdmin]="currentUser?.rol === 'administrador'"
+              (openDetail)="openPostDetail($event)"
               (postDeleted)="onPostDeleted($event)"
               (postLiked)="onPostLiked($event)"
             ></app-post-card>
@@ -337,4 +339,15 @@
       </div>
     </div>
   </ng-template>
+
+  <!-- Modal Detallado de Publicación con Comentarios Paginados (Sprint 3) -->
+  <app-post-detail-modal
+    *ngIf="selectedPostForModal"
+    [post]="selectedPostForModal"
+    [currentUserId]="currentUser?._id"
+    [isAdmin]="authService.isAdmin()"
+    (close)="closePostDetail()"
+    (postLiked)="onPostLiked($event)"
+    (postDeleted)="onPostDeleted($event)"
+  ></app-post-detail-modal>
 </div>

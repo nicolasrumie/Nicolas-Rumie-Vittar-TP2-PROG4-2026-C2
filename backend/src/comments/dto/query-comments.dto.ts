@@ -7,13 +7,13 @@ import { Type } from 'class-transformer';
  */
 export class QueryCommentsDto {
   /**
-   * Cantidad de comentarios a obtener por tanda (por defecto: 10).
+   * Cantidad de comentarios a obtener por tanda (por defecto: 5).
    */
   @IsOptional()
   @Type(() => Number)
   @IsNumber({}, { message: 'El límite debe ser un número' })
   @Min(1, { message: 'El límite mínimo es 1' })
-  limit?: number = 10;
+  limit?: number = 5;
 
   /**
    * Desplazamiento / salto de comentarios para paginar acumulativamente (por defecto: 0).

@@ -21,7 +21,7 @@ export class CommentsService {
    */
   getComments(
     postId: string,
-    limit: number = 10,
+    limit: number = 5,
     offset: number = 0,
   ): Observable<CommentsResponse> {
     const params = new HttpParams()

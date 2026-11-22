@@ -9,6 +9,7 @@ import { ModalService } from '../../core/services/modal.service';
 import { Post } from '../../shared/models/post.model';
 import { User } from '../../shared/models/user.model';
 import { PostCardComponent } from '../../shared/components/post-card/post-card.component';
+import { PostDetailModalComponent } from '../../shared/components/post-detail-modal/post-detail-modal.component';
 import { environment } from '../../../environments/environment';
 
 @Component({
@@ -20,6 +21,7 @@ import { environment } from '../../../environments/environment';
     FormsModule,
     ReactiveFormsModule,
     PostCardComponent,
+    PostDetailModalComponent,
   ],
   templateUrl: './publicaciones.component.html',
   styleUrls: ['./publicaciones.component.scss'],
@@ -33,6 +35,9 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
   // Lista de publicaciones
   posts: Post[] = [];
   isLoading = false;
+
+  // Modal de Detalle de Publicación con Comentarios (Sprint 3)
+  selectedPostForModal: Post | null = null;
 
   // Paginación, orden y filtro de autor
   sortBy: 'fecha' | 'likes' = 'fecha';
@@ -263,7 +268,18 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
     });
   }
 
+  openPostDetail(post: Post): void {
+    this.selectedPostForModal = post;
+  }
+
+  closePostDetail(): void {
+    this.selectedPostForModal = null;
+  }
+
   onPostDeleted(deletedPostId: string): void {
+    if (this.selectedPostForModal?._id === deletedPostId) {
+      this.selectedPostForModal = null;
+    }
     this.posts = this.posts.filter((p) => p._id !== deletedPostId);
     this.totalPosts = Math.max(0, this.totalPosts - 1);
     this.totalPages = Math.ceil(this.totalPosts / this.limit) || 1;

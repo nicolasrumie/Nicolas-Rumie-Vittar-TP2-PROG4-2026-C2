@@ -30,6 +30,7 @@ export class PostCardComponent implements OnInit, OnChanges {
 
   @Output() postDeleted = new EventEmitter<string>();
   @Output() postLiked = new EventEmitter<{ postId: string; liked: boolean; count: number }>();
+  @Output() openDetail = new EventEmitter<Post>();
 
   isLiked: boolean = false;
   likesCount: number = 0;
@@ -55,7 +56,7 @@ export class PostCardComponent implements OnInit, OnChanges {
     }
   }
 
-  private updateLikeState(): void {
+  updateLikeState(): void {
     if (!this.post) return;
     this.likesCount = this.post.likes?.length || 0;
     const activeUserId = this.currentUserId || this.authService.getUser()?._id;
@@ -118,6 +119,14 @@ export class PostCardComponent implements OnInit, OnChanges {
       month: 'short',
       year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,
     });
+  }
+
+  onOpenDetail(event?: MouseEvent): void {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    this.openDetail.emit(this.post);
   }
 
   toggleLike(): void {

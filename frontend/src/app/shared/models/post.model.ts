@@ -15,6 +15,7 @@ export interface Post {
   urlImagen?: string;
   usuario: PostAuthor;
   likes: string[];
+  commentsCount?: number;
   bajaLogica: boolean;
   createdAt: string;
   updatedAt?: string;

@@ -89,7 +89,7 @@ export class CommentsService {
       throw new NotFoundException('Publicación no encontrada o eliminada');
     }
 
-    const limit = query.limit || 10;
+    const limit = query.limit || 5;
     const offset = query.offset || 0;
 
     // 2. Ejecutar conteo total y consulta paginada en paralelo para máxima eficiencia
