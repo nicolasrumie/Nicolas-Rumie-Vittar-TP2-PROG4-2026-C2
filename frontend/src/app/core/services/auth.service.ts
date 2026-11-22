@@ -121,8 +121,46 @@ export class AuthService {
     return this.currentUserSubject.value || this.getStoredUser();
   }
 
+  /**
+   * Decodifica el payload del token JWT en el cliente sin librerías externas.
+   */
+  getDecodedToken(token?: string | null): any {
+    const rawToken = token ?? this.getToken();
+    if (!rawToken) return null;
+    try {
+      const parts = rawToken.split('.');
+      if (parts.length !== 3) return null;
+      const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split('')
+          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+          .join(''),
+      );
+      return JSON.parse(jsonPayload);
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Determina si el token JWT ya expiró comparando el campo `exp` con el reloj actual.
+   */
+  isTokenExpired(token?: string | null): boolean {
+    const decoded = this.getDecodedToken(token);
+    if (!decoded || !decoded.exp) return true;
+    return Date.now() >= decoded.exp * 1000;
+  }
+
   isAuthenticated(): boolean {
-    return !!this.getToken() && !!this.getUser();
+    const token = this.getToken();
+    if (!token || this.isTokenExpired(token)) {
+      if (token) {
+        this.logout();
+      }
+      return false;
+    }
+    return !!this.getUser();
   }
 
   isAdmin(): boolean {

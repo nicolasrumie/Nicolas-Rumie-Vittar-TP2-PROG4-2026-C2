@@ -12,8 +12,7 @@ export const guestGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   if (authService.isAuthenticated()) {
-    router.navigate(['/publicaciones']);
-    return false;
+    return router.parseUrl('/publicaciones');
   }
 
   return true;

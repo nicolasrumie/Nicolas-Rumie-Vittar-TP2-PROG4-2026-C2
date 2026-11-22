@@ -9,7 +9,8 @@ import { UsersService } from '../users/users.service';
  */
 export interface JwtPayload {
   sub: string;
-  email: string;
+  correo: string;
+  email?: string;
   nombreUsuario: string;
   rol: string;
 }
@@ -31,8 +32,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(), // Busca el token en la cabecera Authorization: Bearer <token>
       ignoreExpiration: false, // Regla estricta: si expiró (15m), rechaza con 401
       secretOrKey:
-        configService.get<string>('JWT_SECRET') ||
-        'tastor_secret_jwt_key_2026_prog4',
+        configService.get<string>('JWT_SECRET'),
     });
   }
 
@@ -50,8 +50,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 
     return {
       id: user._id.toString(),
+      _id: user._id.toString(),
       nombre: user.nombre,
       apellido: user.apellido,
+      correo: user.correo,
       email: user.correo,
       nombreUsuario: user.nombreUsuario,
       rol: user.rol,
