@@ -54,6 +54,13 @@ export class Comment {
    */
   @Prop({ default: false })
   modificado: boolean;
+
+  /**
+   * Indicador de baja lógica del comentario (Sprint 4).
+   * Cuando se elimina una publicación, todos sus comentarios pasan a `activo: false` en cascada.
+   */
+  @Prop({ default: true })
+  activo: boolean;
 }
 
 export const CommentSchema = SchemaFactory.createForClass(Comment);

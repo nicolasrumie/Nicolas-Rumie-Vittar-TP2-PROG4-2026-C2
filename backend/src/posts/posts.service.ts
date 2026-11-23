@@ -139,11 +139,11 @@ export class PostsService {
     const [totalPosts, posts] = await Promise.all([countPromise, postsPromise]);
     const totalPages = Math.ceil(totalPosts / limit) || 1;
 
-    // Calcular la cantidad de comentarios para cada publicación
+    // Calcular la cantidad de comentarios activos para cada publicación
     const postIds = posts.map((p) => p._id);
     const commentCounts = postIds.length
       ? await this.commentModel.aggregate([
-          { $match: { postId: { $in: postIds } } },
+          { $match: { postId: { $in: postIds }, activo: { $ne: false } } },
           { $group: { _id: '$postId', count: { $sum: 1 } } },
         ])
       : [];
@@ -184,6 +184,7 @@ export class PostsService {
 
     const commentsCount = await this.commentModel.countDocuments({
       postId: new Types.ObjectId(id),
+      activo: { $ne: false },
     });
 
     const postObj = (post as any).toObject ? (post as any).toObject() : post;
@@ -228,6 +229,12 @@ export class PostsService {
 
     post.bajaLogica = true;
     await post.save();
+
+    // Cascada de baja lógica (Sprint 4): desactiva también los comentarios asociados al post
+    await this.commentModel.updateMany(
+      { postId: post._id },
+      { $set: { activo: false } },
+    );
 
     return {
       mensaje: 'Publicación eliminada correctamente',

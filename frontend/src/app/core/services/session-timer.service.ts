@@ -64,21 +64,43 @@ export class SessionTimerService {
       return;
     }
 
-    // El aviso se dispara cuando falten exactamente 5 minutos para el vencimiento
-    const timeUntilWarning = totalRemainingMs - this.GRACE_TIME;
+    // Detección automática del tiempo de gracia:
+    // - En modo pruebas (duración total <= 60s, ej. 15s): aviso a los 10s, gracia de 5s.
+    // - En producción (duración normal 15m): aviso a los 10m, gracia de 5m.
+    const isTestMode = totalRemainingMs <= 60 * 1000;
+    const graceTime = isTestMode ? 5 * 1000 : this.GRACE_TIME;
 
+    // El aviso se dispara cuando falte el tiempo de gracia para el vencimiento
+    const timeUntilWarning = totalRemainingMs - graceTime;
+
+    console.log(
+      `[SessionTimer] Token detectado. Expira en ${(totalRemainingMs / 1000).toFixed(1)}s (a las ${new Date(expirationDateMs).toLocaleTimeString()}). Aviso en ${(Math.max(0, timeUntilWarning) / 1000).toFixed(1)}s.`,
+    );
+
+    // 1. Programar SIEMPRE el cierre forzoso al expirar exactamente el tiempo de vida del JWT
+    this.ngZone.runOutsideAngular(() => {
+      this.expirationTimeout = setTimeout(() => {
+        this.ngZone.run(() => {
+          console.warn('[SessionTimer] ¡Venció el token JWT! Cerrando sesión automáticamente...');
+          this.stopTimer();
+          this.authService.logout();
+        });
+      }, totalRemainingMs);
+    });
+
+    // 2. Programar el aviso de advertencia para extender la sesión
     if (timeUntilWarning > 0) {
-      // Programar la alerta de los 5 minutos de gracia
       this.ngZone.runOutsideAngular(() => {
         this.warningTimeout = setTimeout(() => {
           this.ngZone.run(() => {
-            this.promptExtendSession(expirationDateMs);
+            console.log('[SessionTimer] Mostrando modal para extender sesión...');
+            this.promptExtendSession(expirationDateMs, graceTime);
           });
         }, timeUntilWarning);
       });
     } else {
-      // Ya estamos dentro de los últimos 5 minutos de gracia: mostrar alerta ya
-      this.promptExtendSession(expirationDateMs);
+      // Ya estamos dentro de los últimos segundos/minutos de gracia: mostrar alerta ya
+      this.promptExtendSession(expirationDateMs, graceTime);
     }
   }
 
@@ -103,7 +125,10 @@ export class SessionTimerService {
   /**
    * Muestra el modal de confirmación sincrónico con la expiración real del token.
    */
-  private promptExtendSession(expirationDateMs?: number): void {
+  private promptExtendSession(
+    expirationDateMs?: number,
+    graceTimeMs: number = this.GRACE_TIME,
+  ): void {
     if (this.isModalOpen) return;
     this.isModalOpen = true;
 
@@ -119,9 +144,9 @@ export class SessionTimerService {
 
     const remainingUntilExp = tokenExpMs
       ? Math.max(0, tokenExpMs - Date.now())
-      : this.GRACE_TIME;
+      : graceTimeMs;
 
-    // Si pasan los minutos de gracia restantes sin respuesta, se fuerza el logout exacto al vencer el token
+    // Si pasan los segundos/minutos de gracia restantes sin respuesta, se fuerza el logout exacto al vencer el token
     this.expirationTimeout = setTimeout(() => {
       if (this.isModalOpen) {
         this.isModalOpen = false;
@@ -130,11 +155,17 @@ export class SessionTimerService {
       }
     }, remainingUntilExp);
 
+    // Mensaje adaptado según si estamos en modo prueba (segundos) o estándar (minutos)
+    const isShortMode = remainingUntilExp <= 30 * 1000;
+    const warningMessage = isShortMode
+      ? `Por seguridad, tu sesión vencerá en ${Math.max(1, Math.round(remainingUntilExp / 1000))} segundos. ¿Deseas extenderla?`
+      : 'Por seguridad, tu sesión vencerá en 5 minutos. ¿Deseas extenderla por otros 15 minutos?';
+
     // Modal amigable con temática Tastor
     this.modalService
       .confirm(
         'Tu sesión está por expirar',
-        'Por seguridad, tu sesión vencerá en 5 minutos. ¿Deseas extenderla por otros 15 minutos?',
+        warningMessage,
         'Extender Sesión',
         'Cerrar Sesión',
       )

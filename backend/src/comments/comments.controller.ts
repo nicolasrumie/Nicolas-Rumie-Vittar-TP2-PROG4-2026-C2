@@ -78,6 +78,13 @@ export class CommentsController {
     @Body() updateCommentDto: UpdateCommentDto,
     @Req() req: any,
   ) {
-    return this.commentsService.update(commentId, req.user.id, updateCommentDto);
+    const userId = req.user?.id || req.user?._id;
+    const userRole = req.user?.rol;
+    return this.commentsService.update(
+      commentId,
+      userId,
+      updateCommentDto,
+      userRole,
+    );
   }
 }

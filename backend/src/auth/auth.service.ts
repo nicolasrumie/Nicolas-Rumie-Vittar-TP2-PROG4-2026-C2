@@ -4,6 +4,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcryptjs';
 import { UsersService } from '../users/users.service';
 import { UserDocument } from '../users/schemas/user.schema';
@@ -17,10 +18,11 @@ export class AuthService {
     private readonly usersService: UsersService,
     private readonly cloudinaryService: CloudinaryService,
     private readonly jwtService: JwtService,
+    private readonly configService: ConfigService,
   ) {}
 
   /**
-   * Genera el token JWT firmado con duración estricta de 15 minutos (Sprint 3).
+   * Genera el token JWT firmado con duración dinámica o por defecto (Sprint 3 y 4).
    */
   private generateToken(user: UserDocument | any): string {
     const rawRole = (user.rol || user.perfil || 'usuario')
@@ -40,7 +42,10 @@ export class AuthService {
       rol,
     };
 
-    return this.jwtService.sign(payload);
+    const expiresIn =
+      this.configService.get<string>('JWT_EXPIRES_IN') || '15m';
+
+    return this.jwtService.sign(payload, { expiresIn: expiresIn as any });
   }
 
   private sanitizeUser(user: UserDocument) {

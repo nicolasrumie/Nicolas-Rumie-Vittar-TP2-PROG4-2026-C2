@@ -318,6 +318,10 @@ export class PostDetailModalComponent implements OnInit {
   }
 
   isAuthor(comment: Comment): boolean {
+    // Regla de la cátedra: El rol administrador NO puede editar comentarios, solo dar de alta y baja publicaciones
+    if (this.isAdmin || this.currentUser?.rol === 'administrador') {
+      return false;
+    }
     const uid = this.currentUserId || this.currentUser?._id;
     if (!uid || !comment.usuarioId) return false;
     const authorId =

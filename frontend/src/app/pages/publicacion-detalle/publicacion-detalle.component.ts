@@ -192,6 +192,10 @@ export class PublicacionDetalleComponent implements OnInit {
    */
   isAuthor(comment: Comment): boolean {
     if (!this.currentUser) return false;
+    // Regla de la cátedra: El rol administrador NO puede editar comentarios, solo dar de alta y baja publicaciones
+    if (this.currentUser.rol === 'administrador') {
+      return false;
+    }
     const authorId =
       typeof comment.usuarioId === 'object' && comment.usuarioId?._id
         ? comment.usuarioId._id

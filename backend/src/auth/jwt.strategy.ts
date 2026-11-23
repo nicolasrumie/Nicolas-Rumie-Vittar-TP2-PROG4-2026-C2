@@ -48,6 +48,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       );
     }
 
+    // Si el usuario fue deshabilitado por un administrador (activo: false), bloquea la petición
+    if (!user.activo) {
+      throw new UnauthorizedException(
+        'Tu cuenta ha sido deshabilitada. Contacta al administrador.',
+      );
+    }
+
     return {
       id: user._id.toString(),
       _id: user._id.toString(),
@@ -57,6 +64,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       email: user.correo,
       nombreUsuario: user.nombreUsuario,
       rol: user.rol,
+      activo: user.activo,
       fotoUrl: user.fotoUrl,
     };
   }

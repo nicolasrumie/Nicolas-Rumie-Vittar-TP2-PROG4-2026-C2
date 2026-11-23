@@ -94,9 +94,15 @@ export class CommentsService {
 
     // 2. Ejecutar conteo total y consulta paginada en paralelo para máxima eficiencia
     const [totalComments, comments] = await Promise.all([
-      this.commentModel.countDocuments({ postId: new Types.ObjectId(postId) }),
+      this.commentModel.countDocuments({
+        postId: new Types.ObjectId(postId),
+        activo: { $ne: false },
+      }),
       this.commentModel
-        .find({ postId: new Types.ObjectId(postId) })
+        .find({
+          postId: new Types.ObjectId(postId),
+          activo: { $ne: false },
+        })
         .sort({ createdAt: -1 }) // Los más recientes primero según requerimientos
         .skip(offset)
         .limit(limit)
@@ -131,9 +137,18 @@ export class CommentsService {
     commentId: string,
     userId: string,
     updateCommentDto: UpdateCommentDto,
+    userRole?: string,
   ): Promise<CommentDocument> {
     if (!Types.ObjectId.isValid(commentId)) {
       throw new BadRequestException('ID de comentario inválido');
+    }
+
+    // Regla de la cátedra: El administrador NO puede editar comentarios, solo dar de alta y baja publicaciones
+    const normalizedRole = (userRole || '').toLowerCase().trim();
+    if (normalizedRole === 'administrador' || normalizedRole === 'admin') {
+      throw new ForbiddenException(
+        'Los administradores no tienen permitido editar comentarios. Su rol solo permite dar de alta y baja publicaciones.',
+      );
     }
 
     // 1. Buscar el comentario existente
