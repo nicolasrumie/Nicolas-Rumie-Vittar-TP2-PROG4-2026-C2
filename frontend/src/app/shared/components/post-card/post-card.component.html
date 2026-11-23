@@ -1,4 +1,4 @@
-<article class="bg-gradient-to-br from-[#222B40]/95 via-[#1C2436]/95 to-[#171E2E]/95 backdrop-blur-md border border-amber-400/20 hover:border-amber-400/40 transition-all duration-300 rounded-2xl p-3.5 sm:p-4 shadow-xl shadow-black/40">
+<article appCardHover class="bg-gradient-to-br from-[#222B40]/95 via-[#1C2436]/95 to-[#171E2E]/95 backdrop-blur-md border border-amber-400/20 hover:border-amber-400/40 transition-all duration-300 rounded-2xl p-3.5 sm:p-4 shadow-xl shadow-black/40">
   <!-- Cabecera: Autor, Handle, Fecha y Acciones -->
   <header class="flex items-center justify-between gap-2.5 mb-2">
     <div class="flex items-center gap-2.5 min-w-0">
@@ -9,6 +9,7 @@
             *ngIf="post.usuario?.fotoUrl; else defaultAvatar"
             [src]="getAvatarUrl(post.usuario.fotoUrl)"
             [alt]="post.usuario.nombre"
+            appImgFallback
             class="w-full h-full object-cover"
             loading="lazy"
           />
@@ -30,8 +31,8 @@
             @{{ post.usuario?.nombreUsuario }}
           </span>
           <span class="text-slate-600 text-xs">·</span>
-          <time class="text-[11px] text-slate-400 whitespace-nowrap">
-            {{ formatDate(post.createdAt) }}
+          <time class="text-[11px] text-slate-400 whitespace-nowrap" [title]="formatDate(post.createdAt)">
+            {{ post.createdAt | timeAgo }}
           </time>
         </div>
       </div>
@@ -67,7 +68,7 @@
       {{ post.titulo }}
     </a>
     <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed whitespace-pre-line break-words-anywhere">
-      {{ post.descripcion }}
+      {{ post.descripcion | truncate:240 }}
     </p>
   </div>
 

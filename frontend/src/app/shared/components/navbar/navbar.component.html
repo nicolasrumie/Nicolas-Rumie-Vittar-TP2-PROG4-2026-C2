@@ -33,6 +33,32 @@
           <span>Publicaciones</span>
         </a>
 
+        <!-- Enlaces Administrativos con Directiva Estructural *appHasRole (Sprint 4) -->
+        <div *appHasRole="['administrador']" class="flex items-center gap-1.5 sm:gap-2">
+          <a
+            routerLink="/dashboard/usuarios"
+            routerLinkActive="!text-amber-300 !bg-amber-400/20 !border-amber-400/50"
+            class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-200 hover:text-white px-3 py-1.5 rounded-full border border-amber-500/30 hover:border-amber-400/60 bg-amber-500/10 transition"
+            title="Gestión de Usuarios"
+          >
+            <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span class="hidden md:inline">Usuarios</span>
+          </a>
+          <a
+            routerLink="/dashboard/estadisticas"
+            routerLinkActive="!text-amber-300 !bg-amber-400/20 !border-amber-400/50"
+            class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-200 hover:text-white px-3 py-1.5 rounded-full border border-amber-500/30 hover:border-amber-400/60 bg-amber-500/10 transition"
+            title="Estadísticas de la Plataforma"
+          >
+            <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span class="hidden md:inline">Estadísticas</span>
+          </a>
+        </div>
+
         <a
           routerLink="/perfil"
           routerLinkActive="!border-amber-400 !bg-amber-400/10 !shadow-[0_0_20px_rgba(251,191,36,0.3)]"
@@ -44,6 +70,7 @@
               *ngIf="user.fotoUrl; else defaultAvatar"
               [src]="getAvatarUrl(user.fotoUrl)"
               alt="Avatar"
+              appImgFallback
               class="w-7 h-7 rounded-full object-cover ring-2 ring-amber-400/70 group-hover:ring-amber-300 transition"
             />
             <ng-template #defaultAvatar>
@@ -57,6 +84,11 @@
 
           <span class="text-sm font-semibold text-slate-200 group-hover:text-amber-300 transition hidden sm:inline">
             {{ user.nombreUsuario }}
+          </span>
+
+          <!-- Distintivo de Rol con RoleBadgePipe (Sprint 4) -->
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/80 border border-amber-500/30 text-amber-300 font-medium hidden lg:inline">
+            {{ user.rol | roleBadge }}
           </span>
 
           <span

@@ -3,11 +3,20 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { environment } from '../../../../environments/environment';
+import { HasRoleDirective } from '../../directives/has-role.directive';
+import { ImgFallbackDirective } from '../../directives/img-fallback.directive';
+import { RoleBadgePipe } from '../../pipes/role-badge.pipe';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    HasRoleDirective,
+    ImgFallbackDirective,
+    RoleBadgePipe,
+  ],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss'],
 })

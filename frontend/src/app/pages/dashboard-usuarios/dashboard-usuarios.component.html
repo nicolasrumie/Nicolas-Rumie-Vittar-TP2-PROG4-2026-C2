@@ -1,0 +1,339 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 min-h-screen">
+  
+  <!-- Encabezado con Mascota Tastor y Acciones -->
+  <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <div class="flex items-center gap-3">
+      <div class="relative w-12 h-12 flex items-center justify-center bg-amber-500/10 border border-amber-500/30 rounded-2xl p-1.5 shadow-lg shadow-amber-500/10">
+        <img src="/tastor-saludo.png" alt="Tastor Admin" class="w-full h-full object-contain" />
+      </div>
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
+          Gestión de Usuarios
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono border border-amber-500/40">Admin</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          Control de acceso, roles y estados de los guerreros de Tastor
+        </p>
+      </div>
+    </div>
+
+    <!-- Botón Crear Usuario -->
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        (click)="openCreateModal()"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 shadow-lg shadow-amber-500/25 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Nuevo Usuario</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de Filtros y Búsqueda -->
+  <div class="mb-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+    <div class="relative flex-1 max-w-md">
+      <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </span>
+      <input
+        type="text"
+        placeholder="Buscar por nombre, @usuario o correo..."
+        (input)="onSearch($event)"
+        class="w-full pl-10 pr-4 py-2 text-sm bg-slate-900/80 border border-slate-700/60 rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400/60 focus:ring-1 focus:ring-amber-400/40 transition"
+      />
+    </div>
+
+    <div class="text-xs text-slate-400 self-end sm:self-center font-mono">
+      Total: <span class="text-amber-400 font-bold">{{ filteredUsers.length }}</span> usuarios
+    </div>
+  </div>
+
+  <!-- Spinner de Carga -->
+  <div *ngIf="isLoading" class="flex flex-col items-center justify-center py-16 gap-3">
+    <div class="w-10 h-10 border-4 border-amber-400/30 border-t-amber-400 rounded-full animate-spin"></div>
+    <span class="text-sm text-slate-400 font-medium">Cargando guerreros de Tastor...</span>
+  </div>
+
+  <!-- Tabla de Usuarios Moderna -->
+  <div *ngIf="!isLoading" appCardHover class="bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-slate-950/90 backdrop-blur-md border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-slate-800 bg-slate-950/50 text-[11px] uppercase tracking-wider font-bold text-slate-400">
+            <th class="py-3.5 px-4 sm:px-6">Usuario</th>
+            <th class="py-3.5 px-4 hidden md:table-cell">Correo</th>
+            <th class="py-3.5 px-4">Rol</th>
+            <th class="py-3.5 px-4">Estado</th>
+            <th class="py-3.5 px-4 sm:px-6 text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800/60 text-sm">
+          <tr
+            *ngFor="let user of filteredUsers"
+            class="hover:bg-slate-800/30 transition-colors"
+          >
+            <!-- Columna Usuario: Foto, Nombre y Handle -->
+            <td class="py-3.5 px-4 sm:px-6">
+              <div class="flex items-center gap-3">
+                <div class="relative shrink-0 w-10 h-10 rounded-full overflow-hidden bg-slate-800 border border-amber-500/30">
+                  <img
+                    *ngIf="user.fotoUrl; else noAvatar"
+                    [src]="getAvatarUrl(user.fotoUrl)"
+                    [alt]="user.nombre"
+                    appImgFallback
+                    class="w-full h-full object-cover"
+                  />
+                  <ng-template #noAvatar>
+                    <div class="w-full h-full bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-slate-950 font-bold text-xs uppercase">
+                      {{ user.nombre.charAt(0) }}{{ user.apellido.charAt(0) }}
+                    </div>
+                  </ng-template>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-semibold text-slate-200 truncate flex items-center gap-1.5">
+                    {{ user.nombre }} {{ user.apellido }}
+                    <span *ngIf="user._id === currentUserId" class="text-[10px] px-1.5 py-0.2 bg-amber-400/20 text-amber-300 rounded-full font-mono border border-amber-400/40">Tú</span>
+                  </div>
+                  <div class="text-xs text-slate-400 font-mono">
+                    @{{ user.nombreUsuario }}
+                  </div>
+                </div>
+              </div>
+            </td>
+
+            <!-- Columna Correo -->
+            <td class="py-3.5 px-4 text-xs text-slate-300 font-mono hidden md:table-cell">
+              {{ user.correo }}
+            </td>
+
+            <!-- Columna Rol con RoleBadgePipe -->
+            <td class="py-3.5 px-4">
+              <span
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border"
+                [ngClass]="{
+                  'bg-amber-500/10 text-amber-300 border-amber-500/30': user.rol === 'administrador',
+                  'bg-slate-800/80 text-slate-300 border-slate-700/60': user.rol === 'usuario'
+                }"
+              >
+                {{ user.rol | roleBadge }}
+              </span>
+            </td>
+
+            <!-- Columna Estado (Activo / Deshabilitado) -->
+            <td class="py-3.5 px-4">
+              <span
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border"
+                [ngClass]="{
+                  'bg-emerald-500/10 text-emerald-400 border-emerald-500/30': user.activo,
+                  'bg-rose-500/10 text-rose-400 border-rose-500/30': !user.activo
+                }"
+              >
+                <span class="w-1.5 h-1.5 rounded-full" [ngClass]="user.activo ? 'bg-emerald-400 animate-pulse' : 'bg-rose-400'"></span>
+                {{ user.activo ? 'Activo' : 'Deshabilitado' }}
+              </span>
+            </td>
+
+            <!-- Columna Acciones -->
+            <td class="py-3.5 px-4 sm:px-6 text-right">
+              <button
+                type="button"
+                (click)="toggleUserStatus(user)"
+                [disabled]="user._id === currentUserId"
+                [title]="user._id === currentUserId ? 'No puedes deshabilitar tu propia cuenta' : (user.activo ? 'Deshabilitar cuenta' : 'Habilitar cuenta')"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
+                [ngClass]="{
+                  'bg-rose-500/10 text-rose-400 border border-rose-500/30 hover:bg-rose-500/20': user.activo,
+                  'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20': !user.activo
+                }"
+              >
+                <svg *ngIf="user.activo" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                </svg>
+                <svg *ngIf="!user.activo" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{{ user.activo ? 'Deshabilitar' : 'Habilitar' }}</span>
+              </button>
+            </td>
+          </tr>
+
+          <!-- Estado Vacío -->
+          <tr *ngIf="filteredUsers.length === 0">
+            <td colspan="5" class="py-12 text-center text-slate-400 text-sm">
+              No se encontraron usuarios que coincidan con la búsqueda.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal de Creación de Usuario -->
+  <div
+    *ngIf="showCreateModal"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in"
+  >
+    <div
+      class="bg-gradient-to-br from-[#1F2738] via-[#1A2030] to-[#151A26] border border-amber-400/30 rounded-2xl p-6 sm:p-8 max-w-xl w-full shadow-2xl shadow-black/80 relative"
+      (click)="$event.stopPropagation()"
+    >
+      <!-- Botón Cerrar (X) -->
+      <button
+        type="button"
+        (click)="closeCreateModal()"
+        class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 rounded-xl hover:bg-white/5 transition"
+      >
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Título del Modal -->
+      <div class="mb-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+          <span>Nuevo Usuario</span>
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-mono border border-amber-500/40">Admin Panel</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Crea un nuevo guerrero y define su rol mediante radio buttons
+        </p>
+      </div>
+
+      <!-- Formulario Reactivo -->
+      <form [formGroup]="userForm" (ngSubmit)="submitCreate()" class="space-y-4">
+        <!-- Nombre y Apellido -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre *</label>
+            <input
+              type="text"
+              formControlName="nombre"
+              placeholder="Ej: Björn"
+              class="w-full px-3 py-2 text-sm bg-slate-900 border rounded-xl text-slate-200 focus:outline-none transition"
+              [ngClass]="isFieldInvalid('nombre') ? 'border-rose-500' : 'border-slate-700 focus:border-amber-400'"
+            />
+            <span *ngIf="isFieldInvalid('nombre')" class="text-[11px] text-rose-400 mt-0.5 block">Nombre requerido</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Apellido *</label>
+            <input
+              type="text"
+              formControlName="apellido"
+              placeholder="Ej: Ironside"
+              class="w-full px-3 py-2 text-sm bg-slate-900 border rounded-xl text-slate-200 focus:outline-none transition"
+              [ngClass]="isFieldInvalid('apellido') ? 'border-rose-500' : 'border-slate-700 focus:border-amber-400'"
+            />
+            <span *ngIf="isFieldInvalid('apellido')" class="text-[11px] text-rose-400 mt-0.5 block">Apellido requerido</span>
+          </div>
+        </div>
+
+        <!-- Correo Electrónico -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Correo Electrónico *</label>
+          <input
+            type="email"
+            formControlName="correo"
+            placeholder="usuario@dominio.com"
+            class="w-full px-3 py-2 text-sm bg-slate-900 border rounded-xl text-slate-200 focus:outline-none transition"
+            [ngClass]="isFieldInvalid('correo') ? 'border-rose-500' : 'border-slate-700 focus:border-amber-400'"
+          />
+          <span *ngIf="isFieldInvalid('correo')" class="text-[11px] text-rose-400 mt-0.5 block">Correo válido requerido</span>
+        </div>
+
+        <!-- Nombre de Usuario y Fecha de Nacimiento -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre de Usuario *</label>
+            <input
+              type="text"
+              formControlName="nombreUsuario"
+              placeholder="Ej: bjorn_viking"
+              class="w-full px-3 py-2 text-sm bg-slate-900 border rounded-xl text-slate-200 focus:outline-none transition"
+              [ngClass]="isFieldInvalid('nombreUsuario') ? 'border-rose-500' : 'border-slate-700 focus:border-amber-400'"
+            />
+            <span *ngIf="isFieldInvalid('nombreUsuario')" class="text-[11px] text-rose-400 mt-0.5 block">Usuario requerido (mín 3 car)</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Fecha de Nacimiento *</label>
+            <input
+              type="date"
+              formControlName="fechaNacimiento"
+              class="w-full px-3 py-2 text-sm bg-slate-900 border rounded-xl text-slate-200 focus:outline-none transition"
+              [ngClass]="isFieldInvalid('fechaNacimiento') ? 'border-rose-500' : 'border-slate-700 focus:border-amber-400'"
+            />
+            <span *ngIf="isFieldInvalid('fechaNacimiento')" class="text-[11px] text-rose-400 mt-0.5 block">Fecha válida (no futura)</span>
+          </div>
+        </div>
+
+        <!-- Contraseña -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Contraseña * (Mín 8 car, 1 mayús, 1 núm)</label>
+          <input
+            type="password"
+            formControlName="password"
+            placeholder="••••••••"
+            class="w-full px-3 py-2 text-sm bg-slate-900 border rounded-xl text-slate-200 focus:outline-none transition"
+            [ngClass]="isFieldInvalid('password') ? 'border-rose-500' : 'border-slate-700 focus:border-amber-400'"
+          />
+          <span *ngIf="isFieldInvalid('password')" class="text-[11px] text-rose-400 mt-0.5 block">Contraseña débil (8+ car, mayús y número)</span>
+        </div>
+
+        <!-- Radio Buttons Obligatorios para Definición de Rol (Sprint 4) -->
+        <div class="bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
+          <label class="block text-xs font-bold text-amber-300 mb-2 uppercase tracking-wide">
+            Rol en la Plataforma *
+          </label>
+          <div class="flex items-center gap-6">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-slate-300 hover:text-white transition">
+              <input
+                type="radio"
+                value="usuario"
+                formControlName="rol"
+                class="w-4 h-4 text-amber-500 bg-slate-800 border-slate-600 focus:ring-amber-400"
+              />
+              <span class="font-medium">👤 Usuario Regular</span>
+            </label>
+
+            <label class="inline-flex items-center gap-2 cursor-pointer text-sm text-amber-300 hover:text-amber-200 transition">
+              <input
+                type="radio"
+                value="administrador"
+                formControlName="rol"
+                class="w-4 h-4 text-amber-500 bg-slate-800 border-slate-600 focus:ring-amber-400"
+              />
+              <span class="font-bold">🛡️ Administrador</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="flex items-center justify-end gap-3 pt-3">
+          <button
+            type="button"
+            (click)="closeCreateModal()"
+            [disabled]="isSubmitting"
+            class="px-4 py-2 text-sm font-semibold text-slate-400 hover:text-white rounded-xl hover:bg-white/5 transition"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            [disabled]="isSubmitting"
+            class="inline-flex items-center gap-2 px-5 py-2 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 shadow-lg shadow-amber-500/20 transition disabled:opacity-50"
+          >
+            <span *ngIf="isSubmitting" class="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
+            <span>{{ isSubmitting ? 'Creando...' : 'Crear Usuario' }}</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</div>

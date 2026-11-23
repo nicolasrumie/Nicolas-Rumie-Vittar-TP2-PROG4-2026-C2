@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="tastor-gold-grad-192" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="tastor-bg-grad-192" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="36" fill="url(#tastor-bg-grad-192)" />
+  <rect x="28" y="28" width="136" height="136" rx="28" fill="url(#tastor-gold-grad-192)" />
+  <path d="M 66 70 L 126 70 M 96 70 L 96 122 M 81 122 L 111 122" stroke="#08090D" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>

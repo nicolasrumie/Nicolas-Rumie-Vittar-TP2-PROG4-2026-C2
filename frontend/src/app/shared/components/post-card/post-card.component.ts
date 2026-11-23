@@ -15,11 +15,22 @@ import { PostsService } from '../../../core/services/posts.service';
 import { ModalService } from '../../../core/services/modal.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { environment } from '../../../../environments/environment';
+import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
+import { TruncatePipe } from '../../pipes/truncate.pipe';
+import { ImgFallbackDirective } from '../../directives/img-fallback.directive';
+import { CardHoverDirective } from '../../directives/card-hover.directive';
 
 @Component({
   selector: 'app-post-card',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    TimeAgoPipe,
+    TruncatePipe,
+    ImgFallbackDirective,
+    CardHoverDirective,
+  ],
   templateUrl: './post-card.component.html',
   styleUrls: ['./post-card.component.scss'],
 })
