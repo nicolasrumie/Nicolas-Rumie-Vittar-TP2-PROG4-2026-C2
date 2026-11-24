@@ -15,7 +15,7 @@ export class QueryCommentsDto {
   @Min(1, { message: 'El límite mínimo es 1' })
   limit?: number = 5;
 
-  /**
+  /**lk
    * Desplazamiento / salto de comentarios para paginar acumulativamente (por defecto: 0).
    */
   @IsOptional()
