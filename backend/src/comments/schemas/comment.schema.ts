@@ -9,10 +9,6 @@ export type CommentDocument = Comment & Document;
  * ¿Para qué sirve?
  * Modela la estructura y las restricciones de los comentarios en la base de datos MongoDB.
  * Cada comentario queda asociado obligatoriamente a una publicación (postId) y a un usuario autor (usuarioId).
- * 
- * Requerimientos de la Cátedra (Sprint 3):
- * - Vinculado al usuario emisor y fecha actual (timestamps).
- * - Soporta la bandera `modificado` para distinguir si el autor editó el texto original.
  */
 @Schema({ timestamps: true })
 export class Comment {
@@ -39,19 +35,9 @@ export class Comment {
   })
   usuarioId: Types.ObjectId;
 
-  /**
-   * Contenido textual del comentario.
-   * No puede estar vacío y se le aplica trim() para evitar espacios en blanco superfluos.
-   */
   @Prop({ required: true, trim: true })
   texto: string;
 
-  /**
-   * Indicador booleano de edición.
-   * - Nace en `false` al crearse el comentario.
-   * - Cambia a `true` cuando el autor original actualiza su contenido vía PUT /comments/:id.
-   * Esto permite al frontend mostrar el distintivo dorado "Editado".
-   */
   @Prop({ default: false })
   modificado: boolean;
 }
