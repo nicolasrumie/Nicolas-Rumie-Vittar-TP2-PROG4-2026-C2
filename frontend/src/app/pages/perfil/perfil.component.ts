@@ -19,7 +19,6 @@ import { environment } from '../../../environments/environment';
 })
 export class PerfilComponent implements OnInit, OnDestroy {
   uploadsUrl = environment.uploadsUrl;
-  activeTab: 'info' | 'publicaciones' | 'actividad' = 'info';
 
   currentUser: User | null = null;
   private authSub?: Subscription;
@@ -29,13 +28,6 @@ export class PerfilComponent implements OnInit, OnDestroy {
 
   userPosts: Post[] = [];
   isLoadingPosts = false;
-  totalLikesReceived = 0;
-
-  stats = {
-    publicaciones: 0,
-    seguidores: 0,
-    siguiendo: 0,
-  };
 
   constructor(
     public authService: AuthService,
@@ -57,24 +49,11 @@ export class PerfilComponent implements OnInit, OnDestroy {
     this.authSub?.unsubscribe();
   }
 
-  setActiveTab(tab: 'info' | 'publicaciones' | 'actividad'): void {
-    this.activeTab = tab;
-    const uid = this.currentUser?._id || (this.currentUser as any)?.id;
-    if (tab === 'publicaciones' && uid && this.userPosts.length === 0) {
-      this.loadUserPosts(uid);
-    }
-  }
-
   loadUserPosts(userId: string): void {
     this.isLoadingPosts = true;
     this.postsService.getUserRecentPosts(userId, 3).subscribe({
       next: (res) => {
         this.userPosts = res.posts || [];
-        this.stats.publicaciones = res.totalPosts || 0;
-        this.totalLikesReceived = this.userPosts.reduce(
-          (acc, p) => acc + (p.likes?.length || 0),
-          0,
-        );
         this.isLoadingPosts = false;
         this.cdr.markForCheck();
       },
@@ -99,7 +78,6 @@ export class PerfilComponent implements OnInit, OnDestroy {
       this.selectedPostForModal = null;
     }
     this.userPosts = this.userPosts.filter((p) => p._id !== deletedPostId);
-    this.stats.publicaciones = Math.max(0, this.stats.publicaciones - 1);
     const uid = this.currentUser?._id || (this.currentUser as any)?.id;
     if (uid) {
       this.loadUserPosts(uid);
@@ -116,10 +94,6 @@ export class PerfilComponent implements OnInit, OnDestroy {
       } else {
         post.likes = post.likes.filter((id) => id !== this.currentUser?._id);
       }
-      this.totalLikesReceived = this.userPosts.reduce(
-        (acc, p) => acc + (p.likes?.length || 0),
-        0,
-      );
     }
   }
 

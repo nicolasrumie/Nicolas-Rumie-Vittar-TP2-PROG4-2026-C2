@@ -30,7 +30,6 @@ export class UsersService {
       })
       .exec();
   }
-
   async findById(id: string): Promise<UserDocument | null> {
     if (!Types.ObjectId.isValid(id)) return null;
     return this.userModel.findById(id).select('-password').exec();

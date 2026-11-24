@@ -115,7 +115,6 @@ export class AuthService {
       descripcion: registerDto.descripcion?.trim() || '',
       fotoUrl,
       rol: 'usuario',
-      perfil: 'usuario',
       activo: true,
     });
 

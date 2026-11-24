@@ -33,7 +33,6 @@ export class AuthService {
       rol,
     };
   }
-
   register(formData: FormData): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/register`, formData).pipe(
       tap((res) => {
@@ -121,6 +120,10 @@ export class AuthService {
     return this.currentUserSubject.value || this.getStoredUser();
   }
 
+  isAdmin(): boolean {
+    return this.getUser()?.rol === 'administrador';
+  }
+
   /**
    * Decodifica el payload del token JWT en el cliente sin librerías externas.
    */
@@ -161,16 +164,6 @@ export class AuthService {
       return false;
     }
     return !!this.getUser();
-  }
-
-  isAdmin(): boolean {
-    const user = this.getUser();
-    if (!user) return false;
-    const rawRole = ((user as any).rol || (user as any).perfil || '')
-      .toString()
-      .toLowerCase()
-      .trim();
-    return rawRole === 'administrador' || rawRole === 'admin';
   }
 
   private getStoredUser(): User | null {

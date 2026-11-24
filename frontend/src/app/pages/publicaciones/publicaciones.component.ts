@@ -39,10 +39,8 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
   // Modal de Detalle de Publicación con Comentarios (Sprint 3)
   selectedPostForModal: Post | null = null;
 
-  // Paginación, orden y filtro de autor
+  // Paginación y ordenamiento
   sortBy: 'fecha' | 'likes' = 'fecha';
-  filterMode: 'todos' | 'mis-posts' = 'todos';
-  myTotalLikes = 0;
   currentPage = 1;
   totalPages = 1;
   totalPosts = 0;
@@ -54,16 +52,6 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
   selectedFile: File | null = null;
   imagePreview: string | null = null;
   isSubmitting = false;
-
-  // Categorías de filtro visual
-  selectedCategory = 'Todas';
-  categories = [
-    'Todas',
-    'Novedades',
-    'Comunidad',
-    'Debates',
-    'Tendencias',
-  ];
 
   constructor(
     public authService: AuthService,
@@ -88,15 +76,7 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
   }
 
   get isAdmin(): boolean {
-    const rawRole = (
-      this.currentUser?.rol ||
-      (this.currentUser as any)?.perfil ||
-      ''
-    )
-      .toString()
-      .toLowerCase()
-      .trim();
-    return rawRole === 'administrador' || rawRole === 'admin';
+    return this.authService.isAdmin();
   }
 
   loadPosts(page: number = 1): void {
@@ -109,11 +89,6 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
       sort: this.sortBy,
     };
 
-    // Si está en la pestaña "Mis publicaciones", filtrar por el usuario autenticado
-    if (this.filterMode === 'mis-posts' && this.currentUserId) {
-      queryParams.userId = this.currentUserId;
-    }
-
     this.postsService
       .getPosts(queryParams)
       .subscribe({
@@ -122,15 +97,6 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
           this.totalPosts = res?.totalPosts || 0;
           this.totalPages = res?.totalPages || 1;
           this.currentPage = res?.currentPage || 1;
-
-          // Calcular métrica de Me Gusta acumulados en sus publicaciones
-          if (this.filterMode === 'mis-posts') {
-            this.myTotalLikes = this.posts.reduce(
-              (acc, p) => acc + (p.likes?.length || 0),
-              0,
-            );
-          }
-
           this.isLoading = false;
           this.cdr.markForCheck();
         },
@@ -140,14 +106,6 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
           console.error('Error al cargar publicaciones:', err);
         },
       });
-  }
-
-  setFeedFilter(filter: 'todos' | 'mis-posts', sort?: 'fecha' | 'likes'): void {
-    this.filterMode = filter;
-    if (sort) {
-      this.sortBy = sort;
-    }
-    this.loadPosts(1);
   }
 
   setSort(sort: 'fecha' | 'likes'): void {
@@ -197,6 +155,7 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
     const reader = new FileReader();
     reader.onload = () => {
       this.imagePreview = reader.result as string;
+      this.cdr.markForCheck();
     };
     reader.readAsDataURL(file);
   }
@@ -204,6 +163,7 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
   removeSelectedImage(): void {
     this.selectedFile = null;
     this.imagePreview = null;
+    this.cdr.markForCheck();
   }
 
   onSubmitPost(): void {
@@ -244,7 +204,7 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
     }
 
     this.postsService.createPost(formData).subscribe({
-      next: (createdPost) => {
+      next: () => {
         this.isSubmitting = false;
         this.newPostTitle = '';
         this.newPostDescription = '';
@@ -255,7 +215,6 @@ export class PublicacionesComponent implements OnInit, OnDestroy {
           'Tu publicación ya está disponible en el muro de Tastor.',
         );
 
-        // Recargar el feed desde la página 1 para ver el post de inmediato
         this.loadPosts(1);
       },
       error: (err) => {

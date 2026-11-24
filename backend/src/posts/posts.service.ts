@@ -56,19 +56,28 @@ export class PostsService {
    * y filtro opcional por userId.
    */
   async findAll(query: QueryPostsDto) {
+    // 1. Paginación: límite entre 1 y 50 (por defecto 10)
     const limit = Math.max(1, Math.min(50, Number(query.limit) || 10));
+    
+    // 2. Determina si se pide por 'offset' acumulativo o por número de 'page'
     const hasExplicitOffset =
       query.offset !== undefined && query.offset !== null;
     const page = hasExplicitOffset
       ? Math.floor(Math.max(0, Number(query.offset)) / limit) + 1
       : Math.max(1, Number(query.page) || 1);
+    
+    // 3. 'skip': cantidad de publicaciones a saltear en MongoDB
     const skip = hasExplicitOffset
       ? Math.max(0, Number(query.offset))
       : (page - 1) * limit;
+    
+    // 4. Modo de orden: 'fecha' (por defecto) o 'likes'
     const sortMode = query.sort || 'fecha';
 
+    // 5. Filtro base de seguridad: nunca mostrar publicaciones eliminadas (baja lógica)
     const filter: any = { bajaLogica: false };
 
+    // 6. Si viene userId en el query (ej: vista Mi Perfil), filtra solo posts de ese autor
     const targetUserId = query.userId || query.usuario;
     if (targetUserId) {
       if (!Types.ObjectId.isValid(targetUserId)) {
@@ -77,23 +86,28 @@ export class PostsService {
       filter.usuario = new Types.ObjectId(targetUserId);
     }
 
+    // 7. Promesa para contar el total de posts que cumplen el filtro
     const countPromise = this.postModel.countDocuments(filter).exec();
 
     let postsPromise: Promise<any[]>;
 
+    // 8. Bifurcación según el orden solicitado:
     if (sortMode === 'likes') {
+      // Caso A: Orden por popularidad (cantidad de Me Gusta)
+      // Usamos aggregate porque los likes están en un array y necesitamos contar su tamaño ($size)
       postsPromise = this.postModel
         .aggregate([
-          { $match: filter },
+          { $match: filter }, // Filtra por bajaLogica: false y opcionalmente autor
           {
             $addFields: {
-              likesCount: { $size: { $ifNull: ['$likes', []] } },
+              likesCount: { $size: { $ifNull: ['$likes', []] } }, // Campo temporal con la cantidad de likes
             },
           },
-          { $sort: { likesCount: -1, createdAt: -1 } },
-          { $skip: skip },
-          { $limit: limit },
+          { $sort: { likesCount: -1, createdAt: -1 } }, // Ordena por más likes primero; si empatan, más recientes
+          { $skip: skip }, // Salta páginas anteriores
+          { $limit: limit }, // Limita la cantidad de resultados
           {
+            // Equivalente a populate: une la colección 'users' para traer los datos del autor
             $lookup: {
               from: 'users',
               localField: 'usuario',
@@ -102,12 +116,14 @@ export class PostsService {
             },
           },
           {
+            // Desanida el array resultante del lookup a un único objeto de usuario
             $unwind: {
               path: '$usuario',
               preserveNullAndEmptyArrays: true,
             },
           },
           {
+            // Selecciona exactamente qué campos devolver al cliente
             $project: {
               titulo: 1,
               descripcion: 1,
@@ -126,17 +142,22 @@ export class PostsService {
         ])
         .exec();
     } else {
+      // Caso B: Orden por Fecha (por defecto)
+      // Consulta estándar de Mongoose: rápida, ordenada por createdAt descendente
       postsPromise = this.postModel
         .find(filter)
-        .populate('usuario', 'nombre apellido nombreUsuario fotoUrl')
-        .sort({ createdAt: -1 })
-        .skip(skip)
-        .limit(limit)
-        .lean()
+        .populate('usuario', 'nombre apellido nombreUsuario fotoUrl') // Trae nombre, apellido, usuario y foto
+        .sort({ createdAt: -1 }) // Los más nuevos primero
+        .skip(skip) // Paginación: salto
+        .limit(limit) // Paginación: límite de documentos
+        .lean() // Devuelve objetos JS puros (sin sobrecarga de Mongoose)
         .exec();
     }
 
+    // 9. Ejecuta en paralelo el conteo total y la búsqueda de publicaciones
     const [totalPosts, posts] = await Promise.all([countPromise, postsPromise]);
+    
+    // 10. Calcula el total de páginas necesarias
     const totalPages = Math.ceil(totalPosts / limit) || 1;
 
     // Calcular la cantidad de comentarios para cada publicación
@@ -156,6 +177,7 @@ export class PostsService {
       commentsCount: countMap.get(p._id.toString()) || 0,
     }));
 
+    // 11. Retorna la respuesta completa y estructurada para el frontend
     return {
       posts: postsWithCounts,
       totalPosts,

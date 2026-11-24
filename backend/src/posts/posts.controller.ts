@@ -122,12 +122,13 @@ export class PostsController {
     @Param('id') id: string,
     @Req() req?: any,
     @Headers('x-user-id') headerUserId?: string,
+    @Body('userId') bodyUserId?: string,
     @Query('userId') queryUserId?: string,
   ) {
     const user = await this.resolveActiveUser(
       req?.user,
       headerUserId,
-      undefined,
+      bodyUserId,
       queryUserId,
     );
     return this.postsService.softDelete(id, user);
@@ -163,12 +164,13 @@ export class PostsController {
     @Param('id') id: string,
     @Req() req?: any,
     @Headers('x-user-id') headerUserId?: string,
+    @Body('userId') bodyUserId?: string,
     @Query('userId') queryUserId?: string,
   ) {
     const user = await this.resolveActiveUser(
       req?.user,
       headerUserId,
-      undefined,
+      bodyUserId,
       queryUserId,
     );
     return this.postsService.unlikePost(id, user._id.toString());
