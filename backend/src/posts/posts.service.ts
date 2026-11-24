@@ -7,6 +7,7 @@ import {
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
 import { Post, PostDocument } from './schemas/post.schema';
+import { Comment, CommentDocument } from '../comments/schemas/comment.schema';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import { QueryPostsDto } from './dto/query-posts.dto';
@@ -15,6 +16,7 @@ import { QueryPostsDto } from './dto/query-posts.dto';
 export class PostsService {
   constructor(
     @InjectModel(Post.name) private postModel: Model<PostDocument>,
+    @InjectModel(Comment.name) private commentModel: Model<CommentDocument>,
     private readonly cloudinaryService: CloudinaryService,
   ) {}
 
@@ -158,13 +160,58 @@ export class PostsService {
     // 10. Calcula el total de páginas necesarias
     const totalPages = Math.ceil(totalPosts / limit) || 1;
 
+    // Calcular la cantidad de comentarios para cada publicación
+    const postIds = posts.map((p) => p._id);
+    const commentCounts = postIds.length
+      ? await this.commentModel.aggregate([
+          { $match: { postId: { $in: postIds } } },
+          { $group: { _id: '$postId', count: { $sum: 1 } } },
+        ])
+      : [];
+    const countMap = new Map(
+      commentCounts.map((c) => [c._id.toString(), c.count]),
+    );
+
+    const postsWithCounts = posts.map((p) => ({
+      ...p,
+      commentsCount: countMap.get(p._id.toString()) || 0,
+    }));
+
     // 11. Retorna la respuesta completa y estructurada para el frontend
     return {
-      posts,
+      posts: postsWithCounts,
       totalPosts,
       totalPages,
       currentPage: page,
       limit,
+    };
+  }
+
+  /**
+   * Obtiene una publicación por su ID con datos del creador para la vista de detalle (Sprint 3).
+   */
+  async findOne(id: string): Promise<PostDocument> {
+    if (!Types.ObjectId.isValid(id)) {
+      throw new BadRequestException('ID de publicación inválido');
+    }
+
+    const post = await this.postModel
+      .findOne({ _id: id, bajaLogica: false })
+      .populate('usuario', 'nombre apellido nombreUsuario fotoUrl')
+      .exec();
+
+    if (!post) {
+      throw new NotFoundException('Publicación no encontrada');
+    }
+
+    const commentsCount = await this.commentModel.countDocuments({
+      postId: new Types.ObjectId(id),
+    });
+
+    const postObj = (post as any).toObject ? (post as any).toObject() : post;
+    return {
+      ...postObj,
+      commentsCount,
     };
   }
 

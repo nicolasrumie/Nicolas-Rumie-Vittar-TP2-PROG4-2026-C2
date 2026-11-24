@@ -7,12 +7,13 @@ import { PostsService } from '../../core/services/posts.service';
 import { Post } from '../../shared/models/post.model';
 import { User } from '../../shared/models/user.model';
 import { PostCardComponent } from '../../shared/components/post-card/post-card.component';
+import { PostDetailModalComponent } from '../../shared/components/post-detail-modal/post-detail-modal.component';
 import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, RouterModule, PostCardComponent],
+  imports: [CommonModule, RouterModule, PostCardComponent, PostDetailModalComponent],
   templateUrl: './perfil.component.html',
   styleUrls: ['./perfil.component.scss'],
 })
@@ -21,6 +22,9 @@ export class PerfilComponent implements OnInit, OnDestroy {
 
   currentUser: User | null = null;
   private authSub?: Subscription;
+
+  // Modal Detallado de Publicación con Comentarios (Sprint 3)
+  selectedPostForModal: Post | null = null;
 
   userPosts: Post[] = [];
   isLoadingPosts = false;
@@ -61,7 +65,18 @@ export class PerfilComponent implements OnInit, OnDestroy {
     });
   }
 
+  openPostDetail(post: Post): void {
+    this.selectedPostForModal = post;
+  }
+
+  closePostDetail(): void {
+    this.selectedPostForModal = null;
+  }
+
   onPostDeleted(deletedPostId: string): void {
+    if (this.selectedPostForModal?._id === deletedPostId) {
+      this.selectedPostForModal = null;
+    }
     this.userPosts = this.userPosts.filter((p) => p._id !== deletedPostId);
     const uid = this.currentUser?._id || (this.currentUser as any)?.id;
     if (uid) {

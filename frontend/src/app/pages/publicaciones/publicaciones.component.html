@@ -239,6 +239,7 @@
           *ngFor="let post of posts"
           [post]="post"
           [currentUserId]="currentUserId"
+          (openDetail)="openPostDetail($event)"
           (postDeleted)="onPostDeleted($event)"
           (postLiked)="onPostLiked($event)"
         ></app-post-card>
@@ -300,5 +301,16 @@
     </nav>
 
   </div>
+
+  <!-- Modal Detallado de Publicación con Comentarios Paginados (Sprint 3) -->
+  <app-post-detail-modal
+    *ngIf="selectedPostForModal"
+    [post]="selectedPostForModal"
+    [currentUserId]="currentUserId"
+    [isAdmin]="isAdmin"
+    (close)="closePostDetail()"
+    (postLiked)="onPostLiked($event)"
+    (postDeleted)="onPostDeleted($event)"
+  ></app-post-detail-modal>
 
 </div>

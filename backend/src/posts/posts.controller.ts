@@ -7,6 +7,7 @@ import {
   Param,
   Query,
   Headers,
+  Req,
   UseInterceptors,
   UploadedFile,
   HttpCode,
@@ -29,10 +30,16 @@ export class PostsController {
   ) {}
 
   private async resolveActiveUser(
+    reqUser?: any,
     headerUserId?: string,
     bodyUserId?: string,
     queryUserId?: string,
   ) {
+    if (reqUser && (reqUser.id || reqUser._id)) {
+      const user = await this.usersService.findById(reqUser.id || reqUser._id);
+      if (user && user.activo) return user;
+    }
+
     const userId = (headerUserId || bodyUserId || queryUserId || '').trim();
     if (!userId) {
       throw new UnauthorizedException(
@@ -74,10 +81,12 @@ export class PostsController {
   )
   async create(
     @Body() createPostDto: CreatePostDto,
+    @Req() req?: any,
     @Headers('x-user-id') headerUserId?: string,
     @UploadedFile() file?: Express.Multer.File,
   ) {
     const user = await this.resolveActiveUser(
+      req?.user,
       headerUserId,
       createPostDto.userId,
     );
@@ -97,17 +106,27 @@ export class PostsController {
   }
 
   /**
+   * Obtiene una publicación por su ID para la vista detallada.
+   */
+  @Get(':id')
+  async findOne(@Param('id') id: string) {
+    return this.postsService.findOne(id);
+  }
+
+  /**
    * Baja lógica de la publicación. Solo permitida para el autor o administrador.
    */
   @Delete(':id')
   @HttpCode(HttpStatus.OK)
   async softDelete(
     @Param('id') id: string,
+    @Req() req?: any,
     @Headers('x-user-id') headerUserId?: string,
     @Body('userId') bodyUserId?: string,
     @Query('userId') queryUserId?: string,
   ) {
     const user = await this.resolveActiveUser(
+      req?.user,
       headerUserId,
       bodyUserId,
       queryUserId,
@@ -122,11 +141,13 @@ export class PostsController {
   @HttpCode(HttpStatus.OK)
   async likePost(
     @Param('id') id: string,
+    @Req() req?: any,
     @Headers('x-user-id') headerUserId?: string,
     @Body('userId') bodyUserId?: string,
     @Query('userId') queryUserId?: string,
   ) {
     const user = await this.resolveActiveUser(
+      req?.user,
       headerUserId,
       bodyUserId,
       queryUserId,
@@ -141,11 +162,13 @@ export class PostsController {
   @HttpCode(HttpStatus.OK)
   async unlikePost(
     @Param('id') id: string,
+    @Req() req?: any,
     @Headers('x-user-id') headerUserId?: string,
     @Body('userId') bodyUserId?: string,
     @Query('userId') queryUserId?: string,
   ) {
     const user = await this.resolveActiveUser(
+      req?.user,
       headerUserId,
       bodyUserId,
       queryUserId,

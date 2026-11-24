@@ -34,7 +34,13 @@ export class AuthService {
     };
   }
   register(formData: FormData): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, formData);
+    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, formData).pipe(
+      tap((res) => {
+        if (res.token) {
+          this.saveSession(res);
+        }
+      }),
+    );
   }
 
   login(credentials: { usuario: string; password: string }): Observable<AuthResponse> {
@@ -45,7 +51,13 @@ export class AuthService {
     );
   }
 
+  /**
+   * Guarda los datos de usuario y el token JWT en localStorage.
+   */
   saveSession(authData: AuthResponse): void {
+    if (authData.token) {
+      localStorage.setItem('tastor_token', authData.token);
+    }
     if (authData.user) {
       const normalized = this.normalizeUser(authData.user);
       localStorage.setItem('tastor_user', JSON.stringify(normalized));
@@ -53,7 +65,52 @@ export class AuthService {
     }
   }
 
+  /**
+   * Obtiene el token JWT actual almacenado en localStorage.
+   */
+  getToken(): string | null {
+    return localStorage.getItem('tastor_token');
+  }
+
+  /**
+   * Valida el token actual contra el backend (POST /auth/autorizar).
+   * Retorna los datos del usuario si el token sigue vigente.
+   */
+  autorizar(): Observable<{ user: any }> {
+    return this.http.post<{ user: any }>(`${this.apiUrl}/autorizar`, {}).pipe(
+      tap((res) => {
+        if (res.user) {
+          const normalized = this.normalizeUser(res.user);
+          localStorage.setItem('tastor_user', JSON.stringify(normalized));
+          this.currentUserSubject.next(normalized);
+        }
+      }),
+    );
+  }
+
+  /**
+   * Extiende la sesión emitiendo un nuevo token por otros 15 minutos (POST /auth/refrescar).
+   */
+  refrescar(): Observable<{ token: string; user?: any }> {
+    return this.http.post<{ token: string; user?: any }>(`${this.apiUrl}/refrescar`, {}).pipe(
+      tap((res) => {
+        if (res.token) {
+          localStorage.setItem('tastor_token', res.token);
+        }
+        if (res.user) {
+          const normalized = this.normalizeUser(res.user);
+          localStorage.setItem('tastor_user', JSON.stringify(normalized));
+          this.currentUserSubject.next(normalized);
+        }
+      }),
+    );
+  }
+
+  /**
+   * Cierra la sesión activa limpiando el token y redirigiendo a /login.
+   */
   logout(): void {
+    localStorage.removeItem('tastor_token');
     localStorage.removeItem('tastor_user');
     this.currentUserSubject.next(null);
     this.router.navigate(['/login']);
@@ -63,7 +120,49 @@ export class AuthService {
     return this.currentUserSubject.value || this.getStoredUser();
   }
 
+  isAdmin(): boolean {
+    return this.getUser()?.rol === 'administrador';
+  }
+
+  /**
+   * Decodifica el payload del token JWT en el cliente sin librerías externas.
+   */
+  getDecodedToken(token?: string | null): any {
+    const rawToken = token ?? this.getToken();
+    if (!rawToken) return null;
+    try {
+      const parts = rawToken.split('.');
+      if (parts.length !== 3) return null;
+      const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split('')
+          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+          .join(''),
+      );
+      return JSON.parse(jsonPayload);
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Determina si el token JWT ya expiró comparando el campo `exp` con el reloj actual.
+   */
+  isTokenExpired(token?: string | null): boolean {
+    const decoded = this.getDecodedToken(token);
+    if (!decoded || !decoded.exp) return true;
+    return Date.now() >= decoded.exp * 1000;
+  }
+
   isAuthenticated(): boolean {
+    const token = this.getToken();
+    if (!token || this.isTokenExpired(token)) {
+      if (token) {
+        this.logout();
+      }
+      return false;
+    }
     return !!this.getUser();
   }
 

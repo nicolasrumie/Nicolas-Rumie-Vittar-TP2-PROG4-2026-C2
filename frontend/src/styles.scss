@@ -77,6 +77,12 @@ html, body {
   background: #FBBF24;
 }
 
+/* Evitar desbordes de texto continuo o palabras sin espacios */
+.break-words-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 /* Gradiente Dorado de Textos */
 .title-tastor-gradient {
   background: linear-gradient(135deg, #FFFBEB 0%, #FDE047 45%, #F59E0B 100%);
@@ -151,6 +157,7 @@ html, body {
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .input-with-icon .input-icon-left {
